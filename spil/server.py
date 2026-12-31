@@ -71,6 +71,7 @@ class Spil:
             s.kode = "".join(secrets.choice("BCDFGHJKMNPRSTVX23456789") for _ in range(4))
             if s.kode not in SPIL: break
         s.egen, s.emojier, s.emotal, s.fest, s.festtal = [], [], 0, [], 0
+        s.ejere, s.adminkode, s.kodefejl = set(), f"{secrets.randbelow(10000):04d}", []
         s.sp, s.billeder, s.lyde, s.brugt, s.roert, s.proeve = {}, {}, {}, {}, time.time(), proeve; s.tegner = 0
         s.til_lobby()
     def til_lobby(s):
@@ -1021,7 +1022,7 @@ class Spil:
     def tv(s):
         ud = s.faelles(); a = set(s.aktive())
         ud.update(stemmer=stemmerne(), program=[dict(navn=OPG[k]["navn"], ikon=OPG[k]["ikon"]) for k in s.plan], film=filmene(), kommer=(s.film[s.nr] if s.nr < len(s.film) else None if s.proeve else "slut") if s.film else None, titel=OPG[s.plan[s.nr]]["navn"] if s.plan and s.nr < len(s.plan) else "", filmnu=s.film[s.nr - 1] if s.film and s.nr else None, proeve=s.proeve)
-        s.emojier = [e for e in s.emojier if e[3] > time.time() - 4][-60:]; ud.update(egen=s.egen, ekstra=s.kan_ekstra(), fest=[f for f in s.fest if f[2] in s.sp], testjob=s.testjob() if time.time() - s.tegner < 5 else None, emojier=[e[:3] for e in s.emojier])
+        s.emojier = [e for e in s.emojier if e[3] > time.time() - 4][-60:]; ud.update(egen=s.egen, adminkode=s.adminkode if OFFENTLIG else "", ekstra=s.kan_ekstra(), fest=[f for f in s.fest if f[2] in s.sp], testjob=s.testjob() if time.time() - s.tegner < 5 else None, emojier=[e[:3] for e in s.emojier])
         rest = s.roert + GLEMT - time.time(); ud.update(lukker=max(0, math.ceil(rest)) if rest <= min(LUKVARSEL, GLEMT / 2) else None, kode=s.kode, adresse=ADRESSE, mindst=MINDST, vaek=[i for i in s.sp if i not in a], test=sum(bool(p.get("test")) for p in s.sp.values()))
         if s.fase in ("svar", "stem", "affyr"): ud["skal"] = [i for i in s.sp if s.maa(i)]; ud["svaret"] = [i for i in (s.svar if s.fase == "svar" else s.stemmer) if i in s.sp]
         if s.fase == "svar":
@@ -1233,26 +1234,44 @@ SPIL = {}                                     # kode -> Spil. Alt herunder kalde
 
 def ryd():
     for k in [k for k, x in SPIL.items() if x.roert < time.time() - GLEMT]: del SPIL[k]
-def oversigt():
+def rydder():
+    """Glemte spil slettes med billeder og det hele, også når ingen kigger på siden"""
+    while True:
+        time.sleep(30)
+        with laas: ryd()
+def ejer_af(x, ejer):
+    """På nettet kan flere værter have spil i gang. Kun den browser, der startede spillet, eller som kender adminkoden, må styre det"""
+    return not OFFENTLIG or bool(ejer) and ejer in x.ejere
+def oversigt(ejer=""):
     ryd()
     return dict(maks=MAKS_SPIL, spil=[dict(kode=x.kode, fase=x.fase, nr=x.nr, runder=len(x.plan), test=sum(bool(p.get("test")) for p in x.sp.values()),
-                                           rigtige=[p["navn"] for p in x.sp.values() if not p.get("test")]) for x in SPIL.values()])
-def spilleder(h, d):
+                                           antal=sum(not p.get("test") for p in x.sp.values()), egen=ejer_af(x, ejer),
+                                           rigtige=[p["navn"] for p in x.sp.values() if not p.get("test")] if ejer_af(x, ejer) else []) for x in SPIL.values()])
+def spilleder(h, d, ejer=""):
     ryd()
-    if h == "liste": return oversigt()
+    if h == "liste": return oversigt(ejer)
     if h == "nyt":
         if len(oversigt()["spil"]) >= MAKS_SPIL: raise Fejl(f"Der kan højst køre {MAKS_SPIL} spil ad gangen. Luk et af de andre først.")
-        x = Spil(); SPIL[x.kode] = x; return dict(kode=x.kode)
+        x = Spil(); x.ejere.add(ejer); SPIL[x.kode] = x; return dict(kode=x.kode)
     if h == "opgaver": return dict(film=filmene(), vilde=VILDE, sikker=SIKKER, opgaver=[dict(o, film=rundefilm(o) if k != "63" else "finale", sensor=kraever_sikker(o)) for k, o in OPG.items()])
     if h == "proev":
         k = str(d.get("opgave"))
         if k not in OPG or OPG[k].get("skjult"): raise Fejl("Ukendt opgave")
-        for g in [g for g, x in SPIL.items() if x.proeve]: del SPIL[g]        # kun én prøve ad gangen
+        for g in [g for g, x in SPIL.items() if x.proeve and ejer_af(x, ejer)]: del SPIL[g]        # kun én prøve ad gangen til hver vært
         if len(oversigt()["spil"]) >= MAKS_SPIL: raise Fejl(f"Der kan højst køre {MAKS_SPIL} spil ad gangen. Luk et af de andre først.")
-        x = Spil(k); SPIL[x.kode] = x; return dict(kode=x.kode)
-    if h == "luk": SPIL.pop(str(d.get("spil")), None); return oversigt()
+        x = Spil(k); x.ejere.add(ejer); SPIL[x.kode] = x; return dict(kode=x.kode)
     x = SPIL.get(str(d.get("spil")))
-    if not x: raise Fejl("Spillet er lukket.", 404)
+    if not x:
+        if h == "luk": return oversigt(ejer)
+        raise Fejl("Spillet er lukket.", 404)
+    if h == "laasop":
+        nu = time.time(); x.kodefejl = [t for t in x.kodefejl if t > nu - 60]
+        if len(x.kodefejl) >= 5: raise Fejl("For mange forsøg. Vent et minut.", 429)
+        if not ejer: raise Fejl("Genindlæs siden, og prøv igen.")
+        if not hmac.compare_digest(str(d.get("kode", "")).strip().encode(), x.adminkode.encode()): x.kodefejl.append(nu); raise Fejl("Forkert adminkode.")
+        x.ejere.add(ejer); return dict(kode=x.kode)
+    if not ejer_af(x, ejer): raise Fejl("Spillet er låst. Skriv adminkoden for at styre det.", 423)
+    if h == "luk": del SPIL[x.kode]; return oversigt(ejer)
     return x.vaert(h, d)
 def telefonen(h, d, pas):
     """Koden bestemmer, hvilket spil man kommer med i. Bagefter er det telefonens egen nøgle"""
@@ -1295,6 +1314,9 @@ class H(http.server.BaseHTTPRequestHandler):
         if OFFENTLIG:
             c = SimpleCookie(s.headers.get("Cookie", "")); return "vaert" in c and hmac.compare_digest(c["vaert"].value.encode(), VAERTSPAS.encode())
         return s.client_address[0] == "127.0.0.1" and (s.headers.get("Host") or "").split(":")[0] in ("127.0.0.1", "localhost")
+    def ejer(s):
+        c = SimpleCookie(s.headers.get("Cookie", "")); v = c["ejer"].value if "ejer" in c else ""
+        return v if re.fullmatch(r"[0-9a-f]{48}", v) else ""
     def film(s, mappe, navn):
         """Film sendes i bidder, for Safari afspiller ikke video uden Range"""
         f = os.path.join(HER, mappe, navn); typ = dict(film="video/mp4", still="image/jpeg").get(mappe, "audio/mpeg")
@@ -1331,7 +1353,8 @@ class H(http.server.BaseHTTPRequestHandler):
         if not f or (f in VAERTSSIDER and not s.er_vaert()): return s.ud(dict(fejl="Findes ikke"), 404)
         with open(os.path.join(HER, f), "rb") as fil: krop = fil.read()
         if f in VAERTSSIDER: krop = krop.replace(b"__NOEGLE__", NOEGLE.encode())
-        s.ud(krop, typ=TYPER[f.rsplit(".", 1)[1]], cache="private, max-age=600" if f.endswith((".glb", ".jpg", ".woff2")) else "no-store")
+        ny = [("Set-Cookie", f"ejer={secrets.token_hex(24)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=2592000" + ("; Secure" if OFFENTLIG else ""))] if f in VAERTSSIDER and not s.ejer() else []
+        s.ud(krop, typ=TYPER[f.rsplit(".", 1)[1]], ekstra=ny, cache="private, max-age=600" if f.endswith((".glb", ".jpg", ".woff2")) else "no-store")
     def do_POST(s):
         try:
             try: n = int(s.headers.get("Content-Length") or 0)
@@ -1344,7 +1367,7 @@ class H(http.server.BaseHTTPRequestHandler):
             sti = s.path.split("?")[0]
             if sti == "/vaert":
                 if not hmac.compare_digest((s.headers.get("X-Vaert") or "").encode(), NOEGLE.encode()): raise Fejl("Ingen adgang", 403)
-                with laas: ud = spilleder(d["h"], d)
+                with laas: ud = spilleder(d["h"], d, s.ejer())
                 return s.ud(ud)
             if sti == "/login" and OFFENTLIG:
                 nu = time.time()
@@ -1376,5 +1399,6 @@ if __name__ == "__main__":
     print(f"Fjernsynet:  http://127.0.0.1:{PORT}/tv\nTelefoner:   {ADRESSE}\nLuk spillet med Ctrl+C.", flush=True)
     if "--aabn" in sys.argv:
         import webbrowser; webbrowser.open(f"http://127.0.0.1:{PORT}/tv")
+    threading.Thread(target=rydder, daemon=True).start()
     try: srv.serve_forever()
     except KeyboardInterrupt: pass

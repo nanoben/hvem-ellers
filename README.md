@@ -9,7 +9,7 @@
 - **3-16 spillere.** Man scanner en QR-kode og er med. Ingen app og ingen konto.
 - **50 opgaver.** Tegn, tag billeder, dyst, stem på hinanden, og send bomben videre.
 - **Dansk hele vejen**, også når toastmasteren taler.
-- **Kører på din egen computer.** Navne, billeder og point ligger kun i hukommelsen og er væk, når du lukker spillet.
+- **Kører på din egen computer.** Navne, billeder og point ligger kun i hukommelsen og er væk, når du lukker spillet. Intet gemmes på disken.
 
 ## Kom i gang
 
@@ -173,7 +173,11 @@ python3 server.py --aabn
 ADRESSE=https://dit-domæne.dk/ VAERTSKODE=vælg-din-egen python3 server.py
 ```
 
-Fjernsynet ligger på `/tv` og kræver værtskoden. Kør kun én udgave ad gangen, for alt ligger i hukommelsen.
+Fjernsynet ligger på `/tv` og kræver værtskoden. Flere værter kan have spil i gang samtidig uden at forstyrre hinanden: Kun den browser, der startede spillet, kan styre og lukke det. Vil du styre det fra en anden skærm, skal du bruge spillets adminkode, som står under **Flere valg** på fjernsynet.
+
+Billeder, tegninger, lyd og navne bruges kun i det spil, de er sendt til. De slettes fra serveren, når spillet lukkes, og senest en halv time efter at ingen har spillet.
+
+ Kør kun én udgave ad gangen, for alt ligger i hukommelsen.
 
 ---
 
