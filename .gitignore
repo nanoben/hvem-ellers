@@ -7,6 +7,7 @@
 !/Start paa Mac.command
 !/Start paa Windows.bat
 !/spil/
+!/billeder/
 .DS_Store
 __pycache__/
 *.pyc
