@@ -31,7 +31,7 @@ Mellemrum eller Enter går videre på fjernsynet.
 |---|---|
 | ![Seks spillere står klar på en isflage](billeder/isflagen.jpg) | ![Tegnede raketter og fyrværkeri over en by](billeder/raketfinalen.jpg) |
 
-På telefonen tegner, sigter, stemmer og swiper man. Mellem opgaverne kan man sende emojier op på fjernsynet.
+På telefonen tegner, sigter, stemmer og swiper man. Mellem opgaverne kan man sende emojier op på fjernsynet. Tryk på 📷 for at tage et billede af festen: Det dukker op på fjernsynet med navn, og til sidst vises aftenens billeder igen.
 
 ![Fire telefonskærme: lobby, tegning på uniform, Isflagen og affyring af raket](billeder/telefoner.jpg)
 
@@ -98,7 +98,7 @@ Her er alle 50. De fleste kan spilles af tre, og er I for få til en opgave, bli
 |---|---|
 | ⚖️ **Dilemma** | Fem dilemmaer i træk. Én svarer selv, og alle andre gætter svaret. |
 | 💞 **Par-testen** | To spillere svarer hver for sig. Resten satser på, hvor enige de er. *Mindst 4 spillere.* |
-| 😀 **Emoji-året** | Beskriv dit år med højst fem emojis. Bagefter gætter alle, hvis år det er. |
+| 😀 **Emoji-året** | Beskriv dit år med højst fem emojis. Bagefter gætter alle, hvem der har skrevet hvad. |
 | 📱 **Skærmtid** | Find din skærmtid i telefonen. Bagefter gætter alle, hvem der ligger højest. |
 | 🤫 **Hemmelig mission** | En af jer får en hemmelig mission, som først bliver afsløret senere. *Mindst 4 spillere.* |
 

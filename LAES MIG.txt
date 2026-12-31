@@ -16,6 +16,7 @@ SÅDAN STARTER DU
 GODT AT VIDE
 - Mellemrum eller Enter går videre.
 - Prøv det alene: Flere valg > Testspillere.
+- Send billeder til fjernsynet: Tryk på kameraet nederst på telefonen.
 - Vælg selv opgaver med "Vælg opgaver" i lobbyen.
 - Hakker det: Flere valg > Grafik: let.
 - Der er 50 opgaver. 46 af dem kan spilles på almindeligt wifi. Resten bruger mikrofon eller

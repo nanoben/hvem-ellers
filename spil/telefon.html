@@ -26,7 +26,7 @@ button,.foto,.maerke{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 .hoved{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--mynte);color:var(--blaek);display:grid;place-items:center;font-weight:800;flex:none}
 .braet{width:100%;aspect-ratio:1;border-radius:16px;touch-action:none;display:block;background:#000;-webkit-user-select:none;user-select:none}
 .egen{opacity:.4;position:relative}.egen::after{content:"Din egen";display:block;font-size:15px;font-weight:800}
-#emojier{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:6px 8px max(8px,env(safe-area-inset-bottom));background:#180d36f2;border-top:2px solid #ffffff22}#emojier button{background:none;padding:0;height:50px;font-size:29px;line-height:1;border-radius:12px;position:relative;touch-action:manipulation}#emojier button:active{background:#fff2}#emojier i{position:absolute;left:0;right:0;top:4px;font-style:normal;pointer-events:none;animation:emoop .7s ease-out forwards}@keyframes emoop{to{transform:translateY(-110px) scale(1.5);opacity:0}}
+#emojier{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:1.35fr repeat(8,1fr);gap:2px;padding:6px 8px max(8px,env(safe-area-inset-bottom));background:#180d36f2;border-top:2px solid #ffffff22}#emojier button{background:none;padding:0;height:50px;font-size:29px;line-height:1;border-radius:12px;position:relative;touch-action:manipulation}#emojier .festfoto{display:grid;place-items:center;height:50px;border-radius:14px;background:var(--koral);font-size:27px;position:relative;overflow:hidden;cursor:pointer;margin:0;padding:0;min-height:0}#emojier .festfoto input{position:absolute;inset:0;opacity:0;width:100%;height:100%}#emojier .festfoto.sender{animation:festpuls .5s infinite alternate}@keyframes festpuls{to{opacity:.4}}#festbesked{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:6;background:var(--creme);color:var(--blaek);font-weight:800;border-radius:99px;padding:10px 20px;margin:0;width:max-content;max-width:90vw;text-align:center}.liste button.stjerner{background:#2b1760;border-color:#ffc14588;font-size:26px;justify-content:center}.liste button.stjerner.valgt{border-color:var(--koral);background:#5a34a8}#emojier button:active{background:#fff2}#emojier i{position:absolute;left:0;right:0;top:4px;font-style:normal;pointer-events:none;animation:emoop .7s ease-out forwards}@keyframes emoop{to{transform:translateY(-110px) scale(1.5);opacity:0}}
 .tip{font-size:15px;opacity:.85;border:2px dashed #ffffff44;border-radius:14px;padding:10px}
 .farver{display:flex;gap:8px;justify-content:space-between}.farver button{width:auto;flex:1;height:44px;padding:0;border-radius:12px;border:3px solid transparent;font-size:18px}.farver button[aria-pressed=true]{border-color:#fff}.palet{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}.palet button{height:38px;border-color:#fff3}.palet button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--sol);transform:scale(1.08)}
 .liste.tal{grid-template-columns:repeat(4,1fr)}.liste.tal button{justify-content:center;min-height:50px;padding:6px}.kaempe{min-height:240px;border-radius:40px;font-size:44px}
@@ -104,7 +104,7 @@ function raketknap(s,besked){
 function visLobby(s,jeg){
   const fejl=fejlfelt();
   if(!jeg.foto&&!udenFoto)return tegn(el("h1",{text:"Hej "+jeg.navn+"!"}),el("p",{text:"Tag et billede af dig selv. De andre skal kunne pege på dig."}),fotoknap("📸 Tag billedet","",fejl,{h:"selfie"}),fejl,el("button",{class:"let",text:"Spring over",klik:()=>{udenFoto=true;sidst="";vis(nu)}}));
-  tegn(jeg.foto?el("img",{class:"vis",src:"/foto/"+jeg.foto,alt:"Dit billede"}):null,el("h1",{text:"Du er med, "+jeg.navn+"!"}),el("p",{text:"Kig op. Vi går i gang om lidt."}),fuldtip(),fejl,fotoknap("Tag et nyt billede","let",fejl,{h:"selfie"}));
+  tegn(jeg.foto?el("img",{class:"vis",src:"/foto/"+jeg.foto,alt:"Dit billede"}):null,el("h1",{text:"Du er med, "+jeg.navn+"!"}),el("p",{text:"Kig op. Vi går i gang om lidt. Tryk på 📷 nederst for at sende et billede til fjernsynet. Det kan du gøre hele aftenen."}),fuldtip(),fejl,fotoknap("Tag et nyt billede","let",fejl,{h:"selfie"}));
 }
 /* Ét stykke af en fælles tegning: det nye står klart, resten er bleget */
 function trinbillede(v){const c=el("canvas",{class:"trin",width:"320",height:"320","aria-label":"Stykket, som "+v.navn+" tegnede"}),g=c.getContext("2d",{willReadFrequently:true}),hent=n=>new Promise((a,b)=>{const i=new Image();i.onload=()=>a(i);i.onerror=b;i.src="/foto/"+n});
@@ -306,7 +306,7 @@ function visStem(s){
     if(t==="halv")return el("button",a,el("span",{class:"halv"},...v.v.map(x=>el("img",{src:"/foto/"+x,alt:""}))),o.per?"Nr. "+(o.valg.indexOf(v)+1):null);
     if(t==="lyd")return el("div",{class:"lydvalg"},el("button",{class:"afspil",text:"▶️","aria-label":"Afspil",klik:()=>new Audio("/lyd/"+v.v).play().catch(()=>{fejl.textContent="Lyden kan ikke afspilles her. Lyt til fjernsynet."})}),el("button",Object.assign(a,{text:"Lyd "+(o.valg.indexOf(v)+1)})));
     if(t==="person"){const p=s.spillere.find(x=>x.id===v.id);return p?el("button",a,ansigt(p),v.v):null}
-    return el("button",Object.assign(a,{text:v.v}))})),el("p",{text:s.svar?"Dit svar er sendt.":o.bedst?"Du kan ikke stemme på dig selv.":""}),fejl);
+    if(/^⭐+$/.test(v.v))a.class+=" stjerner";return el("button",Object.assign(a,{text:v.v}))})),el("p",{text:s.svar?"Dit svar er sendt.":o.bedst?"Du kan ikke stemme på dig selv.":""}),fejl);
 }
 /* Fuld skærm ved første tryk på en knap, og igen, hvis kameraet eller et sving har lukket den. iPhones browser kan det ikke, så dér vises et tip */
 const FULD=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen,hjemme=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
@@ -314,6 +314,12 @@ addEventListener("click",e=>{if(!FULD||hjemme||document.fullscreenElement||docum
 const fuldtip=()=>!FULD&&!hjemme&&/iPhone|iPod/.test(navigator.userAgent)?el("p",{class:"tip",text:"Fuld skærm på iPhone: Tryk på Del, vælg »Føj til hjemmeskærm«, og åbn spillet derfra. Skriv det samme navn igen."}):null;
 /* Emojier til fjernsynet. Trykkene samles og sendes lidt ad gangen */
 let emoKoe=[];
+/* Et billede fra festen, når som helst. Det vises på fjernsynet med navn */
+{const i=el("input",{type:"file",accept:"image/*",capture:"environment","aria-label":"Tag et billede til fjernsynet"}),k=el("label",{class:"festfoto"},el("span",{text:"📷"}),i);let ur=0;
+ const sig=t=>{let b=$("festbesked");if(!b){b=el("p",{id:"festbesked",role:"status"});document.body.append(b)}b.textContent=t;clearTimeout(ur);ur=setTimeout(()=>b.remove(),2600)};
+ i.addEventListener("change",async()=>{const f=i.files[0];if(!f||k.classList.contains("sender"))return;k.classList.add("sender");sig("Sender billedet …");let b;try{b=await lille(f)}catch(e){}i.value="";
+  const r=b?await kald({h:"festfoto",foto:b}):null;k.classList.remove("sender");if(r&&r.fase)ryst(30);sig(!b?"Billedet kunne ikke læses. Prøv igen.":r&&r.fase?"📺 Sendt! Det kommer på fjernsynet.":r?r.fejl:"Ingen forbindelse. Prøv igen.")});
+ $("emojier").append(k)}
 ["❤️","🚀","😂","🔥","👏","🥂","🎉","💩"].forEach(e=>$("emojier").append(el("button",{"aria-label":"Send "+e,text:e})));
 $("emojier").addEventListener("click",h=>{const b=h.target.closest("button");if(!b)return;if(emoKoe.length<8)emoKoe.push(b.firstChild.textContent);ryst(15);const i=el("i",{text:b.firstChild.textContent});b.append(i);setTimeout(()=>i.remove(),700)});
 setInterval(()=>{if(emoKoe.length&&nu)kald({h:"emoji",svar:emoKoe.splice(0,4)})},450);
@@ -335,13 +341,13 @@ function vis(s){
   if(s.fase==="lobby")return visLobby(s,jeg);
   if(s.maa===false)return s.fase==="svar"?venteskaerm("👀",s.besked||"De andre er på nu",s.besked?"":"Om lidt er det din tur til at stemme eller gætte."):venteskaerm("🤫","Det er dit!","Hold masken, mens de andre gætter.");
   if(s.fase==="foer")return venteskaerm(s.q.ikon,s.q.navn,s.q.fokus===s.jeg?"Gør dig klar. Det handler om dig!":"Gør dig klar. Læs opgaven på fjernsynet. Vi går i gang om lidt.");
-  if(s.fase==="vis")return venteskaerm("🖼️","Se op!","Tegningerne vises på fjernsynet. Find din favorit. Du skal stemme om lidt.");
+  if(s.fase==="vis")return venteskaerm("🖼️","Se op!",(s.q.gruppe==="kamera"?"Billederne":"Tegningerne")+" vises på fjernsynet. Find din favorit. Du skal stemme om lidt.");
   if(s.fase==="afsloer")return venteskaerm("🥁","Se op!","Svaret er på fjernsynet.");
   if(s.fase==="klar")return tegn(el("div",{class:"plus",text:"🚀"}),el("h1",{text:"Raketten står klar"}),el("p",{text:"Hold øje med fjernsynet. Den fyres af herfra."}));
   if(s.fase==="affyr")return visAffyr(s);
   if(s.fase==="svar")return visSvar(s);
   if(s.fase==="stem")return visStem(s);
-  if(s.fase==="resultat"){const r=s.sidst;return tegn(r?el("div",{class:"plus",text:"+"+r.plus}):null,el("h1",{text:r?r.tekst:"Du er med fra næste runde"}),r&&r.raket?el("p",{text:r.plus?"🚀 Raketten gav dobbelt!":"🚀 Raketten var en fuser."}):null,el("p",{text:"Se op på fjernsynet."}))}
+  if(s.fase==="resultat"){const r=s.sidst;return tegn(r?el("div",{class:"plus",text:"+"+r.plus}):null,el("h1",{text:r?r.tekst:"Du er med fra næste runde"}),r&&r.raket?el("p",{text:r.plus?"🚀 Raketten gav dobbelt!":"🚀 Raketten var en fuser."}):null,(()=>{const m=s.spillere.find(p=>p.id===s.jeg);return m?el("p",{text:"Du er nr. "+m.plads+" af "+s.spillere.length+" med "+m.point+" point."}):null})())}
   /* Fjernsynet kårer vinderen først, så telefonen venter med at røbe pladsen */
   if(slutTrin!==s.trin){slutTrin=s.trin;slutTid=Date.now()+19500;setTimeout(()=>{if(nu&&nu.trin===slutTrin){sidst="";vis(nu)}},19600)}
   if(Date.now()<slutTid)return venteskaerm("🏆","Se op!","Sejrsskamlen er på fjernsynet.");

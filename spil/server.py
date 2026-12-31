@@ -38,6 +38,7 @@ TESTNAVNE = ["Test-Asta", "Test-Bjørn", "Test-Carla", "Test-Ditlev", "Test-Elle
              "Test-Iben", "Test-Jens", "Test-Karla", "Test-Ludvig", "Test-Mille", "Test-Noah"]
 TESTSVAR = ["Vinder over støvsugeren i skak", "Mere kage, færre møder", "Det hele på et bræt", "Kongeriget af rene sokker", "Finder fjernbetjeningen i fryseren",
             "Ti trin til at finde sine nøgler", "Bliver venner med en måge", "Kom for sent, men med stil", "Danser polka i Netto", "Lover at læse manualen"]
+TREORD = ["Kaffe, kaos, kage", "Næsten altid træt", "Sov for lidt", "Fandt endelig nøglerne", "Mere ost, tak", "Dansede på borde", "Glemte alles fødselsdag", "Overlevede med stil"]
 laas = threading.RLock()
 
 class Fejl(Exception):
@@ -69,7 +70,7 @@ class Spil:
         while True:
             s.kode = "".join(secrets.choice("BCDFGHJKMNPRSTVX23456789") for _ in range(4))
             if s.kode not in SPIL: break
-        s.egen, s.emojier, s.emotal = [], [], 0
+        s.egen, s.emojier, s.emotal, s.fest, s.festtal = [], [], 0, [], 0
         s.sp, s.billeder, s.lyde, s.brugt, s.roert, s.proeve = {}, {}, {}, {}, time.time(), proeve; s.tegner = 0
         s.til_lobby()
     def til_lobby(s):
@@ -77,7 +78,7 @@ class Spil:
         s.fokus_antal, s.paa_antal, s.priser, s.mission, s.pokal = {}, {}, [], None, None
         s.nulstil_runde()
         holdt = {p["foto"] for p in s.sp.values()}
-        s.billeder = {k: v for k, v in s.billeder.items() if k in holdt}; s.lyde = {}
+        s.billeder = {k: v for k, v in s.billeder.items() if k in holdt or any(k == f[1] for f in s.fest)}; s.lyde = {}
         for p in s.sp.values(): p.update(point=0, raket=0, sidst=None, tal={})
     def nulstil_runde(s):
         s.o, s.felt, s.vent, s.svar, s.tider, s.stemmer, s.bidrag = {}, {}, {}, {}, {}, {}, []
@@ -528,7 +529,9 @@ class Spil:
         for i, p in s.sp.items():
             if not p.get("test"): continue
             if not p["foto"]: ud.append(dict(id="selfie-" + i, i=i, k="selfie", n=nummer(i)))
-            u = s.felt.get(i) if s.fase == "svar" else None
+            u = s.felt.get(i) if s.fase == "svar" else None; nu = time.time(); n = max(1, sum(bool(x.get("test")) for x in s.sp.values()) / 5)
+            if "fest" not in p: p["fest"] = nu + random.uniform(12, 90) * n
+            if p["foto"] and nu > p["fest"] and s.fase != "affyr" and (not u or i in s.svar): ud.append(dict(id=f"fest-{i}-{int(p['fest'])}", i=i, k="fest", n=nummer(i), med=[nummer(random.choice([j for j in s.sp if j != i] or [i]))]))
             if not u or u["k"] not in ("tegn", "foto") or i in s.svar: continue
             med = next((g for g in s.x.get("par", ()) if i in g), ()) if isinstance(s.x, dict) else ()
             j = dict(id=f"{s.trin}-{i}", i=i, k=u["k"], n=nummer(i), nr=s.q["nr"], rest=round(max(1, s.frist - time.time()), 1), med=[nummer(m) for m in med if m != i and m in s.sp])
@@ -541,6 +544,9 @@ class Spil:
         if d.get("job") == "selfie-" + i:
             if not p["foto"]: p["foto"] = s.gem_foto(d)
             return True
+        if str(d.get("job")).startswith("fest-" + i):
+            if time.time() < p.get("fest", 0): return False
+            p["fest"] = time.time() + random.uniform(40, 120) * max(1, sum(bool(x.get("test")) for x in s.sp.values()) / 5); s.gem_fest(i, d); return True
         u = s.felt.get(i)
         if s.fase != "svar" or d.get("job") != f"{s.trin}-{i}" or not u or u["k"] not in ("tegn", "foto") or i in s.svar: return False
         ny = s.gem_foto(d)
@@ -557,7 +563,7 @@ class Spil:
             if u.get("live") or u.get("blind"): s.live[i] = n
             return n
         if k == "lyd": n = secrets.token_hex(12); s.lyde[n] = testlyd(R.randint(200, 700)); return n
-        if k == "skriv": return "🎉🥴🍕💸😴" if u.get("emoji") else R.choice(TESTSVAR)
+        if k == "skriv": return "".join(R.sample("🎉🥴🍕💸😴🏖️🐶🚲💔🎸🏠✈️🤒🍾👶🎓".replace("\ufe0f", ""), 5)) if u.get("emoji") else R.choice(TREORD) if s.q["nr"] == "38" else R.choice(TESTSVAR)
         if k == "liste": return [R.choice(TESTSVAR) for _ in u["felter"]]
         if k == "tal": return R.randint(20, 900)
         if k == "valg": return s.x["ord"] if s.q["type"] == "live" and s.x.get("ord") in u["valg"] and R.random() < .65 else R.choice(u["valg"])
@@ -644,14 +650,14 @@ class Spil:
         s.bidrag = [dict(id=secrets.token_hex(4), af=i, v=v, t=t) for i, v in s.svar.items() if i in s.sp]; random.shuffle(s.bidrag)
         return s.bidrag
     def afstem(s, titel=None):
-        s.omg.append(dict(bedst=True, titel=titel or ("Hvilken lyd er bedst?" if s.o.get("ind") == "lyd" else "Hvad er bedst?"), vis=None, valg=[dict(id=b["id"], v=b["v"], t=b["t"]) for b in s.bidrag], facit=None, sek=TID["stem"] + (5 * len(s.bidrag) if s.o.get("ind") == "lyd" else 0)))
+        s.omg.append(dict(bedst=True, titel=titel or ("Hvilken lyd er bedst?" if s.o.get("ind") == "lyd" else "Hvad er bedst?"), vis=None, valg=[dict(id=b["id"], v=b["v"], t=b["t"], foer=s.sp[b["af"]]["foto"] if s.o.get("foer") and b["af"] in s.sp else "") for b in s.bidrag], facit=None, sek=TID["stem"] + (5 * len(s.bidrag) if s.o.get("ind") == "lyd" else 0)))
         s.naeste_omg()
     def naeste_omg(s):
         if s.q["type"] == "hoved": return s.naeste_dilemma()
         if not s.omg: return s.resultat()
         s.nu = s.omg.pop(0); s.stemmer, s.tider = {}, {}
-        if s.nu.get("bedst") and s.o.get("ind") == "tegn":        # tegningerne vises én ad gangen i stort, før der stemmes
-            n = len(s.nu["valg"]); s.nu["per"] = max(4, min(6, 45 / n)); return s.skift("vis", n * s.nu["per"])
+        if s.nu.get("bedst") and s.o.get("ind") in ("tegn", "foto"):        # tegninger og fotos vises én ad gangen i stort, før der stemmes
+            n = len(s.nu["valg"]); s.nu["per"] = max(4, min(6, 45 / n)) if s.o["ind"] == "tegn" else max(2.8, min(4.5, 34 / n)); return s.skift("vis", n * s.nu["per"])
         s.aabn_stem()
     def aabn_stem(s): s.nu["fra"] = time.time(); s.skift("stem", s.nu["sek"])
     def slut_omg(s):
@@ -694,11 +700,12 @@ class Spil:
             bl.insert(0, dict(k="stor", v=f"{v[0]} vinder stafetten!" if len(v) == 1 else "Delt sejr: " + " og ".join(v) if v else "Ingen stemte"))
         s.faerdig(bl)
     def faerdig(s, blokke):
+        bedst = max((x for x, _ in s.pl.values()), default=0); vinder = [i for i, (x, _) in s.pl.items() if x == bedst and i in s.sp] if bedst >= 5 else []
         for i, p in s.sp.items():
-            plus, tekst = s.pl.get(i, (0, "Se op på fjernsynet.")); raket = p["raket"] == s.nr
+            plus, tekst = s.pl.get(i, (0, "Ingen point denne gang.")); raket = p["raket"] == s.nr
             if raket: plus *= 2
             p["point"] += plus; p["sidst"] = dict(plus=plus, tekst=tekst, raket=raket)
-        s.res = dict(blokke=blokke); s.skift("resultat")
+        s.res = dict(blokke=blokke, vinder=vinder if len(vinder) <= 2 and len(s.pl) > 2 else []); s.skift("resultat")
     def tael(s, i, hvad, n):
         if i in s.sp: t = s.sp[i]["tal"]; t[hvad] = t.get(hvad, 0) + n
     def personvalg(s, facit, kan):
@@ -1003,13 +1010,13 @@ class Spil:
         skjul = s.fase == "svar" and s.q and (s.q["type"] in ("bombe", "klokke") or s.o.get("spil") == "blind" or s.q["type"] in ("faelles", "raab") and s.x.get("start"))     # uret må ikke hjælpe
         ud = dict(fase=s.fase, trin=s.trin, nr=s.nr, runder=len(s.plan), q=s.q, spillere=s.stilling(), rest=round(max(0, s.frist - time.time()), 1) if s.frist and not skjul else None, hurtig=s.fase == "svar" and bool(s.q) and (s.q["type"] in HURTIG or s.o.get("spil") == "lunte"))
         if s.fase in ("vis", "stem", "afsloer"):
-            n = s.nu; ud["omg"] = dict(titel=n["titel"], vis=n.get("vis"), valg=[dict(id=v["id"], v=v["v"], t=v["t"]) for v in n["valg"]], bedst=bool(n.get("bedst")), per=n.get("per"), igen=len(s.omg))
+            n = s.nu; ud["omg"] = dict(titel=n["titel"], vis=n.get("vis"), valg=[dict(id=v["id"], v=v["v"], t=v["t"], foer=v.get("foer", "")) for v in n["valg"]], bedst=bool(n.get("bedst")), per=n.get("per"), igen=len(s.omg))
             if s.fase == "afsloer": ud["omg"].update(facit=n["facit"], svar=n.get("svar", ""), hvem={v["id"]: [i for i, x in n["stemmer"].items() if x == v["id"]] for v in n["valg"]})
         return ud
     def tv(s):
         ud = s.faelles(); a = set(s.aktive())
         ud.update(stemmer=stemmerne(), program=[dict(navn=OPG[k]["navn"], ikon=OPG[k]["ikon"]) for k in s.plan], film=filmene(), kommer=(s.film[s.nr] if s.nr < len(s.film) else None if s.proeve else "slut") if s.film else None, titel=OPG[s.plan[s.nr]]["navn"] if s.plan and s.nr < len(s.plan) else "", filmnu=s.film[s.nr - 1] if s.film and s.nr else None, proeve=s.proeve)
-        s.emojier = [e for e in s.emojier if e[3] > time.time() - 4][-60:]; ud.update(egen=s.egen, testjob=s.testjob() if time.time() - s.tegner < 5 else None, emojier=[e[:3] for e in s.emojier])
+        s.emojier = [e for e in s.emojier if e[3] > time.time() - 4][-60:]; ud.update(egen=s.egen, fest=[f for f in s.fest if f[2] in s.sp], testjob=s.testjob() if time.time() - s.tegner < 5 else None, emojier=[e[:3] for e in s.emojier])
         rest = s.roert + GLEMT - time.time(); ud.update(lukker=max(0, math.ceil(rest)) if rest <= min(LUKVARSEL, GLEMT / 2) else None, kode=s.kode, adresse=ADRESSE, mindst=MINDST, vaek=[i for i in s.sp if i not in a], test=sum(bool(p.get("test")) for p in s.sp.values()))
         if s.fase in ("svar", "stem", "affyr"): ud["skal"] = [i for i in s.sp if s.maa(i)]; ud["svaret"] = [i for i in (s.svar if s.fase == "svar" else s.stemmer) if i in s.sp]
         if s.fase == "svar":
@@ -1055,6 +1062,10 @@ class Spil:
         except (ValueError, TypeError): b = b""
         if not jpeg_ok(b): raise Fejl("Billedet kunne ikke bruges. Prøv igen.")
         k = secrets.token_hex(12); s.billeder[k] = b; return k
+    def gem_fest(s, i, d):
+        """Et billede fra festen, som ikke hører til en opgave. Fjernsynet viser det som polaroid"""
+        s.festtal += 1; s.fest.append((s.festtal, s.gem_foto(d), i))
+        while len(s.fest) > 40: s.billeder.pop(s.fest.pop(0)[1], None)
     def gem_lyd(s, d):
         try: b = base64.b64decode(d.get("lyd") or "", validate=True)
         except (ValueError, TypeError): b = b""
@@ -1126,6 +1137,9 @@ class Spil:
         if h != "status": s.roert = nu          # kun rigtige tryk tæller, ikke at siden bare er åben
         if h == "selfie":
             gl = p["foto"]; p["foto"] = s.gem_foto(d); s.billeder.pop(gl, None)
+        elif h == "festfoto":
+            if nu - p.get("festfoto", 0) < 5: raise Fejl("Vent et øjeblik, før du sender det næste.", 429)
+            s.gem_fest(i, d); p["festfoto"] = nu
         elif h == "emoji":
             l = d.get("svar"); l = [e for e in l if isinstance(e, str) and e in EMOJIER][:4] if isinstance(l, list) else []
             if nu - p.get("emo", 0) >= .25:                    # højst en håndfuld ad gangen, så ingen kan fylde skærmen alene

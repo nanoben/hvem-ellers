@@ -61,7 +61,10 @@
    "Tegn dit værste nytårsminde",
    "Tegn dit drømmehus",
    "Tegn dig selv som dyr",
-   "Tegn det, du er allermest bange for"
+   "Tegn det, du er allermest bange for",
+   "Tegn det pinligste, du har gjort i år",
+   "Tegn din nytårsaften om 50 år",
+   "Tegn det, du ønsker dig allermest"
   ],
   "hvordan": "Tegn, så ingen kan se, at det er dig. Bagefter gætter alle, hvem der tegnede hvad."
  },
@@ -76,7 +79,9 @@
   "tekster": [
    "Byg verdens vildeste kransekage sammen",
    "Tegn en nytårsfest på månen sammen",
-   "Tegn et uhyre, der hader nytår, sammen"
+   "Tegn et uhyre, der hader nytår, sammen",
+   "Tegn en kæmpe bordbombe, der springer, sammen",
+   "Tegn den bedste ferie i 2027 sammen"
   ],
   "hvordan": "I tegner videre på den samme tegning og har få sekunder hver. Bagefter stemmer I om det bedste stykke."
  },
@@ -92,7 +97,10 @@
    "Tegn en kransekage",
    "Tegn en hest med festhat",
    "Tegn dig selv, mens du danser",
-   "Tegn en torsk med slips"
+   "Tegn en torsk med slips",
+   "Tegn et hus med røg i skorstenen",
+   "Tegn en kat i festhumør",
+   "Tegn et spøgelse med butterfly"
   ],
   "hvordan": "Din skærm er sort. Stregen kan kun ses på fjernsynet."
  },
@@ -105,7 +113,10 @@
   "tekster": [
    "Tegn en nytårsraket",
    "Tegn et ansigt med festhat",
-   "Tegn en snemand på ferie"
+   "Tegn en snemand på ferie",
+   "Tegn et uhyre med fødselsdag",
+   "Tegn en edderkop i smoking",
+   "Tegn et spøgelse til fest"
   ],
   "hvordan": "I tegner hver jeres halvdel af det samme motiv. Du ser kun din egen."
  },
@@ -127,7 +138,15 @@
    "Sikkerhedsbriller",
    "Nytårstale",
    "Festhat",
-   "Midnat"
+   "Midnat",
+   "Nytårsraket",
+   "Skål",
+   "Snemand",
+   "Spøgelse",
+   "Hotdog",
+   "Fest på månen",
+   "Kat",
+   "Sydferie"
   ],
   "tekster": [
    "Hvad tegner {navn}?"
@@ -153,7 +172,8 @@
   "type": "bidrag",
   "ind": "tegn",
   "tekster": [
-   "Bordbomben springer. Tegn det, der flyver ud"
+   "Bordbomben springer. Tegn det, der flyver ud",
+   "Tegn det, du helst ville finde i en bordbombe"
   ],
   "hvordan": "Jo mærkeligere, jo bedre."
  },
@@ -164,7 +184,8 @@
   "type": "bidrag",
   "ind": "tegn",
   "tekster": [
-   "Tegn det, {navn} laver til sig selv kl. 03 i nat"
+   "Tegn det, {navn} laver til sig selv kl. 03 i nat",
+   "Tegn {navn}s morgenmad den 1. januar"
   ],
   "hvordan": "Køleskabet er næsten tomt."
  },
@@ -175,7 +196,8 @@
   "type": "bidrag",
   "ind": "tegn",
   "tekster": [
-   "Tegn {navn}s 2026 i ét billede"
+   "Tegn {navn}s 2026 i ét billede",
+   "Tegn {navn}s 2027 i ét billede"
   ],
   "hvordan": "Hele året på én tegning."
  },
@@ -187,7 +209,9 @@
   "ind": "foto",
   "sek": 40,
   "tekster": [
-   "BANG! Vis dit mest forskrækkede ansigt"
+   "BANG! Vis dit mest forskrækkede ansigt",
+   "Vis dit ansigt, når naboens raket lander i din have",
+   "Vis dit ansigt, når nogen siger: »Skal vi ikke synge en sang?«"
   ],
   "hvordan": "Tag en selfie med det samme. Ingen forberedelse!"
  },
@@ -202,7 +226,11 @@
   "tekster": [
    "Find noget guldfarvet",
    "Find noget, der bobler",
-   "Find noget, der kun findes i 2026"
+   "Find noget, der kun findes i 2026",
+   "Find noget, der kan larme",
+   "Find noget, der ligner en raket",
+   "Find noget, der er ældre end værten",
+   "Find det grimmeste i hele stuen"
   ],
   "hvordan": "Op af stolen! Tag et billede af det."
  },
@@ -232,7 +260,11 @@
    "Vær en raket og dens lunte",
    "Vær en champagneflaske og proppen",
    "Vær en hest og dens rytter",
-   "Vær Titanic og isbjerget"
+   "Vær Titanic og isbjerget",
+   "Vær et springvand og en fugl",
+   "Vær en toaster og brødet, der springer op",
+   "Vær en bro og et skib",
+   "Vær to statuer, der hader hinanden"
   ],
   "hvordan": "To og to. Få en anden til at tage billedet med din telefon."
  },
@@ -245,7 +277,9 @@
   "kamera": "rulle",
   "sek": 90,
   "tekster": [
-   "Find dit bedste billede fra 2026 i kamerarullen"
+   "Find dit bedste billede fra 2026 i kamerarullen",
+   "Find dit sjoveste billede fra 2026 i kamerarullen",
+   "Find det mærkeligste billede i din kamerarulle"
   ],
   "hvordan": "Vælg et uden dig selv på. Bagefter gætter alle, hvis det er."
  },
@@ -300,7 +334,12 @@
    "Efterlign 🦖",
    "Efterlign 😇",
    "Efterlign 🐡",
-   "Efterlign 🗿"
+   "Efterlign 🗿",
+   "Efterlign 🥶",
+   "Efterlign 😴",
+   "Efterlign 👻",
+   "Efterlign 🦁",
+   "Efterlign 🤡"
   ],
   "hvordan": "Tag en selfie, der ligner."
  },
@@ -351,7 +390,14 @@
    "Jeg har spist aftensmad i sengen i år",
    "Jeg har glemt en vigtig fødselsdag i år",
    "Jeg har sagt, at jeg var på vej, før jeg var gået hjemmefra",
-   "Jeg har købt noget i år, som jeg aldrig har brugt"
+   "Jeg har købt noget i år, som jeg aldrig har brugt",
+   "Jeg har grinet på et helt forkert tidspunkt i år",
+   "Jeg har googlet mig selv i år",
+   "Jeg har givet en anden skylden for en prut",
+   "Jeg har sunget højt i bilen i denne uge",
+   "Jeg har taget det sidste stykke uden at spørge",
+   "Jeg har lagt mig syg uden at være det",
+   "Jeg har glemt navnet på en i dette rum"
   ],
   "hvordan": "Kun antallet bliver vist, aldrig navnene."
  },
@@ -365,7 +411,13 @@
    "Hvem holder længst på dansegulvet?",
    "Hvem ville klare sig bedst på en øde ø?",
    "Hvem er mest vågen kl. 03?",
-   "Hvem er værst til at tabe i spil?"
+   "Hvem er værst til at tabe i spil?",
+   "Hvem ville blive den bedste statsminister?",
+   "Hvem bruger længst tid på badeværelset?",
+   "Hvem ville holde kortest tid uden telefon?",
+   "Hvem er bedst til at finde på undskyldninger?",
+   "Hvem ville vinde en madkrig?",
+   "Hvem fortæller de længste historier?"
   ],
   "hvordan": "Tryk i rækkefølge, med den, der passer bedst, først. Point for at ramme gruppens mening."
  },
@@ -440,7 +492,13 @@
    "Hvem af jer græder først til en film?",
    "Hvem af jer kører bedst bil?",
    "Hvem af jer ville vinde i armlægning?",
-   "Hvem af jer har det pæneste hjem?"
+   "Hvem af jer har det pæneste hjem?",
+   "Hvem af jer bruger flest penge på ligegyldige ting?",
+   "Hvem af jer er værst om morgenen?",
+   "Hvem af jer ville klare sig bedst i et realityshow?",
+   "Hvem af jer er mest stædig?",
+   "Hvem af jer danser bedst?",
+   "Hvem af jer glemmer flest ting?"
   ],
   "tekster": [
    "Hvor enige er de to?"
@@ -455,9 +513,11 @@
   "ind": "skriv",
   "emoji": true,
   "tekster": [
-   "Beskriv dit 2026 med højst fem emojis"
+   "Beskriv dit 2026 med højst fem emojis",
+   "Beskriv din juleaften med højst fem emojis",
+   "Beskriv dit nytårsforsæt med højst fem emojis"
   ],
-  "hvordan": "Bagefter gætter alle, hvis år det er."
+  "hvordan": "Bagefter gætter alle, hvem der har skrevet hvad."
  },
  "32": {
   "navn": "Skærmtid",
@@ -478,7 +538,9 @@
   "type": "bidrag",
   "ind": "skriv",
   "tekster": [
-   "Beskriv {navn}s år med præcis tre ord"
+   "Beskriv {navn}s år med præcis tre ord",
+   "Beskriv {navn} til fest med præcis tre ord",
+   "Giv {navn} et råd til 2027 med præcis tre ord"
   ],
   "hvordan": "Tre ord. Ikke fire."
  },
@@ -618,7 +680,13 @@
    "Få nogen til at synge en linje",
    "Få nogen til at rejse sig",
    "Få nogen til at sige »det passer ikke«",
-   "Få en til at give dig noget at spise"
+   "Få en til at give dig noget at spise",
+   "Få nogen til at fortælle en vits",
+   "Få nogen til at tage et billede af dig",
+   "Få nogen til at sige »godt nytår« før tid",
+   "Få nogen til at vise dig et dansetrin",
+   "Få nogen til at hente noget til dig",
+   "Få to andre til at give hinanden hånden"
   ],
   "tekster": [
    "En af jer har fået en hemmelig mission"

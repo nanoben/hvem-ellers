@@ -70,6 +70,8 @@ footer,header{position:relative;z-index:4}
 #fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}.ord{display:inline-block}
 #begynd{position:fixed;inset:0;z-index:40;background:#000 url(/plakat.jpg) center/cover;display:grid;place-content:end center;padding-bottom:9vh}#begynd button{font:900 5vh inherit;font-family:inherit;font-size:5vh;font-weight:900;background:var(--koral);color:var(--blaek);border:.8vh solid var(--creme);border-radius:3vh;padding:2vh 6vh}
 #menu{position:fixed;inset:0;z-index:45;overflow:auto;display:grid;place-content:center;justify-items:center;gap:3vh;padding:4vh 5vw;background:linear-gradient(#180d36bf,#180d36bf),url(/scene.jpg) center/cover var(--bund)}#menu ul{list-style:none;margin:0;padding:0;display:grid;gap:1.6vh;width:min(88vw,120vh)}#menu li{display:flex;align-items:center;gap:2.4vh;background:#180d36e6;border-radius:2.4vh;padding:1.6vh 2.4vh;font-size:2.5vh}#menu li b{font-size:4.4vh;letter-spacing:.1em;color:var(--sol)}#menu li span{flex:1;min-width:0;overflow-wrap:anywhere}#menu button{font:inherit;font-weight:800;font-size:2.4vh;border:.25vh solid #ffffff66;background:none;color:var(--creme);border-radius:1.4vh;padding:1.2vh 2.4vh}#menu button.stor{background:var(--koral);border-color:var(--koral);color:var(--blaek)}#menu>button{font-size:3.6vh}
+.sejr{display:flex;align-items:center;justify-content:center;gap:4vh;max-width:94vw}.sejr>.vinderbil{flex:none;flex-wrap:nowrap;max-width:none}.sejr>.resten{display:grid;gap:1.6vh;justify-items:center;align-items:center}.resten .b small{font-size:1.9vh;max-width:22vh;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vinderbil .b{animation:udstil .7s cubic-bezier(.2,1.5,.4,1) both;box-shadow:0 0 7vh #ffc14599}.vinderbil .b small{font-size:2.8vh;font-weight:900}.titel.rundens{font-weight:900;font-size:6.4vh;line-height:1.05}.tale.kunemoji{font-size:13vh;line-height:1.15;padding:2vh 5vh;letter-spacing:.04em;max-width:none}.omhandler{opacity:.85;margin:-1.6vh 0 0}.valg .stjerner{background:#2b1760;border-color:#ffc14588}
+#fest{position:fixed;z-index:62;right:3vw;bottom:11vh}body.resultat .polaroid img{width:25vh;height:25vh}body.resultat .polaroid figcaption{font-size:2.4vh;line-height:4.6vh;max-width:25vh}body.med #fest{right:auto;left:5vw}.polaroid{margin:0;background:#fffdf6;padding:1.4vh 1.4vh 0;border-radius:.6vh;box-shadow:0 2vh 6vh #000b;transform:rotate(var(--v));animation:polind .7s cubic-bezier(.2,1.4,.4,1) both;cursor:pointer}.polaroid img{display:block;width:36vh;height:36vh;object-fit:cover}.polaroid figcaption{color:#1b1f2e;font-weight:800;font-size:3vh;line-height:6vh;text-align:center;max-width:36vh;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.polaroid.ud{transition:transform .45s ease-in,opacity .45s;transform:translateY(20vh) rotate(var(--v));opacity:0;animation:none}@keyframes polind{from{transform:translateY(60vh) rotate(22deg);opacity:0}}
 #emo{position:fixed;inset:0;z-index:61;pointer-events:none;overflow:hidden;contain:strict}#emo div{position:absolute;bottom:-14vh;display:grid;justify-items:center;font-size:8vh;line-height:1.1;animation:emoop var(--t) linear forwards;will-change:transform}#emo span{animation:emovug 1.3s ease-in-out infinite alternate}#emo small{font-size:2vh;font-weight:800;background:#180d36cc;border-radius:99px;padding:.2vh 1.2vh;color:var(--creme)}#emo .raket{animation-timing-function:cubic-bezier(.6,0,.9,.6)}#emo .raket span{animation:none;transform:rotate(-45deg)}
 @keyframes emoop{0%{transform:translateY(0) scale(.6)}12%{transform:translateY(-16vh) scale(1.1)}80%{opacity:1}100%{transform:translateY(-118vh) scale(1);opacity:0}}@keyframes emovug{from{transform:translateX(-2vh) rotate(-9deg)}to{transform:translateX(2vh) rotate(9deg)}}
 #lukker{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#0d0622d9;text-align:center}#lukker[hidden]{display:none}#lukker>div{display:grid;justify-items:center;gap:2vh;background:var(--dyb);border:.4vh solid var(--sol);border-radius:3vh;padding:5vh 7vh}#lukker h2{margin:0;font-size:6vh}#lukker p{margin:0;font-size:3vh}#lukker b{font-size:10vh;line-height:1;color:var(--sol);font-variant-numeric:tabular-nums}#lukker button{font:inherit;font-weight:800;font-size:3vh;border:0;border-radius:1.6vh;padding:1.6vh 4vh;background:var(--koral);color:var(--blaek);cursor:pointer}
@@ -97,7 +99,7 @@ footer,header{position:relative;z-index:4}
 .kegle{position:absolute;left:50%;bottom:0;width:44vh;height:110vh;margin-left:-22vh;background:linear-gradient(0deg,#fff6cc66,#fff6cc05);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform-origin:50% 0;opacity:0;transition:opacity .4s;pointer-events:none}.moerke .kegle,.sejr .kegle{opacity:1}.moerke .kegle{animation:soeg 1.7s ease-in-out infinite alternate}.moerke .kegle+.kegle{animation-direction:alternate-reverse}@keyframes soeg{from{transform:rotate(-27deg)}to{transform:rotate(27deg)}}
 </style></head><body>
 <header><span id="runde">Hvem ellers?!</span><span id="ur" hidden></span></header><div id="toast" aria-hidden="true"></div><div id="sloer" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas><main id="scene"></main><div id="over" aria-hidden="true"></div><div id="emo" aria-hidden="true"></div><div id="menu" hidden></div><div id="byg" hidden></div><div id="begynd" hidden><button>Begynd aftenen</button></div>
-<div id="lukker" role="alertdialog" aria-labelledby="lukkertitel" hidden><div><h2 id="lukkertitel">Er I her stadig?</h2><p>Ingen har spillet i et stykke tid. Spillet lukker om</p><b id="lukkertid"></b><button class="stor">Vi er her endnu</button></div></div>
+<div id="fest"></div><div id="lukker" role="alertdialog" aria-labelledby="lukkertitel" hidden><div><h2 id="lukkertitel">Er I her stadig?</h2><p>Ingen har spillet i et stykke tid. Spillet lukker om</p><b id="lukkertid"></b><button class="stor">Vi er her endnu</button></div></div>
 <footer><span id="fejl" role="status"></span>
 <label id="lvalg">Længde <select id="runder"><option value="6">Kort (6 runder)</option><option value="12" selected>Mellem (12 runder)</option><option value="18">Lang (18 runder)</option><option value="30">Hele aftenen (30 runder)</option></select></label>
 <button id="vaelg">Vælg opgaver</button>
@@ -141,9 +143,12 @@ async function spilAlle(l){const nr=++lydKoe;for(let i=0;i<l.length;i++){if(nr!=
 const ramme=(t,e,navn)=>{const r=s.q.ramme;if(!r)return e;
   if(r==="avis")return el("div",{class:"avis"},el("i",{text:"Nytårsposten · 1. januar 2027"}),e);if(r==="sms")return el("div",{class:"sms"},e);
   if(r==="flaske")return el("div",{class:"flaske"},e);if(r==="tale")return el("div",{class:"taler"},e,el("i",{text:"🇩🇰 Nytårstale 🇩🇰"}));return e};
-function bidragene(l,stor){const n=l.length,h=stor&&l[0].t!=="halv"&&n<=8?n<=3?44:n===4?32:26:n<=2?38:n<=4?32:n<=8?21:n<=12?14:11;
+function bidragene(l,stor,fast){const n=l.length,par=l.some(b=>b.foer),plads=stor&&l[0].t!=="halv"&&n<=8?(par?(n<=3?[28,3]:n===4?[27,2]:n<=6?[25,3]:[20,4]):(n<=3?[44,3]:n===4?[36,4]:n===5?[27,5]:n===6?[27,3]:[26,4])):null,h=fast||plads&&plads[0]||(stor&&l[0].t!=="halv"&&n<=8?n<=3?44:n===4?32:26:n<=2?38:n<=4?32:n<=8?21:n<=12?14:11);
   const boks=el("div",{class:"bidrag"+(stor?" store":"")},...l.map((b,i)=>{const p=b.af&&hvem(b.af),navn=b.navne||(p&&p.navn);
-    return el("div",{class:"b"+(b.top?" top":"")},ramme(b.t,b.foer?el("span",{class:"foer"},el("img",{src:"/foto/"+b.foer,alt:"Før"}),indhold(b.t,b.v)):indhold(b.t,b.v)),b.t==="trin"&&!navn?el("small",{text:b.v.navn}):null,b.t==="lyd"&&!navn?el("small",{text:"Lyd "+(i+1)}):null,stor?el("small",{text:"Nr. "+(i+1)}):null,navn?el("small",{text:navn+(b.n===undefined?"":" · "+b.n+(b.n===1?" stemme":" stemmer"))}):null)}));boks.style.setProperty("--h",h+"vh");return boks}
+    return el("div",{class:"b"+(b.top?" top":"")},ramme(b.t,b.foer?el("span",{class:"foer"},el("img",{src:"/foto/"+b.foer,alt:"Før"}),indhold(b.t,b.v)):indhold(b.t,b.v)),b.t==="trin"&&!navn?el("small",{text:b.v.navn}):null,b.t==="lyd"&&!navn?el("small",{text:"Lyd "+(i+1)}):null,stor?el("small",{text:"Nr. "+(i+1)}):null,navn?el("small",{text:navn+(b.n===undefined?"":" · "+b.n+(b.n===1?" stemme":" stemmer"))}):null)}));boks.style.setProperty("--h",h+"vh");if(plads)boks.style.maxWidth="min(94vw,"+(plads[1]*(h*(par?2:1)+7))+"vh)";return boks}
+/* Vinderen fylder mest, og de andre står ved siden af */
+function sejr(l){const top=l.filter(b=>b.top),rest=l.filter(b=>!b.top),par=l[0].foer;if(!top.length||top.length>2||!rest.length||["lyd","tekst","halv"].includes(l[0].t))return bidragene(l);
+  const n=rest.length,k=n===1?1:n<=6&&!par?Math.ceil(n/2):n<=6?2:Math.ceil(n/3),v=bidragene(top,false,par?(top.length>1?22:30):top.length>1?32:42),a=bidragene(rest,false,par?(n<=4?13:11):n===1?26:n<=6?17:11);v.classList.add("vinderbil");a.classList.add("resten");a.style.gridTemplateColumns="repeat("+k+",auto)";return el("div",{class:"sejr"},v,a)}
 function pointrad(){return el("div",{class:"rang"},...s.spillere.map(p=>{const x=s.plus[p.id];return person(p,"",el("b",{text:p.point+(x&&x.plus?" (+"+x.plus+(x.raket?" 🚀":"")+")":"")}))}))}
 function visLobby(){
   const url=s.adresse+"#"+s.kode;
@@ -166,10 +171,10 @@ setInterval(()=>{if(himlen&&s&&s.fase==="affyr"&&!finaleKoert&&s.raketter.length
 setInterval(()=>{const k=document.querySelector(".klok");if(k)k.textContent=new Date().toLocaleTimeString("da-DK",{hour12:false}).replaceAll(".",":")},250);
 function blok(b){
   if(b.k==="tekst")return el("p",{text:b.v});if(b.k==="stor")return el("div",{class:"titel stort",text:b.v});if(b.k==="tale")return el("div",{class:"tale",text:b.v});
-  if(b.k==="billede")return el("img",{class:"stortbillede",src:"/foto/"+b.v,alt:""});if(b.k==="bidrag")return bidragene(b.l);
+  if(b.k==="billede")return el("img",{class:"stortbillede",src:"/foto/"+b.v,alt:""});if(b.k==="bidrag")return sejr(b.l);
   if(b.k==="folk"){const l=b.l.filter(x=>hvem(x.id)),st=l.filter(x=>x.top).length<=3;return el("div",{class:"folk"},...l.map(x=>person(hvem(x.id),x.top&&st?"stor":"",el("b",{text:x.under}))))}
   if(b.k==="valg")return el("div",{class:"valg vist"},...b.l.map(v=>el("div",{class:v.ok?"ok":""},el("span",{text:v.v}),el("div",{class:"folk"},...v.hvem.map(hvem).filter(Boolean).map(p=>person(p,"mini"))))))}
-function visResultat(){return [el("h1",{class:"kort",text:s.q.tekst}),...s.res.blokke.map(blok),pointrad()]}
+function visResultat(){const v=(s.res.vinder||[]).map(hvem).filter(Boolean),stor=s.res.blokke.some(b=>b.k==="stor"||b.k==="tale");return [el("h1",{class:"kort",text:s.q.tekst}),v.length&&!stor?el("div",{class:"titel rundens",text:v.map(p=>p.navn).join(" og ")+(v.length>1?" deler sejren!":" vinder runden!")}):null,...s.res.blokke.map(blok),pointrad()]}
 /* Det, der gættes på */
 function visning(v){
   if(!v)return null;
@@ -179,20 +184,20 @@ function visning(v){
   if(v.t==="raekke")return bidragene(v.v.map(x=>({v:x,t:"foto"})));
   if(v.t==="lyd")return el("div",{class:"folk"},v.i&&hvem(v.i)?person(hvem(v.i),"stor"):null,indhold("lyd",v.v));
   if(v.t==="foto")return el("img",{class:"stortbillede"+(s.q.gruppe==="tegn"?" kaempe":""),src:"/foto/"+v.v,alt:""});
-  if(v.t==="halv")return halvt(v.v);return el("div",{class:"tale",text:v.v})}
+  if(v.t==="halv")return halvt(v.v);return el("div",{class:"tale"+(/[\p{L}\d]/u.test(v.v)?"":" kunemoji"),text:v.v})}
 /* Udstillingen: hver tegning fylder skærmen i nogle sekunder, før der stemmes */
 let udNr=-1;
-function visUdstil(){const o=s.omg;udNr=-1;return[el("h1",{class:"kort",text:"Tegningerne er færdige"}),el("div",{class:"udstil"},...o.valg.map((v,i)=>{const b=bidragene([v]);b.style.setProperty("--h",v.t==="halv"?"56vh":"60vh");b.append(el("strong",{text:"Nr. "+(i+1)+(v.t==="trin"?" · "+v.v.navn:"")}));return b})),el("div",{class:"prikker"},...o.valg.map(()=>el("i",{},el("u",{}))))]}
+function visUdstil(){const o=s.omg;udNr=-1;return[el("h1",{class:"kort",text:s.q.tekst}),el("div",{class:"udstil"},...o.valg.map((v,i)=>{const b=bidragene([v]);b.style.setProperty("--h",v.t==="halv"?"56vh":v.foer?"48vh":"60vh");b.append(el("strong",{text:"Nr. "+(i+1)+(v.t==="trin"?" · "+v.v.navn:"")}));return b})),el("div",{class:"prikker"},...o.valg.map(()=>el("i",{},el("u",{}))))]}
 function udstilTik(){const u=scene.querySelector(".udstil");if(!u||!s||s.fase!=="vis"||!udloeb)return;const per=s.omg.per,n=s.omg.valg.length,t=n-Math.max(0,udloeb-Date.now())/1000/per,i=Math.max(udNr,Math.min(n-1,Math.max(0,Math.floor(t))));
   if(i!==udNr){udNr=i;[...u.children].forEach((e,j)=>e.classList.toggle("nu",i===j));tone(660,.12);tone(990,.2,.09)}
   scene.querySelectorAll(".prikker u").forEach((e,j)=>e.style.width=(j<i?100:j>i?0:Math.min(100,Math.max(0,(t-i)*100)))+"%")}
 setInterval(udstilTik,100);
 function visGaet(){
-  const o=s.omg,slut=s.fase==="afsloer",t=o.valg[0].t,d=[el("h1",{class:"kort",text:o.titel}),visning(o.vis)];
+  const o=s.omg,slut=s.fase==="afsloer",t=o.valg[0].t,d=[el("h1",{class:"kort",text:o.titel}),s.q.type!=="hoved"&&o.titel!==s.q.tekst&&(o.bedst||t==="person"||t==="tekst"&&!/^⭐/.test(o.valg[0].v))?el("p",{class:"omhandler",text:s.q.tekst}):null,visning(o.vis)];
   if(o.bedst)d.push(bidragene(o.valg,!!o.per),el("p",{text:"Stem på telefonen. Du kan ikke stemme på dig selv."}));
   else if(t==="person"&&!slut)d.push(el("div",{class:"folk"},...o.valg.map(v=>hvem(v.id)).filter(Boolean).map(p=>person(p))));
   else if(t==="person"&&slut&&hvem(o.facit))d.push(person(hvem(o.facit),"stor",el("b",{text:o.svar||""})),el("p",{text:o.hvem[o.facit].length?o.hvem[o.facit].map(hvem).filter(Boolean).map(p=>p.navn).join(", ")+" gættede rigtigt":"Ingen gættede rigtigt!"}));
-  else d.push(el("div",{class:"valg"+(slut?" vist":"")+(o.valg.length>6?" taet":"")},...o.valg.map(v=>el("div",{class:slut&&v.id===o.facit?"ok":""},el("span",{text:v.v}),slut?el("div",{class:"folk"},...(o.hvem[v.id]||[]).map(hvem).filter(Boolean).map(p=>person(p,"mini"))):null))));
+  else d.push(el("div",{class:"valg"+(slut?" vist":"")+(o.valg.length>6?" taet":"")},...o.valg.map(v=>el("div",{class:(slut&&v.id===o.facit?"ok":"")+(/^⭐+$/.test(v.v)?" stjerner":"")},el("span",{text:v.v}),slut?el("div",{class:"folk"},...(o.hvem[v.id]||[]).map(hvem).filter(Boolean).map(p=>person(p,"mini"))):null))));
   if(!slut)d.push(svarrad());return d}
 /* Det særlige ved hver opgave, mens telefonerne er i gang */
 const HOLD=["Hold Guld","Hold Koral"];
@@ -296,7 +301,7 @@ function vis(){
   const f=s.fase,spoerg=f==="svar"||f==="stem"||f==="affyr";if(!document.body.dataset.f||document.body.dataset.f!==String(s.trin)){document.body.dataset.f=s.trin;lydKoe++;if(lydNu)lydNu.pause()}
   $("runde").textContent=s.proeve?"Prøve af opgave "+s.proeve:f==="lobby"||f==="slut"?"Godt nytår":"Runde "+s.nr+" af "+s.runder;
   if(typeof s.rest==="number"){const t=Date.now()+s.rest*1000;if(!udloeb||Math.abs(t-udloeb)>700)udloeb=t}else udloeb=0;$("ur").hidden=!udloeb||f==="vis"||f==="foer";
-  $("vaelg").hidden=f!=="lobby"||opstart||scenen||!!mellem||!!s.proeve;$("vaelg").textContent=(s.egen||[]).length?"Mine opgaver ("+s.egen.filter(k=>k!=="63").length+")":"Vælg opgaver";visEmojier();visLukker();if(f!=="lobby")$("byg").hidden=true;
+  $("vaelg").hidden=f!=="lobby"||opstart||scenen||!!mellem||!!s.proeve;$("vaelg").textContent=(s.egen||[]).length?"Mine opgaver ("+s.egen.filter(k=>k!=="63").length+")":"Vælg opgaver";visEmojier();visFest();visLukker();if(f!=="lobby")$("byg").hidden=true;
   $("lvalg").hidden=$("ltest").hidden=f!=="lobby"||opstart||scenen||!!mellem;if((s.egen||[]).length)$("lvalg").hidden=true;if(document.activeElement!==$("test"))$("test").value=String([14,7,5,3,0].find(x=>s.test>=x));$("mere").hidden=!spoerg&&f!=="foer";$("gentag").hidden=!["svar","vis","stem","afsloer","resultat"].includes(f);if(gentagTrin!==s.trin)gentagRo();$("afslut").hidden=f==="lobby"||f==="slut";
   $("videre").textContent=f==="lobby"?"Start spillet":f==="klar"?"Åbn for affyring":f==="affyr"?"Slut fyrværkeriet":spoerg?"Luk for svar":f==="slut"?podie?"Spring over":"Spil igen":f==="foer"?"I gang!":f==="vis"?"Til afstemning":f==="afsloer"?"Videre":s.nr>=s.runder?s.proeve?"Prøv igen":"Se vinderen":"Næste runde";
   if(f==="lobby"&&(opstart||scenen))$("videre").textContent="Næste replik";if(mellem)$("videre").textContent=mellem.navn==="program"?"I gang!":"Videre";
@@ -402,7 +407,7 @@ function ro(videre){if(!s||filmSlut||(replik?!replik.oven:koe.length))return;con
 function efterReplik(){if(koe.length){const n="tale_"+koe[0].fil;return s.film.includes(n)?n:""}if(!pauseNu)return"";const p="pause_"+pauseNu;if(!(naestePause===p||naestePause.startsWith(p+"_")))naestePause=pauseklip();return naestePause}
 function rolle(f,her){
   const med=f==="svar"||f==="foer",sover=med&&s.q.type!=="finale"&&s.filmnu==="sofa",fuld=(s.nr-1)/Math.max(1,s.runder-1);
-  document.body.classList.toggle("med",med);medNu=sover;fxTil=med||f==="stem"||f==="vis"?s.q.gruppe:f==="resultat"||f==="afsloer"||f==="slut"?"fest":"";
+  document.body.classList.toggle("med",med);document.body.classList.toggle("resultat",f==="resultat");if(f==="vis"||f==="stem"){const p=$("fest").firstChild;if(p)p.click()}medNu=sover;fxTil=med||f==="stem"||f==="vis"?s.q.gruppe:f==="resultat"||f==="afsloer"||f==="slut"?"fest":"";
   pausevideo(her?"rolig":!med?"":sover?"sover":s.proeve||fuld<.3?"rolig":fuld<.65?"glad":"fuld");if(her)hent("klar");if(f==="resultat"||her)hent(s.kommer);if(her&&!begyndt)hent("intro")}
 setInterval(()=>{const nu=Date.now();if(medNu&&!filmSlut&&nu>naesteSnork){naesteSnork=nu+3700;tone(62,1.3,0,.09);tone(93,.9,.1,.04);tone(190,1,1.7,.015)}},300);
 /* Levende baggrund: lyskegler, guldkonfetti og små ting, der passer til opgaven */
@@ -446,7 +451,7 @@ let tegnTrin=0,tegnStart=0,tegnSagt=0,tegnSlut=false,tegnNr=-1,tegnOpg="";
 setInterval(()=>{if(!s||!R||!s.q||!(s.q.gruppe==="tegn"||s.q.type==="finale"))return;const f=s.fase,nu=Date.now();
   if(tegnTrin!==s.trin){tegnTrin=s.trin;tegnStart=nu;tegnSagt=0;tegnSlut=false;tegnNr=-1}
   if(filmSlut||replik||koe.length||!lyd||!stemmeTil)return;const gaaet=nu-tegnStart,rest=udloeb?udloeb-nu:0;
-  if(f==="vis"){if(udNr>=0&&udNr!==tegnNr&&gaaet>900){tegnNr=udNr;if(udloeb-nu>4500)enKlar("tegn_vis")}return}
+  if(f==="vis"){if(udNr>=0&&udNr!==tegnNr&&gaaet>900){tegnNr=udNr;if(udloeb-nu>4500&&s.q.gruppe==="tegn")enKlar("tegn_vis")}return}
   if(f==="stem"&&s.omg&&s.omg.per){if(!tegnSagt&&gaaet>800){tegnSagt=nu;enKlar("tegn_stem")}return}
   if(f!=="svar")return;const tur=s.q.type==="tur";
   if(!tur&&!tegnSlut&&rest<15000&&rest>7000){tegnSlut=true;enKlar("tegn_sidst");return}
@@ -570,12 +575,18 @@ async function menu(besked,liste){
     el("button",{class:"stor",text:"Start et nyt spil",klik:nytSpil}))}
 /* Emojier fra telefonerne flyver op over skærmen */
 let emoSidst=-1;
+/* Billeder fra festen: hvert foto hænger et øjeblik på skærmen som polaroid. Til sidst vises de alle igen */
+let festSidst=-1,festKoe=[],festNu=0,festIgen=0;
+function visFest(){const l=s.fest||[];if(festSidst<0){festSidst=l.length?l[l.length-1][0]:0;return}for(const f of l)if(f[0]>festSidst){festSidst=f[0];festKoe.push(f)}}
+function polaroid(f,ms){const p=hvem(f[2]),d=el("figure",{class:"polaroid",title:"Klik for at fjerne billedet"},el("img",{src:"/foto/"+f[1],alt:""}),el("figcaption",{text:p?p.navn:""})),vaek=()=>{if(d.isConnected&&!d.classList.contains("ud")){d.classList.add("ud");setTimeout(()=>{d.remove();festNu=0},450)}};festNu=Date.now();d.style.setProperty("--v",(Math.random()*9-4.5).toFixed(1)+"deg");d.addEventListener("click",vaek);d.querySelector("img").onerror=vaek;$("fest").replaceChildren(d);setTimeout(vaek,ms)}
+setInterval(()=>{if(!s||filmSlut||mellem||["vis","stem","afsloer","affyr"].includes(s.fase)||festNu&&Date.now()-festNu<12000)return;if(festKoe.length){const f=festKoe.shift();stoejlyd(0,.07,"highpass",2600,5200,.22);stoejlyd(.11,.09,"highpass",1800,4200,.16);return polaroid(f,festKoe.length>2?3500:6500)}
+  if(s.fase==="slut"&&!podie&&(s.fest||[]).length)polaroid(s.fest[festIgen++%s.fest.length],5000)},400);
 /* Rigtige tryk holder spillet i live. Ellers advarer fjernsynet, før serveren lukker det */
 let herSidst=0;const erHer=()=>{herSidst=Date.now();$("lukker").hidden=true;kald({h:"her"})};
 function visLukker(){const n=s.lukker,e=$("lukker"),v=typeof n==="number"&&Date.now()-herSidst>2500;if(v&&e.hidden)tone(660,.4,0,.09);e.hidden=!v;if(v)$("lukkertid").textContent=Math.floor(n/60)+":"+String(n%60).padStart(2,"0")}
 for(const h of["click","keydown"])addEventListener(h,e=>{if(!KODE||!s)return;if(!$("lukker").hidden){e.preventDefault();e.stopPropagation();erHer()}else if(Date.now()-herSidst>30000)erHer()},true);
 function visEmojier(){const l=s.emojier||[],ny=l.filter(e=>e[0]>emoSidst);if(emoSidst<0){emoSidst=l.length?l[l.length-1][0]:0;return}if(!ny.length)return;emoSidst=ny[ny.length-1][0];
-  ny.forEach(([,e,i],n)=>setTimeout(()=>{const lag=$("emo");if(lag.children.length>=(let_?12:40))return;const p=s&&hvem(i),r=e==="🚀",d=el("div",{class:r?"raket":""},el("span",{text:e}),p?el("small",{text:p.navn}):null);d.style.left=(s.fase==="lobby"?50+Math.random()*42:3+Math.random()*88)+"%";d.style.setProperty("--t",(r?2.4:3.8)+Math.random()*1.2+"s");d.addEventListener("animationend",x=>{if(x.target===d)d.remove()});lag.append(d)},n*Math.min(120,750/ny.length)))}
+  ny.forEach(([,e,i],n)=>setTimeout(()=>{const lag=$("emo");if(lag.children.length>=(let_?12:40))return;const p=s&&hvem(i),r=e==="🚀",d=el("div",{class:r?"raket":""},el("span",{text:e}),p?el("small",{text:p.navn}):null);d.style.left=(s.fase==="lobby"?50+Math.random()*42:["vis","stem","afsloer","resultat"].includes(s.fase)?(Math.random()<.5?1+Math.random()*9:86+Math.random()*8):3+Math.random()*88)+"%";d.style.setProperty("--t",(r?2.4:3.8)+Math.random()*1.2+"s");d.addEventListener("animationend",x=>{if(x.target===d)d.remove()});lag.append(d)},n*Math.min(120,750/ny.length)))}
 /* Vælg selv aftenens opgaver. Tallet viser rækkefølgen */
 const GRUPPER={tegn:"Tegn",kamera:"Kamera",stem:"Stem om hinanden",quiz:"Gæt og quiz",skriv:"Skriv",lyd:"Lyd",bevaegelse:"Timing og bomber",hold:"Hold og samarbejde",dyst:"Dyster på skærmen",finale:"Finale"};
 async function visByg(){const x=await styr({h:"opgaver"});if(!x.opgaver){$("fejl").textContent=x.fejl||"Opgaverne kunne ikke hentes.";return}

@@ -57,13 +57,13 @@ const TING={
 function foto(j){const r=tilfaeldig(j.id),[c,g]=laerred(),t=j.tekst.toLowerCase(),vaelg=l=>l[Math.floor(r()*l.length)],med=(j.med||[]).length?j.med:[(j.n+5)%14];
   const ting=(n,b=bord)=>{b(g,r);g.save();g.translate(320,330);g.rotate((r()-.5)*.1);g.translate(-320+(r()-.5)*50,-330);TING[n](g,r);g.restore()};
   if(j.nr==="14")return selfie(j.n,"chok",undefined,j.id);if(j.nr==="16")return selfie(j.n,vaelg(["traet","fuld","traet"]),true,j.id);
-  if(j.nr==="15")ting(t.includes("guld")?vaelg(["pokal","kugle","stage"]):t.includes("bobler")?"bobler":"kalender");
+  if(j.nr==="15")ting(t.includes("guld")?vaelg(["pokal","kugle","stage"]):t.includes("bobler")?"bobler":t.includes("2026")?"kalender":t.includes("larme")?vaelg(["fjernbetjening","hund","kop"]):t.includes("raket")?vaelg(["stage","bobler"]):vaelg(["kop","plante","pokal","stage"]));
   else if(j.nr==="19")ting(vaelg(["kop","fjernbetjening","plante","kugle","stage"]));
   else if(j.nr==="18"){const n=vaelg(["strand","bjerg","hund"]);n==="hund"?ting(n):TING[n](g,r)}
   else if(j.nr==="21"){gulv(g,r);const m=/tallet (\d)/.exec(j.tekst);krop(g,j.n,310,350,1.15,CIFFER[m?m[1]:2]||CIFFER[2],r,"grin")}
   else if(j.nr==="17"){gulv(g,r);krop(g,j.n,220,340,1.05,STIL.raket,r,"grin");krop(g,med[0],460,350,1,STIL.lunte,r,"chok");if(med[1]!==undefined)krop(g,med[1],90,370,.8,STIL.staar,r,"grin")}
   else if(j.nr==="23"){rum(g,r);med.slice(0,2).forEach((m,i)=>hoved(g,m,"grin",r,i?120:470,340,.7,r()<.5));hoved(g,j.n,vaelg(["grin","skoer",""]),r,med[1]===undefined?200:300,390,.8,r()<.4)}
-  else return selfie(j.n,t.includes("🤯")?"chok":t.includes("🥴")?"fuld":t.includes("🦖")?"dino":t.includes("😇")?"engel":t.includes("🐡")?"pust":t.includes("🗿")?"sten":vaelg(["grin","skoer","chok"]),undefined,j.id);
+  else return selfie(j.n,t.includes("🤯")?"chok":t.includes("🥴")?"fuld":t.includes("🦖")?"dino":t.includes("😇")?"engel":t.includes("🐡")?"pust":t.includes("🗿")?"sten":t.includes("😴")?"traet":t.includes("👻")||t.includes("🥶")?"chok":t.includes("🦁")?"dino":t.includes("🤡")?"skoer":vaelg(["grin","skoer","chok"]),undefined,j.id);
   efterfoto(g,r);return jpeg(c)}
 /* ---------- Tegninger: kun streger i telefonens farver og bredder, tegnet med en lidt rystende hånd ---------- */
 const F={s:"#14292a",graa:"#7d8590",h:"#ffffff",hud:"#ffd9b8",br:"#c98a5b",brun:"#7a4526",vin:"#a3122a",r:"#ff4d3d",o:"#ff8a1f",gul:"#ffc145",lime:"#b6e04a",gr:"#1f7a48",tur:"#5fd3e6",bl:"#3d8bff",li:"#b45cff",ly:"#ff7ac2"};
@@ -127,20 +127,20 @@ const PYNT={
  pandebaand(T){T.l(F.r,34,176,220,250,200,390,200,464,220);T.l(F.h,12,186,218,454,216)},sved(T,r){for(const[x,y]of[[130,250],[500,240],[150,400],[510,390]])T.l(F.bl,12,x,y,x-12,y+30,x+10,y+34,x,y)},muskler(T){T.l(F.hud,34,60,600,40,430,130,400,190,470);T.l(F.hud,34,580,600,600,430,510,400,450,470);T.o(F.s,12,110,440,50,40,3.2,6);T.o(F.s,12,530,440,50,40,3.2,6)},medalje(T){T.l(F.bl,12,260,540,320,600,380,540);T.o(F.gul,34,320,612,20);T.tekst(F.r,5,"1",316,600,26)},krone(T){T.l(F.gul,34,200,170,190,50,260,110,320,30,380,110,450,50,440,170,200,170);T.prik(F.r,34,320,130)}};
 const UNI={
  medaljer(T,r){for(let i=0;i<3+Math.floor(r()*3);i++){const x=248+(i%3)*30,y=276+Math.floor(i/3)*46;T.l(vl(r,F.r,F.bl,F.gr),12,x,y-14,x,y);T.prik(F.gul,20,x,y+14)}},skaerf(T,r){T.l(vl(r,F.r,F.li,F.tur),34,256,250,384,356)},stjerne(T){T.stjerne(F.gul,5,372,300,22)},haar(T,r){const c=vl(r,F.brun,F.graa,F.gul,F.s);for(let i=0;i<9;i++)T.l(c,12,246+i*18,76-Math.sin(i/8*3.1)*30,236+i*21+(r()-.5)*20,40-Math.sin(i/8*3.1)*40)},krone(T){T.l(F.gul,12,250,60,244,4,284,38,320,0,356,38,396,4,390,60,250,60);T.prik(F.r,12,320,42)},overskaeg(T){T.l(F.s,12,320,160,290,168,262,148);T.l(F.s,12,320,160,350,168,378,148)},monokel(T){T.o(F.gul,5,352,128,24);T.l(F.gul,5,376,134,396,220)},flag(T){T.l(F.br,12,500,470,520,200);T.fyld(F.r,520,200,100,70,34);T.l(F.h,12,520,234,618,234);T.l(F.h,12,552,202,552,270)},sabel(T){T.l(F.graa,12,150,450,60,600);T.l(F.gul,12,130,446,176,470)},tale(T,r){T.l(F.s,5,440,60,600,50,610,130,480,140,420,170,450,130,440,60);T.tekst(F.r,5,vl(r,"SKÅL","GOD","2027"),466,78,36)}};
-const ORD={bordbombe:"bombe","rådhusklokker":"klokke",torsk:"torsk",kransekage:"kransekage","hop fra stolen":"hop",champagne:"flaske",serpentiner:"serpentiner","tømmermænd":"toemmer",sikkerhedsbriller:"briller","nytårstale":"tale",festhat:"hat",midnat:"ur"};
+const ORD={bordbombe:"bombe","rådhusklokker":"klokke",torsk:"torsk",kransekage:"kransekage","hop fra stolen":"hop",champagne:"flaske",serpentiner:"serpentiner","tømmermænd":"toemmer",sikkerhedsbriller:"briller","nytårstale":"tale",festhat:"hat",midnat:"ur","nytårsraket":"raket","skål":"glas",snemand:"snemand","spøgelse":"spoegelse",hotdog:"poelse","fest på månen":"maane",kat:"dyr",sydferie:"ferie"};
 function streger(j){const r=tilfaeldig(j.id),T=kunstner(r,j.sort),t=j.tekst.toLowerCase(),bland=o=>Object.keys(o).sort(()=>r()-.5),brug=(o,...l)=>l.forEach(k=>o[k](T,r)),k=.82+r()*.2,m=(n,x=320+(r()-.5)*40,y=320+(r()-.5)*30,q=k,v=(r()-.5)*.14)=>T.i(x,y,q,()=>M[n](T,r,j),v),pynt=()=>{if(r()<.6)for(let i=0;i<5;i++)T.prik(vl(r,F.gul,F.ly,F.tur,F.r),12,20+r()*600,r()<.5?20+r()*50:570+r()*50)};
   if(j.skabelon==="uniform"){brug(UNI,...new Set(["medaljer",r()<.5?"haar":"krone",...bland(UNI).slice(0,2+Math.floor(r()*2))]))}
   else if(j.nr==="1")brug(PYNT,"hat",...["briller","serpentin","konfetti","butterfly","overskaeg"].sort(()=>r()-.5).slice(0,3));
   else if(j.nr==="2")brug(PYNT,vl(r,"kryds","poser"),...["isposen","zzz","groen","haar"].sort(()=>r()-.5).slice(0,3));
   else if(j.nr==="4")t.includes("skæg")?brug(PYNT,"skaeg",...(r()<.5?["briller"]:["krone"])):brug(PYNT,"pandebaand","sved",...["muskler","medalje","krone"].sort(()=>r()-.5).slice(0,2));
-  else if(j.side){const h=j.side==="venstre",q=1.05;T.i(h?640:0,330,q,()=>M[t.includes("raket")?"raket":t.includes("ansigt")?"ansigt":"snemand"](T,tilfaeldig(j.id),j))}
-  else if(j.nr==="6"){if(!j.bund){m(t.includes("måne")?"maane":t.includes("uhyre")?"uhyre":"kransekage",320,330,.8,0)}else{const p=vl(r,[90,120],[550,120],[90,330],[560,340],[100,540],[545,545]);T.i(p[0],p[1],.3,()=>M[vl(r,"hat","glas","bombe","hjerte","raket","klokke","dyr","spoegelse","edderkop")](T,r,j));if(r()<.6){const a=80+r()*480,b=60+r()*80;T.stjerne(vl(r,F.gul,F.ly,F.tur),12,a,b,34)}}}
+  else if(j.side){const h=j.side==="venstre",q=1.05;T.i(h?640:0,330,q,()=>M[t.includes("raket")?"raket":t.includes("ansigt")?"ansigt":t.includes("uhyre")?"uhyre":t.includes("edderkop")?"edderkop":t.includes("spøgelse")?"spoegelse":"snemand"](T,tilfaeldig(j.id),j))}
+  else if(j.nr==="6"){if(!j.bund){m(t.includes("måne")?"maane":t.includes("uhyre")?"uhyre":t.includes("bordbombe")?"bordbombe":t.includes("ferie")?"ferie":"kransekage",320,330,.8,0)}else{const p=vl(r,[90,120],[550,120],[90,330],[560,340],[100,540],[545,545]);T.i(p[0],p[1],.3,()=>M[vl(r,"hat","glas","bombe","hjerte","raket","klokke","dyr","spoegelse","edderkop")](T,r,j));if(r()<.6){const a=80+r()*480,b=60+r()*80;T.stjerne(vl(r,F.gul,F.ly,F.tur),12,a,b,34)}}}
   else if(j.nr==="9")m(ORD[t.replace(/^tegn: /,"").trim()]||"fest");
   else if(j.nr==="63"){T.i(320,320,1,()=>M.raket(T,r,j))}
   else if(j.nr==="10")m("flaske");else if(j.nr==="11")m("bordbombe",320,320,1,0);
   else if(j.nr==="12"){m(vl(r,"pizza","poelse","aeg","poelse"));pynt()}
   else if(j.nr==="13"){m(vl(r,"ferie","fest","hus","dyr","hjerte"));if(r()<.6)T.tekst(F.r,12,"2026",230,20,56)}
-  else if(j.nr==="7")m(t.includes("kransekage")?"kransekage":t.includes("hest")?"hest":t.includes("torsk")?"torsk":"danser",320,320,.8);
+  else if(j.nr==="7")m(t.includes("kransekage")?"kransekage":t.includes("hest")?"hest":t.includes("torsk")?"torsk":t.includes("hus")?"hus":t.includes("kat")?"dyr":t.includes("spøgelse")?"spoegelse":"danser",320,320,.8);
   else{m(t.includes("hus")?"hus":t.includes("dyr")?"dyr":t.includes("bange")?vl(r,"edderkop","spoegelse","bombe"):t.includes("minde")?vl(r,"toemmer","bombe","danser","torsk"):vl(r,"fest","raket","ur","glas"));pynt()}
   /* blindt: hånden rammer lidt ved siden af for hver streg */
   if(j.blind)for(const s of T.S){const a=(r()-.5)*70,b=(r()-.5)*70;s.p=s.p.map(([x,y])=>[x+a,y+b])}
@@ -151,7 +151,8 @@ const billede=k=>k?new Promise(a=>{const i=new Image();i.onload=()=>a(i);i.onerr
 async function tegning(j){const[c,g]=laerred();mal(g,j,streger(j),await billede(j.bund));return jpeg(c,.85)}
 /* Ét job ad gangen for hver spiller. De er ikke lige hurtige */
 const igang=new Set();
-async function loes(j,send){const r=tilfaeldig(j.id+"tid"),tid=Math.max(1200,Math.min((j.k==="selfie"?1000+r()*6500:j.k==="foto"?3500+r()*8000:6000+r()*11000),(j.rest||60)*550));
+function festfoto(j){const r=tilfaeldig(j.id+"v"),v=r();if(v<.4)return foto({...j,nr:"23",tekst:""});if(v<.7)return selfie(j.n,["grin","skoer","fuld"][Math.floor(r()*3)],r()<.6,j.id);return foto({...j,nr:"15",tekst:r()<.5?"guld":"bobler"})}
+async function loes(j,send){if(j.k==="fest"){await vent(500);return send(j,festfoto(j))}const r=tilfaeldig(j.id+"tid"),tid=Math.max(1200,Math.min((j.k==="selfie"?1000+r()*6500:j.k==="foto"?3500+r()*8000:6000+r()*11000),(j.rest||60)*550));
   if(j.k!=="tegn"){await vent(tid);return send(j,j.k==="selfie"?selfie(j.n):foto(j))}
   const l=streger(j),bund=await billede(j.bund),[c,g]=laerred(),t0=performance.now();
   if(j.live||j.blind){const[lc,lg]=laerred();lc.width=lc.height=400;for(let u=0;u<1;){await vent(700);u=Math.min(1,(performance.now()-t0)/tid);mal(g,j,l,bund,u);lg.drawImage(c,0,0,400,400);if(await send(j,jpeg(lc,.6),true)===false)return}}else await vent(tid);
