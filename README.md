@@ -31,7 +31,7 @@ Mellemrum eller Enter går videre på fjernsynet.
 |---|---|
 | ![Seks spillere står klar på en isflage](billeder/isflagen.jpg) | ![Tegnede raketter og fyrværkeri over en by](billeder/raketfinalen.jpg) |
 
-På telefonen tegner, sigter, stemmer og swiper man. Mellem opgaverne kan man sende emojier op på fjernsynet. Tryk på 📷 for at tage et billede af festen: Det dukker op på fjernsynet med navn, og til sidst vises aftenens billeder igen.
+På telefonen tegner, sigter, stemmer og swiper man. Er en opgave et hit, kan man trykke på **En runde til** på fjernsynet, når resultatet vises. Mellem opgaverne kan man sende emojier op på fjernsynet. Tryk på 📷 for at tage et billede af festen: Det dukker op på fjernsynet med navn, og til sidst vises aftenens billeder igen.
 
 ![Fire telefonskærme: lobby, tegning på uniform, Isflagen og affyring af raket](billeder/telefoner.jpg)
 

@@ -106,7 +106,7 @@ footer,header{position:relative;z-index:4}
 <div id="flereboks"><button id="flere" aria-expanded="false" aria-controls="valgboks">Flere valg</button><div id="valgboks">
 <b>Lyd og billede</b><button id="lyd">Lyd: til</button><button id="musik">Musik: til</button><button id="stemme">Stemme: til</button><button id="grafik">Grafik: fuld</button><button id="fuld">Fuld skærm</button>
 <b>Spillet</b><label id="ltest">Testspillere <select id="test"><option value="0">Ingen</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="14">14</option></select></label><button id="oversigt">Oversigt</button><button id="alle">Alle spil</button><button id="afslut">Afslut spillet</button></div></div>
-<button id="spring" hidden>Spring til første runde</button><button id="gentag">Tag opgaven forfra</button><button id="mere">+30 sek.</button><button id="videre" class="stor">Start</button></footer>
+<button id="spring" hidden>Spring til første runde</button><button id="gentag">Tag opgaven forfra</button><button id="ekstra" hidden>En runde til</button><button id="mere">+30 sek.</button><button id="videre" class="stor">Start</button></footer>
 <script src="/qr.js"></script><script src="/grafik.js"></script><script src="/testspillere.js"></script><script>
 "use strict";
 const NOEGLE="__NOEGLE__",$=i=>document.getElementById(i),scene=$("scene");
@@ -302,7 +302,7 @@ function vis(){
   $("runde").textContent=s.proeve?"Prøve af opgave "+s.proeve:f==="lobby"||f==="slut"?"Godt nytår":"Runde "+s.nr+" af "+s.runder;
   if(typeof s.rest==="number"){const t=Date.now()+s.rest*1000;if(!udloeb||Math.abs(t-udloeb)>700)udloeb=t}else udloeb=0;$("ur").hidden=!udloeb||f==="vis"||f==="foer";
   $("vaelg").hidden=f!=="lobby"||opstart||scenen||!!mellem||!!s.proeve;$("vaelg").textContent=(s.egen||[]).length?"Mine opgaver ("+s.egen.filter(k=>k!=="63").length+")":"Vælg opgaver";visEmojier();visFest();visLukker();if(f!=="lobby")$("byg").hidden=true;
-  $("lvalg").hidden=$("ltest").hidden=f!=="lobby"||opstart||scenen||!!mellem;if((s.egen||[]).length)$("lvalg").hidden=true;if(document.activeElement!==$("test"))$("test").value=String([14,7,5,3,0].find(x=>s.test>=x));$("mere").hidden=!spoerg&&f!=="foer";$("gentag").hidden=!["svar","vis","stem","afsloer","resultat"].includes(f);if(gentagTrin!==s.trin)gentagRo();$("afslut").hidden=f==="lobby"||f==="slut";
+  $("lvalg").hidden=$("ltest").hidden=f!=="lobby"||opstart||scenen||!!mellem;if((s.egen||[]).length)$("lvalg").hidden=true;if(document.activeElement!==$("test"))$("test").value=String([14,7,5,3,0].find(x=>s.test>=x));$("mere").hidden=!spoerg&&f!=="foer";$("gentag").hidden=!["svar","vis","stem","afsloer","resultat"].includes(f);$("ekstra").hidden=!s.ekstra||!!mellem;if(gentagTrin!==s.trin)gentagRo();$("afslut").hidden=f==="lobby"||f==="slut";
   $("videre").textContent=f==="lobby"?"Start spillet":f==="klar"?"Åbn for affyring":f==="affyr"?"Slut fyrværkeriet":spoerg?"Luk for svar":f==="slut"?podie?"Spring over":"Spil igen":f==="foer"?"I gang!":f==="vis"?"Til afstemning":f==="afsloer"?"Videre":s.nr>=s.runder?s.proeve?"Prøv igen":"Se vinderen":"Næste runde";
   if(f==="lobby"&&(opstart||scenen))$("videre").textContent="Næste replik";if(mellem)$("videre").textContent=mellem.navn==="program"?"I gang!":"Videre";
   $("videre").disabled=f==="lobby"&&!opstart&&!scenen&&$("begynd").hidden&&s.spillere.length<s.mindst;
@@ -322,7 +322,7 @@ function vis(){
   else if(f==="lobby")d=visLobby();else if(f==="resultat")d=visResultat();else if(f==="slut")d=podieSet===s.trin||s.spillere.length<2?visSlut():visPodie();
   else if(f==="klar")d=[el("div",{class:"himmel"}),el("h1",{class:"kort",text:"Raketterne står klar"}),el("div",{class:"klok"}),el("p",{text:"Spilleder: åbn for affyring, når I er klar. Gerne på slaget tolv!"}),el("div",{class:"rampe",style:"--n:"+Math.max(4,s.raketter.length>7?Math.ceil(s.raketter.length/2):s.raketter.length)+";--r:"+(s.raketter.length>7?3.2:2)},...s.raketter.filter(r=>hvem(r.af)).map((r,i)=>el("div",{style:"--i:"+i},rampeRaket(r.v),el("b",{text:hvem(r.af).navn}))))];
   else if(f==="affyr"){fyret=new Set();finaleKoert=false;const h=el("div",{class:"himmel"});himlen=lavFyrvaerkeri(h,FYRLYD);d=[h,el("h1",{text:"Swipe op på telefonen!"})]}
-  else if(f==="foer"){const p=s.q.fokus&&hvem(s.q.fokus);d=[el("div",{class:"foerst",text:"Næste opgave"}),el("div",{class:"maerke",text:s.q.ikon+" "+s.q.navn}),p?person(p,"stor"):null,el("h1",{class:"kort",text:s.q.tekst}),s.q.hvordan?el("p",{text:s.q.hvordan}):null,el("div",{class:"foerklar"},el("span",{text:"Vi går i gang om"}),el("b",{id:"foertal"}))]}
+  else if(f==="foer"){const p=s.q.fokus&&hvem(s.q.fokus);d=[el("div",{class:"foerst",text:(s.nr>1&&s.program[s.nr-1]&&s.program[s.nr-2].navn===s.program[s.nr-1].navn?"En runde til":"Næste opgave")}),el("div",{class:"maerke",text:s.q.ikon+" "+s.q.navn}),p?person(p,"stor"):null,el("h1",{class:"kort",text:s.q.tekst}),s.q.hvordan?el("p",{text:s.q.hvordan}):null,el("div",{class:"foerklar"},el("span",{text:"Vi går i gang om"}),el("b",{id:"foertal"}))]}
   else if(f==="vis")d=visUdstil();
   else if(f==="stem"||f==="afsloer")d=visGaet();
   else{const p=s.q.fokus&&hvem(s.q.fokus),x=saerligt(),paa=s.q.paa&&hvem(s.q.paa);d=[el("div",{class:"maerke",text:s.q.ikon+" "+s.q.navn}),p&&!x?person(p,"stor"):null,el("h1",{class:p||x?"kort":""},...s.q.tekst.split(" ").flatMap((o,i)=>{const e=el("span",{class:"ord"+(sammeSkaerm?"":" ny"),text:o});e.style.setProperty("--i",i);return i?[" ",e]:[e]})),
@@ -536,6 +536,8 @@ $("videre").onclick=e=>{e.currentTarget.blur();videre()};
 /* Testspillernes billeder sendes stille: Er det for sent, gør det ikke noget */
 async function testsvar(j,foto,skitse=false){try{const r=await fetch("/vaert",{method:"POST",headers:{"Content-Type":"application/json","X-Vaert":NOEGLE},body:JSON.stringify({h:"testsvar",spil:KODE,i:j.i,job:j.id,foto,skitse})});return r.ok&&(await r.json()).ok}catch(e){return false}}
 $("test").onchange=e=>{const n=+e.currentTarget.value;e.currentTarget.blur();kald({h:"test",antal:n})};
+/* Samme opgave én gang til. Pointene bliver stående */
+$("ekstra").onclick=e=>{e.currentTarget.blur();if(filmSlut||mellem)return;kald({h:"ekstra",trin:s.trin})};
 /* To tryk, så point ikke forsvinder ved en fejl */
 let gentagTrin=0,gentagUr=0;function gentagRo(){clearTimeout(gentagUr);gentagTrin=0;$("gentag").textContent="Tag opgaven forfra"}
 $("gentag").onclick=e=>{e.currentTarget.blur();if(filmSlut)return;if(gentagTrin!==s.trin){gentagTrin=s.trin;e.currentTarget.textContent=s.fase==="resultat"?"Sikker? Point slettes":"Sikker? Tryk igen";gentagUr=setTimeout(gentagRo,5000);return}const trin=s.trin;gentagRo();kald({h:"gentag",trin})};

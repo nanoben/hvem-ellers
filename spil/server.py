@@ -154,6 +154,11 @@ class Spil:
             if i in s.sp: s.sp[i].update(p)
         s.fokus_antal, s.paa_antal, s.mission, s.pokal = f["fokus_antal"], f["paa_antal"], f["mission"], f["pokal"]
         s.nr = f["nr"] - 1; s.naeste()
+    def kan_ekstra(s): return s.fase == "resultat" and not s.proeve and bool(s.q) and s.q["nr"] not in ("60", "60b", "63") and len(s.plan) < 99
+    def ekstra(s, trin):
+        """Endnu en runde af samme opgave. Pointene bliver stående, og spillet bliver én runde længere"""
+        if trin != s.trin or not s.kan_ekstra(): return
+        s.plan.insert(s.nr, s.q["nr"]); s.film.insert(s.nr, None); s.naeste()
     def naeste(s):
         if s.nr >= len(s.plan): return s.slut()
         k = s.plan[s.nr]; s.nr += 1; s.foer = s.stand(); s.nulstil_runde()
@@ -1016,7 +1021,7 @@ class Spil:
     def tv(s):
         ud = s.faelles(); a = set(s.aktive())
         ud.update(stemmer=stemmerne(), program=[dict(navn=OPG[k]["navn"], ikon=OPG[k]["ikon"]) for k in s.plan], film=filmene(), kommer=(s.film[s.nr] if s.nr < len(s.film) else None if s.proeve else "slut") if s.film else None, titel=OPG[s.plan[s.nr]]["navn"] if s.plan and s.nr < len(s.plan) else "", filmnu=s.film[s.nr - 1] if s.film and s.nr else None, proeve=s.proeve)
-        s.emojier = [e for e in s.emojier if e[3] > time.time() - 4][-60:]; ud.update(egen=s.egen, fest=[f for f in s.fest if f[2] in s.sp], testjob=s.testjob() if time.time() - s.tegner < 5 else None, emojier=[e[:3] for e in s.emojier])
+        s.emojier = [e for e in s.emojier if e[3] > time.time() - 4][-60:]; ud.update(egen=s.egen, ekstra=s.kan_ekstra(), fest=[f for f in s.fest if f[2] in s.sp], testjob=s.testjob() if time.time() - s.tegner < 5 else None, emojier=[e[:3] for e in s.emojier])
         rest = s.roert + GLEMT - time.time(); ud.update(lukker=max(0, math.ceil(rest)) if rest <= min(LUKVARSEL, GLEMT / 2) else None, kode=s.kode, adresse=ADRESSE, mindst=MINDST, vaek=[i for i in s.sp if i not in a], test=sum(bool(p.get("test")) for p in s.sp.values()))
         if s.fase in ("svar", "stem", "affyr"): ud["skal"] = [i for i in s.sp if s.maa(i)]; ud["svaret"] = [i for i in (s.svar if s.fase == "svar" else s.stemmer) if i in s.sp]
         if s.fase == "svar":
@@ -1202,6 +1207,7 @@ class Spil:
         elif h == "start": s.start(d["runder"] if isinstance(d.get("runder"), int) else 12)
         elif h == "videre": s.videre(d.get("trin"))
         elif h == "gentag": s.gentag(d.get("trin"))
+        elif h == "ekstra": s.ekstra(d.get("trin"))
         elif h == "mere" and s.frist and s.fase != "vis" and d.get("trin") == s.trin: s.frist += 30
         elif h == "test":
             f = d.get("fotos")
