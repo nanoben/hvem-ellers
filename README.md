@@ -37,24 +37,101 @@ På telefonen tegner, sigter, stemmer og swiper man. Mellem opgaverne kan man se
 
 ## Opgaverne
 
-| | Antal | For eksempel |
-|---|:-:|---|
-| ✏️ **Tegn** | 13 | Nytårstalen, Blindtegning, Kransekage-stafet |
-| 📸 **Kamera** | 10 | Bordbombe-ansigtet, Guldjagt, Zoom-gåden |
-| 💣 **Bomber og bevægelse** | 11 | Kodebomben, Bordbomben går rundt, Klokkeslaget |
-| 🤔 **Quiz og hemmeligheder** | 5 | Dilemma, Par-testen, Hemmelig mission |
-| 👉 **Peg på hinanden** | 3 | Hvem er mest tilbøjelig til?, Ranglisten |
-| 🧊 **Dyster** | 3 | Isflagen, Toast-curling, 1, 2, 3, stå! |
-| 🎈 **Sammen** | 2 | Pump ballonen, Fælles skål |
-| 💬 **Skriv** | 1 | Tre ord |
-| 🎤 **Råb** | 1 | Råb nedtællingen |
-| 🚀 **Finale** | 1 | Raketfinalen |
-
 Spillet blander selv opgaverne og slutter med Raketfinalen. Du kan også sætte din egen aften sammen med **Vælg opgaver** i lobbyen:
 
 ![Listen, hvor man vælger opgaver](billeder/vaelg-opgaver.jpg)
 
-Nogle opgaver kræver fire eller fem spillere. Er I færre, bliver de sprunget over.
+Her er alle 50. De fleste kan spilles af tre, og er I for få til en opgave, bliver den sprunget over. 🔒 betyder, at opgaven bruger mikrofon eller bevægelse og kun virker på https.
+
+### ✏️ Tegn (13)
+
+| Opgave | Hvad går den ud på? |
+|---|---|
+| 🎩 **Nytårshatten** | Giv en medspiller nytårshat og fuldt festudstyr. |
+| 🥴 **1. januar kl. 10** | Tegn, hvordan en medspiller ser ud 1. januar kl. 10. |
+| 🎖️ **Nytårstalen** | En medspiller holder nytårstale. Tegn frisure, ordner og pynt på uniformen. |
+| 💪 **Forsættet lykkedes** | Et år med hård træning er gået. Tegn, hvordan en medspiller ser ud nu. |
+| 🕵️ **Hemmelig tegner** | Tegn, så ingen kan se, at det er dig. Bagefter gætter alle, hvem der tegnede hvad. |
+| 🖍️ **Kransekage-stafet** | Alle tegner videre på den samme tegning og har få sekunder hver. |
+| 🙈 **Blindtegning** | Din skærm er sort. Stregen kan kun ses på fjernsynet. |
+| ✂️ **Halv og halv** | To spillere tegner hver sin halvdel af det samme motiv uden at se den andens. |
+| ✏️ **Tegn og gæt** | Tre spillere tegner på skift. Hurtigst gæt giver flest point. |
+| 🍾 **Champagne-etiketten** | Tegn og navngiv en champagne, der er opkaldt efter en medspiller. |
+| 💣 **Hvad er der i bordbomben?** | Bordbomben springer. Tegn det, der flyver ud. |
+| 🌭 **Natmaden** | Tegn det, en medspiller laver til sig selv kl. 03 i nat. |
+| 🏔️ **Årets højdepunkt** | Tegn en medspillers år i ét billede. |
+
+### 📸 Kamera (10)
+
+| Opgave | Hvad går den ud på? |
+|---|---|
+| 😱 **Bordbombe-ansigtet** | BANG! Tag en selfie med dit mest forskrækkede ansigt. |
+| 🏆 **Guldjagt** | Op af stolen! Find fx noget guldfarvet, og tag et billede af det. |
+| ⏳ **Tidskapslen** | Tag en ny selfie. Den vises ved siden af den fra festens begyndelse. |
+| 🤸 **Gruppeposen** | Stil jer op to og to, fx som en raket og dens lunte. |
+| 🖼️ **Årets billede** | Find dit bedste billede fra året. Bagefter gætter alle, hvis det er. |
+| 🔍 **Zoom-gåden** | Et nærbillede af noget i stuen zoomer langsomt ud. Hvem gætter først? |
+| 🎭 **Halve ansigter** | To ansigter er sat sammen på midten. Hvem er de to? *Mindst 4 spillere.* |
+| 🔢 **2-0-2-7** | Fire spillere former hver sit tal med hele kroppen. *Mindst 5 spillere.* |
+| 🤪 **Efterlign** | Tag en selfie, der ligner en emoji. |
+| 🫶 **Find en ven** | Telefonen viser, hvem du skal finde. Skynd dig at tage et billede sammen. |
+
+### 💣 Bomber og bevægelse (11)
+
+| Opgave | Hvad går den ud på? |
+|---|---|
+| ⏱️ **Nedtælling i blinde** | Tæl ti sekunder inde i hovedet. Tættest på vinder. |
+| 🥂 **Skål uden at spilde** | Telefonen er glasset. Bær det rundt om bordet uden at spilde. 🔒 |
+| 🧨 **Lunten** | Hold fingeren på lunten, og slip i sidste øjeblik. |
+| 🕛 **Klokkeslaget** | Tryk, når klokken slår 12. Fjernsynet snyder. |
+| 💣 **Bordbomben går rundt** | Send bomben videre. Den springer, når den vil. |
+| 🍰 **Kransekagetårnet** | Læg telefonen på din flade hånd, og hold tårnet oprejst længst. 🔒 |
+| 🌀 **Proppen i labyrinten** | Vip telefonen, så proppen triller gennem banen og ind i flaskens hals. 🔒 |
+| 💣 **To bomber** | To bomber er i omløb, og de springer samtidig. *Mindst 4 spillere.* |
+| 🏆 **Sidste overlevende** | Den, der har bomben på nul, er ude. Så kommer der en ny. |
+| 🤑 **Den grådige bombe** | Du får point for hvert sekund, du holder bomben. Springer den hos dig, mister du dem alle. |
+| 🔢 **Kodebomben** | Løs et regnestykke, før du kan sende bomben videre. Den sidste, der står, vinder. |
+
+### 🤔 Quiz og hemmeligheder (5)
+
+| Opgave | Hvad går den ud på? |
+|---|---|
+| ⚖️ **Dilemma** | Fem dilemmaer i træk. Én svarer selv, og alle andre gætter svaret. |
+| 💞 **Par-testen** | To spillere svarer hver for sig. Resten satser på, hvor enige de er. *Mindst 4 spillere.* |
+| 😀 **Emoji-året** | Beskriv dit år med højst fem emojis. Bagefter gætter alle, hvis år det er. |
+| 📱 **Skærmtid** | Find din skærmtid i telefonen. Bagefter gætter alle, hvem der ligger højest. |
+| 🤫 **Hemmelig mission** | En af jer får en hemmelig mission, som først bliver afsløret senere. *Mindst 4 spillere.* |
+
+### 👉 Peg på hinanden (3)
+
+| Opgave | Hvad går den ud på? |
+|---|---|
+| 👉 **Hvem er mest tilbøjelig til?** | Peg på en af jer. Du får point, hvis du er enig med flest. |
+| ✋ **Hånden op i smug** | Svar ja eller nej i smug. Kun antallet bliver vist, aldrig navnene. *Mindst 5 spillere.* |
+| 📊 **Ranglisten** | Sæt hinanden i rækkefølge, og ram gruppens mening. |
+
+### 🧊 Dyster (3)
+
+| Opgave | Hvad går den ud på? |
+|---|---|
+| 🧊 **Isflagen** | Skub de andre i vandet. Alle glider af sted på samme tid. |
+| 🥌 **Toast-curling** | Tre skud mod midten af skiven. I må gerne skubbe hinanden væk. |
+| 🚦 **1, 2, 3, stå!** | Løb, når toastmasteren kigger væk. Stå helt stille, når han kigger. |
+
+### 🎈 Sammen (2)
+
+| Opgave | Hvad går den ud på? |
+|---|---|
+| 🎈 **Pump ballonen** | Pump ballonen stor, men ikke så stor, at den springer. |
+| 🥂 **Fælles skål** | Alle skal skåle i nøjagtig samme øjeblik. I har tre forsøg. |
+
+### 💬 Skriv, råb og slut af (3)
+
+| Opgave | Hvad går den ud på? |
+|---|---|
+| 3️⃣ **Tre ord** | Beskriv en medspillers år med præcis tre ord. |
+| 📣 **Råb nedtællingen** | Holdene råber 5-4-3-2-1 på skift. Hvem råber højest? 🔒 |
+| 🚀 **Raketfinalen** | Tegn din egen raket, og fyr den af fra telefonen. Altid sidste opgave. |
 
 ## Hvis noget driller
 
@@ -67,7 +144,7 @@ Nogle opgaver kræver fire eller fem spillere. Er I færre, bliver de sprunget o
 | **Spillet er lukket** | Det lukker, når ingen har spillet i 30 minutter. Fjernsynet advarer de sidste to minutter, og et tryk holder det i gang. |
 | **En spiller røg af** | Skriv det samme navn igen. Pointene er der stadig. |
 | **Browserens menuer fylder på en iPhone** | Tryk på Del og "Føj til hjemmeskærm", og åbn spillet derfra. |
-| **Nogle opgaver mangler** | Fire opgaver bruger mikrofon eller bevægelse, og det tillader telefoner kun på https. De andre 46 virker på almindeligt wifi. |
+| **Nogle opgaver mangler** | De fire opgaver med 🔒 bruger mikrofon eller bevægelse, og det tillader telefoner kun på https. De andre 46 virker på almindeligt wifi. |
 
 ## For nørder
 
