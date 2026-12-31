@@ -35,14 +35,13 @@ På telefonen tegner, sigter, stemmer og swiper man. Er en opgave et hit, kan ma
 
 ### Det sker også undervejs
 
-- 🎆 **Midnat tager over.** Et minut før tolv holder spillet pause. Fjernsynet tæller ned, alle telefoner blinker og ryster i takt, og jeres selfies springer ud af fyrværkeriet. Bagefter spiller I videre med de samme point. Tryk på **Flere valg → Prøv midnat nu** for at se det på forhånd.
-- 🎬 **Aftenens film.** Når vinderen er fundet, klippes jeres tegninger, billeder og svar sammen til en lille film. Bagefter kan alle hente billederne på telefonen.
+- 🎬 **Aftenens film.** Når vinderen er fundet, viser toastmasteren en film om jeres aften: mesterværkerne på museet, skammekrogen for dem uden stemmer, og festbillederne i biografen. Bagefter kan alle hente billederne på telefonen.
 - 🤫 **Hemmeligheder.** I lobbyen svarer man på hemmelige spørgsmål. De dukker op senere som en opgave.
 - 😈 **Sabotage.** Den, der ligger sidst, må vende en andens skærm på hovedet, sende tåge, give fedtede fingre eller stjæle 5 point.
 - 💰 **Væddemål.** Hver fjerde runde kan man satse på, hvem der vinder.
 - 🍞 **Bemærkninger.** Toastmasteren kommenterer det, der faktisk sker.
 
-Midnat, sabotage og væddemål kan slås fra under **Flere valg**.
+Sabotage er slået fra fra start. Sabotage og væddemål kan slås til og fra under **Flere valg**.
 
 ![Fire telefonskærme: lobby, tegning på uniform, Isflagen og affyring af raket](billeder/telefoner.jpg)
 
@@ -179,7 +178,7 @@ python3 server.py --aabn
 
 **Egne opgaver:** Ret i `opgaver.json`, og start igen. `{navn}` bliver til en tilfældig spiller.
 
-**På din egen server:** Så virker alle 50 opgaver, og der kan køre op til 12 spil ad gangen. Kør den bag en https-proxy, der sender videre til port 8795:
+**På din egen server:** Så virker alle 51 opgaver, og der kan køre op til 12 spil ad gangen. Kør den bag en https-proxy, der sender videre til port 8795:
 
 ```
 ADRESSE=https://dit-domæne.dk/ VAERTSKODE=vælg-din-egen python3 server.py

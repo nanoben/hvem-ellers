@@ -38,14 +38,7 @@ TESTNAVNE = ["Test-Asta", "Test-Bjørn", "Test-Carla", "Test-Ditlev", "Test-Elle
              "Test-Iben", "Test-Jens", "Test-Karla", "Test-Ludvig", "Test-Mille", "Test-Noah"]
 TESTSVAR = ["Vinder over støvsugeren i skak", "Mere kage, færre møder", "Det hele på et bræt", "Kongeriget af rene sokker", "Finder fjernbetjeningen i fryseren",
             "Ti trin til at finde sine nøgler", "Bliver venner med en måge", "Kom for sent, men med stil", "Danser polka i Netto", "Lover at læse manualen"]
-MEFTER = 45                                    # så længe fejres midnat, før spillet går videre
-def nytaar(nu):
-    """Det nytår, der er nærmest forude, eller som lige er slået. Dansk tid på nettet, ellers computerens egen"""
-    if os.environ.get("MIDNAT"): return float(os.environ["MIDNAT"])
-    try: import zoneinfo; z = zoneinfo.ZoneInfo("Europe/Copenhagen") if OFFENTLIG else None
-    except Exception: z = None
-    t = datetime.datetime.fromtimestamp(nu, z); aar = t.year if (t.month, t.day, t.hour) == (1, 1, 0) else t.year + 1
-    return datetime.datetime(aar, 1, 1, tzinfo=z).timestamp()
+EMOANTAL, EMOPAUSE = 3, 12                      # så mange emojier må hver sende, før knapperne holder pause i så mange sekunder
 SABOTAGE = dict(vend="vender skærmen på hovedet for", taage="lægger tåge over skærmen hos", fedt="giver fedtede fingre til", tyv="stjæler point fra")
 UDEN_VAED = ("finale", "mission", "mission2", "faelles", "raab", "ballon", "hoved", "live", "ven", "hemmelig")      # her er der ikke én vinder at satse på
 HEMMELIGE = ["Hvad er det dummeste, du købte i 2026?", "Hvad har du løjet om i år?", "Hvilken sang hører du kun, når du er alene?", "Hvad er det mærkeligste, du har spist i år?", "Hvad gør du, når ingen kigger?", "Hvad var din værste undskyldning i år?",
@@ -95,7 +88,7 @@ class Spil:
         while True:
             s.kode = "".join(secrets.choice("BCDFGHJKMNPRSTVX23456789") for _ in range(4))
             if s.kode not in SPIL: break
-        s.til = dict(midnat=True, sabotage=True, vaed=True, kom=True); s.mproev = s.mskip = 0; s.mid = False; s.sagt = {}
+        s.til = dict(sabotage=False, vaed=True, kom=True); s.sagt = {}
         s.egen, s.emojier, s.emotal, s.fest, s.festtal = [], [], 0, [], 0
         s.startet, s.talt = time.time(), False; s.ejere, s.adminkode, s.kodefejl = set(), f"{secrets.randbelow(10000):04d}", []
         s.sp, s.billeder, s.lyde, s.brugt, s.roert, s.proeve = {}, {}, {}, {}, time.time(), proeve; s.tegner = 0
@@ -242,26 +235,7 @@ class Spil:
         kan = [i for i in s.kan if i not in uden]
         return s.vaelg(kan, s.o.get("heat") or dict(tegn=4, foto=6, skriv=6, lyd=5).get(s.o.get("ind"), 6)) if len(kan) >= 10 else kan
 
-    # ---------- midnat, sabotage, væddemål og hemmeligheder ----------
-    def midnat_rest(s):
-        """Sekunder til midnat. Negativ lige efter. None, når det ikke er aktuelt"""
-        nu = time.time()
-        if s.mproev and s.mskip != s.mproev and nu < s.mproev + MEFTER: return s.mproev - nu
-        if not s.til["midnat"]: return None
-        t = nytaar(nu); rest = t - nu
-        return rest if s.mskip != t and -MEFTER < rest <= 1800 else None
-    def midnat_tik(s):
-        """Fra et minut før står spillet stille. Bagefter begynder den afbrudte runde forfra, og alle beholder deres point"""
-        rest = s.midnat_rest()
-        if rest is not None and rest <= 60 and (s.mid or s.fase != "affyr"): 
-            s.mid = True; s.roert = nu = time.time()
-            for p in s.sp.values():
-                if p.get("test"): p["set"] = nu
-            return True
-        if s.mid:
-            s.mid = False
-            if s.fase in ("foer", "svar", "vis", "stem", "afsloer"): s.forfra()
-        return False
+    # ---------- sabotage, væddemål og hemmeligheder ----------
     def hemmeligheder(s): return [(i, q, v) for i, p in s.sp.items() for q, v in list(p.get("hem", {}).items())[:1]]
     def hem_spoerg(s, p):
         if "hemq" not in p or p["hemq"] in p.get("hem", {}) or p["hemq"] in p.get("hembrugt", []):
@@ -733,7 +707,6 @@ class Spil:
     # ---------- uret ----------
     def tik(s):
         """Går selv videre, når alle har svaret, eller tiden er gået"""
-        if s.midnat_tik(): return
         s.test_svar(); s.test_ekstra(); nu = time.time()
         if s.fase == "foer":
             if nu >= s.frist: s.gaa_i_gang()
@@ -1154,8 +1127,6 @@ class Spil:
     def faelles(s):
         skjul = s.fase == "svar" and s.q and (s.q["type"] in ("bombe", "klokke") or s.o.get("spil") == "blind" or s.q["type"] in ("faelles", "raab") and s.x.get("start"))     # uret må ikke hjælpe
         ud = dict(fase=s.fase, trin=s.trin, nr=s.nr, runder=len(s.plan), q=s.q, spillere=s.stilling(), rest=round(max(0, s.frist - time.time()), 1) if s.frist and not skjul else None, hurtig=s.fase == "svar" and bool(s.q) and (s.q["type"] in HURTIG or s.o.get("spil") == "lunte"))
-        m = s.midnat_rest(); ud["midnat"] = round(m, 2) if m is not None else None; ud["mid"] = s.mid
-        if s.mid: ud["rest"] = None
         if s.fase in ("vis", "stem", "afsloer"):
             n = s.nu; ud["omg"] = dict(titel=n["titel"], vis=n.get("vis"), valg=[dict(id=v["id"], v=v["v"], t=v["t"], foer=v.get("foer", "")) for v in n["valg"]], bedst=bool(n.get("bedst")), per=n.get("per"), igen=len(s.omg))
             if s.fase == "afsloer": ud["omg"].update(facit=n["facit"], svar=n.get("svar", ""), hvem={v["id"]: [i for i, x in n["stemmer"].items() if x == v["id"]] for v in n["valg"]})
@@ -1289,7 +1260,6 @@ class Spil:
     def besked(s, h, d, i):
         p = s.sp[i]; p["set"] = nu = time.time(); s.tik()
         if h != "status": s.roert = nu          # kun rigtige tryk tæller, ikke at siden bare er åben
-        if s.mid and h not in ("status", "selfie", "festfoto", "emoji"): raise Fejl("Spillet holder nytårspause.", 409)
         if h == "sabotage": s.saboter(i, d.get("hvad") if isinstance(d.get("hvad"), str) else "", d.get("mod") if isinstance(d.get("mod"), str) else "")
         elif h == "vaed":
             v = d.get("paa")
@@ -1311,10 +1281,9 @@ class Spil:
             if nu - p.get("festfoto", 0) < 5: raise Fejl("Vent et øjeblik, før du sender det næste.", 429)
             s.gem_fest(i, d); p["festfoto"] = nu
         elif h == "emoji":
-            l = d.get("svar"); l = [e for e in l if isinstance(e, str) and e in EMOJIER][:4] if isinstance(l, list) else []
-            if nu - p.get("emo", 0) >= .25:                    # højst en håndfuld ad gangen, så ingen kan fylde skærmen alene
-                p["emo"] = nu
-                for e in l: s.emotal += 1; s.emojier.append((s.emotal, e, i, nu))
+            l = d.get("svar"); l = [e for e in l if isinstance(e, str) and e in EMOJIER][:EMOANTAL] if isinstance(l, list) else []
+            p["emotid"] = [t for t in p.get("emotid", []) if nu - t < EMOPAUSE - .5]          # få ad gangen og så en pause, så ingen kan fylde skærmen
+            for e in l[:max(0, EMOANTAL - len(p["emotid"]))]: p["emotid"].append(nu); s.emotal += 1; s.emojier.append((s.emotal, e, i, nu))
         elif h in ("svar", "stem", "raket", "affyr", "skitse", "bombe", "pump", "gnist", "styrke", "skridt"):
             if d.get("trin") != s.trin or s.fase != (h if h in ("stem", "affyr") else "svar"): raise Fejl("For sent. Se op!", 409)
             if h != "raket" and not s.maa(i): raise Fejl("Det er ikke din tur. Se op!", 409)
@@ -1366,11 +1335,7 @@ class Spil:
         if h != "hent": s.roert = time.time()
         if d.get("tegner"): s.tegner = time.time()          # dette fjernsyn kan tegne for testspillerne
         s.tik()
-        if h == "midnat": s.mproev = time.time() + 20; s.tik(); return s.tv()
         if h == "til" and d.get("hvad") in s.til and isinstance(d.get("v"), bool): s.til[d["hvad"]] = d["v"]; s.tik(); return s.tv()
-        if s.mid:
-            if h == "videre": s.mskip = s.mproev if s.mproev and time.time() < s.mproev + MEFTER else nytaar(time.time()); s.tik()
-            if h != "test": return s.tv()
         if h == "plan" and s.fase == "lobby": s.laeg_plan(d["runder"] if isinstance(d.get("runder"), int) else 12)
         elif h == "vaelg" and s.fase == "lobby":
             l = d.get("opgaver"); s.egen = list(dict.fromkeys(k for k in l if isinstance(k, str) and k in OPG and not OPG[k].get("skjult")))[:80] if isinstance(l, list) else []; s.plan = []
@@ -1505,8 +1470,8 @@ class H(http.server.BaseHTTPRequestHandler):
         return v if re.fullmatch(r"[0-9a-f]{48}", v) else ""
     def film(s, mappe, navn):
         """Film sendes i bidder, for Safari afspiller ikke video uden Range"""
-        f = os.path.join(HER, mappe, navn); typ = dict(film="video/mp4", still="image/jpeg").get(mappe, "audio/mpeg")
-        if not re.fullmatch(r"[a-z0-9_-]+\.(mp4|mp3|jpg)", navn) or not os.path.isfile(f): return s.ud(dict(fejl="Findes ikke"), 404)
+        f = os.path.join(HER, mappe, navn); typ = dict(film="video/mp4", still="image/jpeg", bane="image/webp" if navn.endswith("webp") else "image/jpeg").get(mappe, "audio/mpeg")
+        if not re.fullmatch(r"[a-z0-9_-]+\.(mp4|mp3|jpg|webp)", navn) or not os.path.isfile(f): return s.ud(dict(fejl="Findes ikke"), 404)
         alt = os.path.getsize(f); m = re.fullmatch(r"bytes=(\d*)-(\d*)", s.headers.get("Range") or ""); fra, til = 0, alt - 1
         if m and (m[1] or m[2]):
             if m[1]: fra, til = int(m[1]), min(int(m[2] or alt), alt - 1)
@@ -1527,7 +1492,7 @@ class H(http.server.BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError): s.close_connection = True      # browseren springer i filmen
     def do_GET(s):
         sti = s.path.split("?")[0]
-        if sti.startswith(("/film/", "/stemme/", "/musik/", "/still/")): return s.film(*sti[1:].split("/", 1))
+        if sti.startswith(("/film/", "/stemme/", "/musik/", "/still/", "/bane/")): return s.film(*sti[1:].split("/", 1))
         if sti.startswith("/foto/"):
             with laas: b = next((x.billeder[sti[6:]] for x in SPIL.values() if sti[6:] in x.billeder), None)
             return s.ud(b, typ="image/jpeg", cache="private, max-age=3600") if b else s.ud(dict(fejl="Findes ikke"), 404)

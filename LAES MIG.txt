@@ -17,12 +17,12 @@ GODT AT VIDE
 - Mellemrum eller Enter går videre.
 - Prøv det alene: Flere valg > Testspillere.
 - Samme opgave igen: Tryk på "En runde til" på fjernsynet, når resultatet vises.
-- Midnat: Spillet tæller selv ned kl. 23.59. Se det på forhånd under
-  Flere valg > Prøv midnat nu.
+- Sabotage: Den, der ligger sidst, kan drille en anden. Slå det til under
+  Flere valg.
 - Send billeder til fjernsynet: Tryk på kameraet nederst på telefonen.
 - Vælg selv opgaver med "Vælg opgaver" i lobbyen.
 - Hakker det: Flere valg > Grafik: let.
-- Der er 50 opgaver. 46 af dem kan spilles på almindeligt wifi. Resten bruger mikrofon eller
+- Der er 51 opgaver. 47 af dem kan spilles på almindeligt wifi. Resten bruger mikrofon eller
   bevægelse, og det tillader telefonerne kun på en sikker hjemmeside (https). De springes over af sig selv.
 - Navne, billeder og point ligger kun i computerens hukommelse og er væk, når vinduet lukkes.
   De bruges kun i det spil, de er sendt til.
