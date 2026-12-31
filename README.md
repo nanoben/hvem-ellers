@@ -64,6 +64,7 @@ Nogle opgaver kræver fire eller fem spillere. Er I færre, bliver de sprunget o
 | **Windows advarer** | Tryk "Flere oplysninger" og derefter "Kør alligevel". |
 | **Telefonerne kan ikke komme på** | Tjek, at de er på samme wifi og ikke på et gæstenet. Sig ja, hvis computeren spørger, om Python må bruge netværket. |
 | **Det hakker** | Vælg **Flere valg → Grafik: let**. |
+| **Spillet er lukket** | Det lukker, når ingen har spillet i 30 minutter. Fjernsynet advarer de sidste to minutter, og et tryk holder det i gang. |
 | **En spiller røg af** | Skriv det samme navn igen. Pointene er der stadig. |
 | **Browserens menuer fylder på en iPhone** | Tryk på Del og "Føj til hjemmeskærm", og åbn spillet derfra. |
 | **Nogle opgaver mangler** | Fire opgaver bruger mikrofon eller bevægelse, og det tillader telefoner kun på https. De andre 46 virker på almindeligt wifi. |

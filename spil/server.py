@@ -15,7 +15,8 @@ VAERTSKODE = os.environ.get("VAERTSKODE", "")
 VAERTSPAS, loginfejl, kodefejl = secrets.token_hex(24), [], []
 NOEGLE = secrets.token_hex(24)            # kun fjernsynets side får den
 MAKS_FOTO, MAKS_SPILLERE, MINDST = 250000, 16, 3
-MAKS_SPIL, GLEMT = 12, 3 * 3600                # så mange spil ad gangen. Et spil, ingen har rørt i tre timer, ryddes væk
+MAKS_SPIL = 12                                 # så mange spil ad gangen
+GLEMT, LUKVARSEL = int(os.environ.get("GLEMT", 30 * 60)), 120      # et spil, ingen har spillet i 30 minutter, lukkes. Fjernsynet advarer de sidste to
 TID = dict(stem=35, affyr=60)
 ZONE = (68, 90)          # ballonen skal ind mellem de to streger, og over den yderste springer den
 LAAS, BANG = 1.5, 3          # sekunder, man skal holde bomben, før den kan sendes, og hvor længe braget vises
@@ -973,7 +974,7 @@ class Spil:
         ud = s.faelles(); a = set(s.aktive())
         ud.update(stemmer=stemmerne(), program=[dict(navn=OPG[k]["navn"], ikon=OPG[k]["ikon"]) for k in s.plan], film=filmene(), kommer=(s.film[s.nr] if s.nr < len(s.film) else None if s.proeve else "slut") if s.film else None, titel=OPG[s.plan[s.nr]]["navn"] if s.plan and s.nr < len(s.plan) else "", filmnu=s.film[s.nr - 1] if s.film and s.nr else None, proeve=s.proeve)
         s.emojier = [e for e in s.emojier if e[3] > time.time() - 4][-60:]; ud.update(egen=s.egen, emojier=[e[:3] for e in s.emojier])
-        ud.update(kode=s.kode, adresse=ADRESSE, mindst=MINDST, vaek=[i for i in s.sp if i not in a], test=sum(bool(p.get("test")) for p in s.sp.values()))
+        rest = s.roert + GLEMT - time.time(); ud.update(lukker=max(0, math.ceil(rest)) if rest <= min(LUKVARSEL, GLEMT / 2) else None, kode=s.kode, adresse=ADRESSE, mindst=MINDST, vaek=[i for i in s.sp if i not in a], test=sum(bool(p.get("test")) for p in s.sp.values()))
         if s.fase in ("svar", "stem", "affyr"): ud["skal"] = [i for i in s.sp if s.maa(i)]; ud["svaret"] = [i for i in (s.svar if s.fase == "svar" else s.stemmer) if i in s.sp]
         if s.fase == "svar":
             ud["live"] = s.live; t = s.q["type"]; x = s.x
@@ -1085,7 +1086,8 @@ class Spil:
             return True
         raise ugyldigt
     def besked(s, h, d, i):
-        p = s.sp[i]; p["set"] = s.roert = nu = time.time(); s.tik()
+        p = s.sp[i]; p["set"] = nu = time.time(); s.tik()
+        if h != "status": s.roert = nu          # kun rigtige tryk tæller, ikke at siden bare er åben
         if h == "selfie":
             gl = p["foto"]; p["foto"] = s.gem_foto(d); s.billeder.pop(gl, None)
         elif h == "emoji":
@@ -1140,7 +1142,8 @@ class Spil:
         elif h != "status": raise Fejl("Ukendt")
         return s.telefon(i), None
     def vaert(s, h, d):
-        s.roert = time.time(); s.tik()
+        if h != "hent": s.roert = time.time()
+        s.tik()
         if h == "plan" and s.fase == "lobby": s.laeg_plan(d["runder"] if isinstance(d.get("runder"), int) else 12)
         elif h == "vaelg" and s.fase == "lobby":
             l = d.get("opgaver"); s.egen = list(dict.fromkeys(k for k in l if isinstance(k, str) and k in OPG and not OPG[k].get("skjult")))[:80] if isinstance(l, list) else []; s.plan = []
@@ -1170,11 +1173,14 @@ BRUGT = {}                                    # hvor tit hver opgave har været 
 SIKKER = OFFENTLIG.startswith("https")
 SPIL = {}                                     # kode -> Spil. Alt herunder kaldes, mens låsen holdes
 
-def oversigt():
+def ryd():
     for k in [k for k, x in SPIL.items() if x.roert < time.time() - GLEMT]: del SPIL[k]
+def oversigt():
+    ryd()
     return dict(maks=MAKS_SPIL, spil=[dict(kode=x.kode, fase=x.fase, nr=x.nr, runder=len(x.plan), test=sum(bool(p.get("test")) for p in x.sp.values()),
                                            rigtige=[p["navn"] for p in x.sp.values() if not p.get("test")]) for x in SPIL.values()])
 def spilleder(h, d):
+    ryd()
     if h == "liste": return oversigt()
     if h == "nyt":
         if len(oversigt()["spil"]) >= MAKS_SPIL: raise Fejl(f"Der kan højst køre {MAKS_SPIL} spil ad gangen. Luk et af de andre først.")
@@ -1192,7 +1198,7 @@ def spilleder(h, d):
     return x.vaert(h, d)
 def telefonen(h, d, pas):
     """Koden bestemmer, hvilket spil man kommer med i. Bagefter er det telefonens egen nøgle"""
-    x = next((x for x in SPIL.values() if x.find(pas)), None)
+    ryd(); x = next((x for x in SPIL.values() if x.find(pas)), None)
     if h == "tilmeld":
         nu = time.time(); kodefejl[:] = [t for t in kodefejl if t > nu - 60]
         if len(kodefejl) >= 30: raise Fejl("For mange forsøg. Vent et minut.", 429)

@@ -21,6 +21,7 @@ GODT AT VIDE
 - Der er 50 opgaver. 46 af dem kan spilles på almindeligt wifi. Resten bruger mikrofon eller
   bevægelse, og det tillader telefonerne kun på en sikker hjemmeside (https). De springes over af sig selv.
 - Navne, billeder og point ligger kun i computerens hukommelse og er væk, når vinduet lukkes.
+- Spillet lukker, når ingen har spillet i 30 minutter. Fjernsynet advarer først. Tryk, hvis I holder pause.
 - Ryger en spiller af, skriver de samme navn igen og beholder deres point.
 
 PÅ EN HJEMMESIDE
