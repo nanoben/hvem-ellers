@@ -5,7 +5,7 @@
    På nettet, bag en https-proxy på samme server:
    ADRESSE=https://spil.eksempel.dk/ VAERTSKODE=din-kode python3 server.py
 Alt ligger i hukommelsen. Lukkes serveren, er navne, billeder og point væk."""
-import copy, base64, hmac, http.server, json, math, os, random, re, secrets, socket, struct, sys, threading, time
+import copy, base64, datetime, hmac, http.server, json, math, os, random, re, secrets, socket, struct, sys, threading, time
 from http.cookies import SimpleCookie
 
 HER = os.path.dirname(os.path.abspath(__file__))
@@ -71,7 +71,7 @@ class Spil:
             s.kode = "".join(secrets.choice("BCDFGHJKMNPRSTVX23456789") for _ in range(4))
             if s.kode not in SPIL: break
         s.egen, s.emojier, s.emotal, s.fest, s.festtal = [], [], 0, [], 0
-        s.ejere, s.adminkode, s.kodefejl = set(), f"{secrets.randbelow(10000):04d}", []
+        s.startet, s.talt = time.time(), False; s.ejere, s.adminkode, s.kodefejl = set(), f"{secrets.randbelow(10000):04d}", []
         s.sp, s.billeder, s.lyde, s.brugt, s.roert, s.proeve = {}, {}, {}, {}, time.time(), proeve; s.tegner = 0
         s.til_lobby()
     def til_lobby(s):
@@ -127,7 +127,7 @@ class Spil:
         if s.fase != "lobby": return
         if len(s.sp) < MINDST: raise Fejl(f"I skal være mindst {MINDST} spillere.")
         if not s.plan or any(OPG[k].get("min", 3) > len(s.sp) for k in s.plan): s.laeg_plan(runder)
-        s.nr = 0; s.naeste()
+        s.nr = 0; s.talt = False; s.naeste()
 
     # ---------- forløb ----------
     def aktive(s):
@@ -711,7 +711,14 @@ class Spil:
             plus, tekst = s.pl.get(i, (0, "Ingen point denne gang.")); raket = p["raket"] == s.nr
             if raket: plus *= 2
             p["point"] += plus; p["sidst"] = dict(plus=plus, tekst=tekst, raket=raket)
-        s.res = dict(blokke=blokke, vinder=vinder if len(vinder) <= 2 and len(s.pl) > 2 else []); s.skift("resultat")
+        s.res = dict(blokke=blokke, vinder=vinder if len(vinder) <= 2 and len(s.pl) > 2 else []); s.skift("resultat"); s.tael_runden()
+    def tael_runden(s):
+        """Kun antal, og kun rigtige spillere i rigtige spil. Den samme spiller tælles én gang, selv om I spiller igen"""
+        if s.proeve: return
+        rigtige = [p for p in s.sp.values() if not p.get("test")]; nye = [p for p in rigtige if not p.get("talt")]
+        if not rigtige: return
+        for p in nye: p["talt"] = True
+        tael_op(runder=1, spillere=len(nye), spil=0 if s.talt else 1); s.talt = True
     def tael(s, i, hvad, n):
         if i in s.sp: t = s.sp[i]["tal"]; t[hvad] = t.get(hvad, 0) + n
     def personvalg(s, facit, kan):
@@ -1232,6 +1239,23 @@ BRUGT = {}                                    # hvor tit hver opgave har været 
 SIKKER = OFFENTLIG.startswith("https")
 SPIL = {}                                     # kode -> Spil. Alt herunder kaldes, mens låsen holdes
 
+TALFIL = os.environ.get("TALFIL", "")          # uden den tælles kun, til serveren lukkes
+def hent_tal():
+    try:
+        with open(TALFIL, encoding="utf-8") as f: d = json.load(f)
+        return {str(k): {n: int(v.get(n, 0)) for n in ("spil", "spillere", "runder")} for k, v in d.items()}
+    except (OSError, ValueError, AttributeError, TypeError): return {}
+TAL = hent_tal() if TALFIL else {}            # dato -> antal. Aldrig navne, billeder eller koder
+def tael_op(**mere):
+    try: import zoneinfo; dag = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Copenhagen"))
+    except Exception: dag = datetime.datetime.now()
+    t = TAL.setdefault(dag.strftime("%Y-%m-%d"), dict(spil=0, spillere=0, runder=0))
+    for k, n in mere.items(): t[k] += n
+    if not TALFIL: return
+    try:
+        with open(TALFIL + ".ny", "w", encoding="utf-8") as f: json.dump(TAL, f)
+        os.replace(TALFIL + ".ny", TALFIL)
+    except OSError as e: print("Tallene kunne ikke gemmes:", e, flush=True)
 def ryd():
     for k in [k for k, x in SPIL.items() if x.roert < time.time() - GLEMT]: del SPIL[k]
 def rydder():
@@ -1244,7 +1268,7 @@ def ejer_af(x, ejer):
     return not OFFENTLIG or bool(ejer) and ejer in x.ejere
 def oversigt(ejer=""):
     ryd()
-    return dict(maks=MAKS_SPIL, spil=[dict(kode=x.kode, fase=x.fase, nr=x.nr, runder=len(x.plan), test=sum(bool(p.get("test")) for p in x.sp.values()),
+    nu = time.time(); return dict(maks=MAKS_SPIL, tal=TAL, spil=[dict(kode=x.kode, proeve=x.proeve or "", startet=int(nu - x.startet), stille=int(nu - x.roert), fase=x.fase, nr=x.nr, runder=len(x.plan), test=sum(bool(p.get("test")) for p in x.sp.values()),
                                            antal=sum(not p.get("test") for p in x.sp.values()), egen=ejer_af(x, ejer),
                                            rigtige=[p["navn"] for p in x.sp.values() if not p.get("test")] if ejer_af(x, ejer) else []) for x in SPIL.values()])
 def spilleder(h, d, ejer=""):
@@ -1287,8 +1311,8 @@ def telefonen(h, d, pas):
     if not x: return dict(fase="ny"), None
     return x.besked(h, d, x.find(pas))
 ADRESSE = ""
-SIDER = {"/": "telefon.html", "/tv": "tv.html", "/oversigt": "oversigt.html", "/qr.js": "qr.js", "/skrift.woff2": "skrift.woff2", "/grafik.js": "grafik.js", "/testspillere.js": "testspillere.js", "/vaert.js": "vaert.js", "/replikker.json": "replikker.json", "/toastmaster.glb": "toastmaster.glb", "/plakat.jpg": "plakat.jpg", "/scene.jpg": "scene.jpg"}
-VAERTSSIDER = ("tv.html", "oversigt.html")
+SIDER = {"/": "telefon.html", "/tv": "tv.html", "/oversigt": "oversigt.html", "/status": "status.html", "/qr.js": "qr.js", "/skrift.woff2": "skrift.woff2", "/grafik.js": "grafik.js", "/testspillere.js": "testspillere.js", "/vaert.js": "vaert.js", "/replikker.json": "replikker.json", "/toastmaster.glb": "toastmaster.glb", "/plakat.jpg": "plakat.jpg", "/scene.jpg": "scene.jpg"}
+VAERTSSIDER = ("tv.html", "oversigt.html", "status.html")
 TYPER = dict(html="text/html; charset=utf-8", js="text/javascript; charset=utf-8", json="application/json; charset=utf-8", glb="model/gltf-binary", jpg="image/jpeg", woff2="font/woff2")
 
 LOGIN = """<!DOCTYPE html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Spilleder</title>

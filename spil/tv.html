@@ -105,7 +105,7 @@ footer,header{position:relative;z-index:4}
 <button id="vaelg">Vælg opgaver</button>
 <div id="flereboks"><button id="flere" aria-expanded="false" aria-controls="valgboks">Flere valg</button><div id="valgboks">
 <b>Lyd og billede</b><button id="lyd">Lyd: til</button><button id="musik">Musik: til</button><button id="stemme">Stemme: til</button><button id="grafik">Grafik: fuld</button><button id="fuld">Fuld skærm</button>
-<b>Spillet</b><label id="ltest">Testspillere <select id="test"><option value="0">Ingen</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="14">14</option></select></label><button id="oversigt">Oversigt</button><button id="alle">Alle spil</button><button id="afslut">Afslut spillet</button><p id="admin" hidden></p></div></div>
+<b>Spillet</b><label id="ltest">Testspillere <select id="test"><option value="0">Ingen</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="14">14</option></select></label><button id="oversigt">Oversigt</button><button id="alle">Alle spil</button><button id="status">Hvem spiller?</button><button id="afslut">Afslut spillet</button><p id="admin" hidden></p></div></div>
 <button id="spring" hidden>Spring til første runde</button><button id="gentag">Tag opgaven forfra</button><button id="ekstra" hidden>En runde til</button><button id="mere">+30 sek.</button><button id="videre" class="stor">Start</button></footer>
 <script src="/qr.js"></script><script src="/grafik.js"></script><script src="/testspillere.js"></script><script>
 "use strict";
@@ -606,6 +606,7 @@ async function visByg(){const x=await styr({h:"opgaver"});if(!x.opgaver){$("fejl
 $("vaelg").onclick=e=>{e.currentTarget.blur();visByg()};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("byg").hidden){$("byg").hidden=true}});
 $("oversigt").onclick=()=>open("/oversigt","_blank");
+$("status").onclick=()=>{open("/status","_blank")};
 $("alle").onclick=()=>{location.href="/tv"};
 addEventListener("hashchange",()=>{if(location.hash.slice(1).toUpperCase()!==KODE)location.reload()});
 if(KODE){kald({h:"hent"});poll=setInterval(()=>kald({h:"hent"}),800);setInterval(()=>{if(s&&s.loeb&&s.fase==="svar")kald({h:"hent"})},300)}else menu();
