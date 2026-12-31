@@ -2,7 +2,7 @@
 
 **Et nytårsspil til fjernsynet, hvor alle spiller med på deres egen telefon.** En toastmaster af ristet brød styrer aftenen, og han bliver mere og mere fuld undervejs.
 
-### [⬇️ Hent spillet (zip, 312 MB)](https://github.com/nanoben/hvem-ellers/releases/latest/download/Hvem-ellers.zip)
+### [⬇️ Hent spillet (zip, 325 MB)](https://github.com/nanoben/hvem-ellers/releases/latest/download/Hvem-ellers.zip)
 
 ![Lobbyen på fjernsynet med QR-kode, spillere og toastmasteren](billeder/lobby.jpg)
 
@@ -27,11 +27,15 @@ Mellemrum eller Enter går videre på fjernsynet.
 
 ## Sådan ser det ud
 
+| 1, 2, 3, stå!: stå stille, når han kigger | Sidste overlevende: send bomben videre |
+|---|---|
+| ![Toastmasteren kigger vredt på løberne under en rød himmel](billeder/stopdans.jpg) | ![Spillerne sidder om et rødt bord med en bombe, der tæller ned](billeder/bomben.jpg) |
+
 | Isflagen: skub de andre i vandet | Raketfinalen: fyr din egen tegning af |
 |---|---|
 | ![Seks spillere står klar på en isflage](billeder/isflagen.jpg) | ![Tegnede raketter og fyrværkeri over en by](billeder/raketfinalen.jpg) |
 
-På telefonen tegner, sigter, stemmer og swiper man. Er en opgave et hit, kan man trykke på **En runde til** på fjernsynet, når resultatet vises. Mellem opgaverne kan man sende emojier op på fjernsynet. Tryk på 📷 for at tage et billede af festen: Det dukker op på fjernsynet med navn, og til sidst vises aftenens billeder igen.
+På telefonen tegner, sigter, stemmer og swiper man. Er en opgave et hit, kan man trykke på **En runde til** på fjernsynet, når resultatet vises. Man kan også sende emojier op på fjernsynet, tre ad gangen og så en pause på 12 sekunder. Tryk på 📷 for at tage et billede af festen: Det dukker op på fjernsynet med navn, og til sidst vises aftenens billeder igen.
 
 ### Det sker også undervejs
 
@@ -41,7 +45,9 @@ På telefonen tegner, sigter, stemmer og swiper man. Er en opgave et hit, kan ma
 - 💰 **Væddemål.** Hver fjerde runde kan man satse på, hvem der vinder.
 - 🍞 **Bemærkninger.** Toastmasteren kommenterer det, der faktisk sker.
 
-Sabotage er slået fra fra start. Sabotage og væddemål kan slås til og fra under **Flere valg**.
+Sabotage er slået fra, når I begynder. Både sabotage og væddemål kan slås til og fra under **Flere valg**.
+
+![Toastmasteren viser aftenens tegninger frem på et museum](billeder/film.jpg)
 
 ![Fire telefonskærme: lobby, tegning på uniform, Isflagen og affyring af raket](billeder/telefoner.jpg)
 
@@ -51,7 +57,7 @@ Spillet blander selv opgaverne og slutter med Raketfinalen. Du kan også sætte 
 
 ![Listen, hvor man vælger opgaver](billeder/vaelg-opgaver.jpg)
 
-Her er alle 50. De fleste kan spilles af tre, og er I for få til en opgave, bliver den sprunget over. 🔒 betyder, at opgaven bruger mikrofon eller bevægelse og kun virker på https.
+Her er alle 51. De fleste kan spilles af tre, og er I for få til en opgave, bliver den sprunget over. 🔒 betyder, at opgaven bruger mikrofon eller bevægelse og kun virker på https.
 
 ### ✏️ Tegn (13)
 
@@ -102,7 +108,7 @@ Her er alle 50. De fleste kan spilles af tre, og er I for få til en opgave, bli
 | 🤑 **Den grådige bombe** | Du får point for hvert sekund, du holder bomben. Springer den hos dig, mister du dem alle. |
 | 🔢 **Kodebomben** | Løs et regnestykke, før du kan sende bomben videre. Den sidste, der står, vinder. |
 
-### 🤔 Quiz og hemmeligheder (5)
+### 🤔 Quiz og hemmeligheder (6)
 
 | Opgave | Hvad går den ud på? |
 |---|---|
@@ -144,6 +150,46 @@ Her er alle 50. De fleste kan spilles af tre, og er I for få til en opgave, bli
 | 📣 **Råb nedtællingen** | Holdene råber 5-4-3-2-1 på skift. Hvem råber højest? 🔒 |
 | 🚀 **Raketfinalen** | Tegn din egen raket, og fyr den af fra telefonen. Altid sidste opgave. |
 
+## Nyheder
+
+Alt herunder er kommet til den 31. december 2026.
+
+**1.9**
+- Toastmasteren taler nu i aftenens film. Han har fået 14 nye replikker.
+
+**1.8**
+- Minispillene på fjernsynet har fået deres egne scener i fuld skærm: bombebordet, isflagen, curlingbanen, klokketårnet, ballonerne og flere andre.
+- I "1, 2, 3, stå!" vender en kæmpe toastmaster sig om og skyder med laserøjne.
+- Aftenens film er lavet om. Toastmasteren er vært, og jeres egne tegninger og billeder er med inde i filmen.
+- Emojier har fået en pause: tre ad gangen og så 12 sekunders ventetid.
+- Sabotage er slået fra, når I begynder.
+- Menuen ligger nu foran de billeder, der bliver sendt til fjernsynet.
+- Billeder, der dukker op på fjernsynet, fylder lidt mindre.
+- Nedtællingen til midnat er fjernet.
+
+**1.7**
+- Nyt: aftenens film, hemmeligheder, sabotage, væddemål og bemærkninger fra toastmasteren.
+
+**1.6**
+- En side, der viser spil i gang, og hvor mange der har spillet.
+
+**1.5**
+- Hvert spil har sin egen adminkode, så andre ikke kan ødelægge det.
+- Det står tydeligt, at navne og billeder ikke bliver gemt.
+
+**1.4**
+- Knappen **En runde til** spiller samme opgave igen, uden at nogen mister point.
+
+**1.3**
+- Send billeder fra telefonen til fjernsynet.
+- Større billeder ved afstemning, og vinderen bliver fremhævet.
+
+**1.2**
+- Testspillerne tager selfier, tegner rigtige motiver og sender hjerter.
+
+**1.1**
+- Spil lukker, når ingen har spillet i 30 minutter. Fjernsynet advarer først.
+
 ## Hvis noget driller
 
 | Problem | Løsning |
@@ -175,6 +221,7 @@ python3 server.py --aabn
 | `spil/server.py` | Regler, point og server |
 | `spil/tv.html`, `spil/telefon.html` | De to skærme |
 | `spil/film/`, `spil/stemme/`, `spil/musik/` | Film, stemme og musik |
+| `spil/bane/` | Baggrunde og figurer til minispillene |
 
 **Egne opgaver:** Ret i `opgaver.json`, og start igen. `{navn}` bliver til en tilfældig spiller.
 
