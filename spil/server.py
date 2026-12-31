@@ -70,7 +70,7 @@ class Spil:
             s.kode = "".join(secrets.choice("BCDFGHJKMNPRSTVX23456789") for _ in range(4))
             if s.kode not in SPIL: break
         s.egen, s.emojier, s.emotal = [], [], 0
-        s.sp, s.billeder, s.lyde, s.brugt, s.roert, s.proeve = {}, {}, {}, {}, time.time(), proeve
+        s.sp, s.billeder, s.lyde, s.brugt, s.roert, s.proeve = {}, {}, {}, {}, time.time(), proeve; s.tegner = 0
         s.til_lobby()
     def til_lobby(s):
         s.fase, s.trin, s.plan, s.film, s.nr, s.q, s.res, s.frist = "lobby", getattr(s, "trin", 0) + 1, [], [], 0, None, None, 0
@@ -490,9 +490,9 @@ class Spil:
         nu = time.time()
         for i, p in list(s.sp.items()):
             if not p.get("test"): continue
-            p["set"] = nu
+            p["set"] = nu; s.test_emoji(i, p, nu)
             if s.fase not in ("svar", "stem", "affyr"): continue
-            if p["klar"][0] != s.trin: p["klar"] = (s.trin, nu + random.uniform(1.5, 7))
+            if p["klar"][0] != s.trin: p["klar"] = (s.trin, nu + (random.uniform(7, 22) if s.fase == "svar" and s.q["type"] == "live" else random.uniform(1.5, 7)))      # i Tegn og gæt skal stregen først ligne noget
             if s.fase == "svar" and s.felt.get(i) and s.felt[i]["k"] == "pump":
                 h = 0 if i in s.x["hold"][0] else 1
                 if nu > s.x["start"] and s.x["luft"][h] < 78: s.pump(i, random.randint(0, 2))
@@ -507,11 +507,47 @@ class Spil:
             if nu < (0 if s.fase == "svar" and s.felt.get(i, {}).get("k") == "tryk" and s.svar else p["klar"][1]) or i in (s.svar if s.fase == "svar" else s.stemmer) or not s.maa(i): continue
             if s.fase == "affyr": s.stemmer[i] = True; continue
             if s.fase == "stem": e = s.egne(i); s.stemmer[i] = random.choice([v for v in s.nu["valg"] if v["id"] not in e])["id"]; continue
+            if s.felt[i]["k"] in ("tegn", "foto") and nu - s.tegner < 5 and s.frist - nu > 2: continue      # fjernsynet er ved at tegne
             if not p["raket"] and random.random() < .1: p["raket"] = s.nr
             v = s.testsvar(i, s.felt[i])
             if v is not None:
                 s.svar[i] = v; s.tider[i] = nu; s.efter_svar(i)
                 if s.q["type"] == "faelles" and len(s.tider) > 1: s.tider[i] = min(s.tider.values()) + random.uniform(.02, .42)
+    def test_emoji(s, i, p, nu):
+        """Testspillerne klapper og sender hjerter, når de ikke selv er i gang"""
+        optaget = s.fase == "affyr" or s.fase == "svar" and s.maa(i) and i not in s.svar or not p["foto"]
+        n = max(1, sum(bool(x.get("test")) for x in s.sp.values()) / 5); snit = (6 if s.fase in ("vis", "afsloer", "resultat", "slut") else 13) * n
+        if "emo" not in p or optaget: p["emo"] = max(p.get("emo", 0), nu + random.uniform(.5, snit)); return
+        if nu < p["emo"]: return
+        p["emo"] = nu + random.uniform(.5, 1.5) * snit; e = random.choices(EMOJIER, (9, 2, 4, 2, 3, 2, 3, 1))[0]
+        for _ in range(random.choice((1, 1, 2, 3))): s.emotal += 1; s.emojier.append((s.emotal, e, i, nu))
+        s.emojier = s.emojier[-60:]
+    def testjob(s):
+        """De billeder, testspillerne mangler. Fjernsynet laver dem i testspillere.js og sender dem tilbage"""
+        ud = []; nummer = lambda i: TESTNAVNE.index(s.sp[i]["navn"]) if s.sp[i].get("test") and s.sp[i]["navn"] in TESTNAVNE else sum(map(ord, i)) % 14
+        for i, p in s.sp.items():
+            if not p.get("test"): continue
+            if not p["foto"]: ud.append(dict(id="selfie-" + i, i=i, k="selfie", n=nummer(i)))
+            u = s.felt.get(i) if s.fase == "svar" else None
+            if not u or u["k"] not in ("tegn", "foto") or i in s.svar: continue
+            med = next((g for g in s.x.get("par", ()) if i in g), ()) if isinstance(s.x, dict) else ()
+            j = dict(id=f"{s.trin}-{i}", i=i, k=u["k"], n=nummer(i), nr=s.q["nr"], rest=round(max(1, s.frist - time.time()), 1), med=[nummer(m) for m in med if m != i and m in s.sp])
+            f = s.q.get("fokus"); j.update({a: u[a] for a in ("tekst", "bund", "skabelon", "blind", "live", "sort", "side") if u.get(a)}, navn=s.sp[f]["navn"] if f in s.sp else "")
+            j["tekst"] = s.q["tekst"] if s.q["nr"] == "17" else u["tekst"]; ud.append(j)
+        return ud
+    def tag_testsvar(s, d):
+        i = d.get("i"); p = s.sp.get(i) if isinstance(i, str) else None
+        if not p or not p.get("test"): return False
+        if d.get("job") == "selfie-" + i:
+            if not p["foto"]: p["foto"] = s.gem_foto(d)
+            return True
+        u = s.felt.get(i)
+        if s.fase != "svar" or d.get("job") != f"{s.trin}-{i}" or not u or u["k"] not in ("tegn", "foto") or i in s.svar: return False
+        ny = s.gem_foto(d)
+        if u.get("live") or u.get("blind"): s.billeder.pop(s.live.get(i), None); s.live[i] = ny
+        if d.get("skitse"): return True
+        if not p["raket"] and random.random() < .1: p["raket"] = s.nr
+        s.svar[i] = ny; s.tider[i] = time.time(); s.efter_svar(i); s.tik(); return True
     def testsvar(s, i, u):
         k = u["k"]; R = random
         if k in ("tegn", "foto"):
@@ -524,7 +560,7 @@ class Spil:
         if k == "skriv": return "🎉🥴🍕💸😴" if u.get("emoji") else R.choice(TESTSVAR)
         if k == "liste": return [R.choice(TESTSVAR) for _ in u["felter"]]
         if k == "tal": return R.randint(20, 900)
-        if k == "valg": return R.choice(u["valg"])
+        if k == "valg": return s.x["ord"] if s.q["type"] == "live" and s.x.get("ord") in u["valg"] and R.random() < .65 else R.choice(u["valg"])
         if k == "folk": return R.choice(u["ids"])
         if k == "ja": return dict(ja=R.random() < .5, antal=R.randint(0, u["antal"]))
         if k == "rang": return R.sample(u["ids"], len(u["ids"]))
@@ -973,7 +1009,7 @@ class Spil:
     def tv(s):
         ud = s.faelles(); a = set(s.aktive())
         ud.update(stemmer=stemmerne(), program=[dict(navn=OPG[k]["navn"], ikon=OPG[k]["ikon"]) for k in s.plan], film=filmene(), kommer=(s.film[s.nr] if s.nr < len(s.film) else None if s.proeve else "slut") if s.film else None, titel=OPG[s.plan[s.nr]]["navn"] if s.plan and s.nr < len(s.plan) else "", filmnu=s.film[s.nr - 1] if s.film and s.nr else None, proeve=s.proeve)
-        s.emojier = [e for e in s.emojier if e[3] > time.time() - 4][-60:]; ud.update(egen=s.egen, emojier=[e[:3] for e in s.emojier])
+        s.emojier = [e for e in s.emojier if e[3] > time.time() - 4][-60:]; ud.update(egen=s.egen, testjob=s.testjob() if time.time() - s.tegner < 5 else None, emojier=[e[:3] for e in s.emojier])
         rest = s.roert + GLEMT - time.time(); ud.update(lukker=max(0, math.ceil(rest)) if rest <= min(LUKVARSEL, GLEMT / 2) else None, kode=s.kode, adresse=ADRESSE, mindst=MINDST, vaek=[i for i in s.sp if i not in a], test=sum(bool(p.get("test")) for p in s.sp.values()))
         if s.fase in ("svar", "stem", "affyr"): ud["skal"] = [i for i in s.sp if s.maa(i)]; ud["svaret"] = [i for i in (s.svar if s.fase == "svar" else s.stemmer) if i in s.sp]
         if s.fase == "svar":
@@ -1142,7 +1178,9 @@ class Spil:
         elif h != "status": raise Fejl("Ukendt")
         return s.telefon(i), None
     def vaert(s, h, d):
+        if h == "testsvar": return dict(ok=s.tag_testsvar(d))
         if h != "hent": s.roert = time.time()
+        if d.get("tegner"): s.tegner = time.time()          # dette fjernsyn kan tegne for testspillerne
         s.tik()
         if h == "plan" and s.fase == "lobby": s.laeg_plan(d["runder"] if isinstance(d.get("runder"), int) else 12)
         elif h == "vaelg" and s.fase == "lobby":
@@ -1210,7 +1248,7 @@ def telefonen(h, d, pas):
     if not x: return dict(fase="ny"), None
     return x.besked(h, d, x.find(pas))
 ADRESSE = ""
-SIDER = {"/": "telefon.html", "/tv": "tv.html", "/oversigt": "oversigt.html", "/qr.js": "qr.js", "/skrift.woff2": "skrift.woff2", "/grafik.js": "grafik.js", "/vaert.js": "vaert.js", "/replikker.json": "replikker.json", "/toastmaster.glb": "toastmaster.glb", "/plakat.jpg": "plakat.jpg", "/scene.jpg": "scene.jpg"}
+SIDER = {"/": "telefon.html", "/tv": "tv.html", "/oversigt": "oversigt.html", "/qr.js": "qr.js", "/skrift.woff2": "skrift.woff2", "/grafik.js": "grafik.js", "/testspillere.js": "testspillere.js", "/vaert.js": "vaert.js", "/replikker.json": "replikker.json", "/toastmaster.glb": "toastmaster.glb", "/plakat.jpg": "plakat.jpg", "/scene.jpg": "scene.jpg"}
 VAERTSSIDER = ("tv.html", "oversigt.html")
 TYPER = dict(html="text/html; charset=utf-8", js="text/javascript; charset=utf-8", json="application/json; charset=utf-8", glb="model/gltf-binary", jpg="image/jpeg", woff2="font/woff2")
 

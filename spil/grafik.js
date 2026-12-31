@@ -142,3 +142,18 @@ function lavArena(variant,stoed){
     if(a.pil){const p=a.folk.find(p=>p.id===a.jeg),q=Math.hypot(...a.pil);if(p&&q>.04){const x=X(p.x),y=X(p.y),L=q*330,v=Math.atan2(a.pil[1],a.pil[0]);g.save();g.translate(x,y);g.rotate(v);g.fillStyle="hsl("+(130-130*q)+" 85% 45%)";g.strokeStyle="#1d1238";g.lineWidth=5;g.beginPath();g.moveTo(a.r*k,-13);g.lineTo(a.r*k+L,-13);g.lineTo(a.r*k+L,-34);g.lineTo(a.r*k+L+52,0);g.lineTo(a.r*k+L,34);g.lineTo(a.r*k+L,13);g.lineTo(a.r*k,13);g.closePath();g.fill();g.stroke();g.restore()}}}
   requestAnimationFrame(mal);return a}
 const spillerfarve=(l,id)=>{const n=l.map(p=>p.id).sort().indexOf(id);return"hsl("+(n*137.5+20)%360+" 72% 52%)"};
+/* Hel krop i gallauniform, med spillerens ansigt som hoved. Brystet er tomt, så der er plads til ordner */
+function uniform(g,foto){
+  const f=(c,...p)=>{g.fillStyle=c;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()},rund=(c,x,y,rx,ry)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()},stok=(c,b,...p)=>{g.strokeStyle=c;g.lineWidth=b;g.lineCap=g.lineJoin="round";g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()};
+  const blaa="#24407e",lys="#33549c",guld="#f0b429",sort="#1b1f2e",hud="#f1c39c";
+  g.save();rund("#0002",320,622,170,14);
+  f(sort,[250,400],[390,400],[384,592],[326,592],[320,452],[314,592],[256,592]);stok(guld,5,[261,432],[266,584]);stok(guld,5,[379,432],[374,584]);
+  f("#0c0e16",[250,584],[314,584],[314,618],[228,618],[232,602]);f("#0c0e16",[390,584],[326,584],[326,618],[412,618],[408,602]);
+  stok(blaa,46,[232,262],[192,350],[186,414]);stok(blaa,46,[408,262],[448,350],[454,414]);stok(guld,9,[166,404],[208,408]);stok(guld,9,[474,404],[432,408]);rund("#fff",185,440,21,24);rund("#fff",455,440,21,24);
+  f(blaa,[270,228],[370,228],[424,250],[408,340],[410,440],[230,440],[232,340],[216,250]);f(lys,[270,228],[320,240],[320,440],[230,440],[232,340],[216,250]);
+  stok(guld,5,[320,246],[320,438]);for(const y of[268,302,336,406])rund(guld,320,y,8,8);
+  f(sort,[231,364],[409,364],[409,388],[231,388]);g.fillStyle=guld;g.fillRect(301,360,38,32);g.fillStyle=sort;g.fillRect(309,368,22,16);
+  for(const x of[222,418]){rund(guld,x,246,36,13);for(let i=-3;i<4;i++)stok(guld,5,[x+i*10,250],[x+i*11,270])}
+  f(hud,[290,196],[350,196],[354,232],[286,232]);f(guld,[280,218],[360,218],[366,240],[274,240]);
+  g.beginPath();g.ellipse(320,138,82,92,0,0,7);g.fillStyle=hud;g.fill();if(foto){g.save();g.clip();g.drawImage(foto,220,38,200,200);g.restore()}g.lineWidth=4;g.strokeStyle="#14292a";g.beginPath();g.ellipse(320,138,82,92,0,0,7);g.stroke();
+  g.restore()}

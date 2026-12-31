@@ -105,7 +105,7 @@ footer,header{position:relative;z-index:4}
 <b>Lyd og billede</b><button id="lyd">Lyd: til</button><button id="musik">Musik: til</button><button id="stemme">Stemme: til</button><button id="grafik">Grafik: fuld</button><button id="fuld">Fuld skærm</button>
 <b>Spillet</b><label id="ltest">Testspillere <select id="test"><option value="0">Ingen</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="14">14</option></select></label><button id="oversigt">Oversigt</button><button id="alle">Alle spil</button><button id="afslut">Afslut spillet</button></div></div>
 <button id="spring" hidden>Spring til første runde</button><button id="gentag">Tag opgaven forfra</button><button id="mere">+30 sek.</button><button id="videre" class="stor">Start</button></footer>
-<script src="/qr.js"></script><script src="/grafik.js"></script><script>
+<script src="/qr.js"></script><script src="/grafik.js"></script><script src="/testspillere.js"></script><script>
 "use strict";
 const NOEGLE="__NOEGLE__",$=i=>document.getElementById(i),scene=$("scene");
 let s=null,sidst="",udloeb=0,sidsteTal=0,lyd=true,lk=null,sidsteTrin=0,sidsteSvar=0;
@@ -113,12 +113,12 @@ function el(tag,a,...b){const e=document.createElement(tag);for(const[k,v]of Obj
 function tone(f,l=.14,hvornaar=0,styrke=.07){if(!lyd)return;try{lk=lk||new AudioContext();if(lk.state==="suspended")lk.resume();const o=lk.createOscillator(),g=lk.createGain(),t=lk.currentTime+hvornaar;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(styrke,t);g.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(g).connect(lk.destination);o.start(t);o.stop(t+l)}catch(e){}}
 const KODE=location.hash.slice(1).toUpperCase();      // hvert fjernsyn følger ét spil: /tv#KODE
 async function kald(d){
-  if(!KODE)return;d.spil=KODE;
+  if(!KODE)return;d.spil=KODE;d.tegner=1;
   try{const r=await fetch("/vaert",{method:"POST",headers:{"Content-Type":"application/json","X-Vaert":NOEGLE},body:JSON.stringify(d)}),x=await r.json();
     if(r.status===404){$("lukker").hidden=true;return menu("Spillet "+KODE+" er lukket.")}
     if(!r.ok){$("fejl").textContent=r.status===403?"Serveren er startet igen. Genindlæs siden.":x.fejl;return}
     if(d.h!=="hent"||$("fejl").textContent.startsWith("Ingen"))$("fejl").textContent="";
-    if(s&&x.trin<s.trin)return;s=x;vis()}
+    if(s&&x.trin<s.trin)return;s=x;vis();if(x.testjob)TESTER.arbejd(x.testjob,testsvar)}
   catch(e){$("fejl").textContent="Ingen forbindelse til serveren. Kører den stadig?"}}
 const hvem=i=>s.spillere.find(p=>p.id===i);
 function person(p,klasse="",under=null){return el("div",{class:"p "+klasse},p.foto?el("img",{class:"a",src:"/foto/"+p.foto,alt:""}):el("span",{class:"a",text:p.navn[0].toUpperCase()}),el("span",{text:p.navn}),under)}
@@ -303,7 +303,7 @@ function vis(){
   $("videre").disabled=f==="lobby"&&!opstart&&!scenen&&$("begynd").hidden&&s.spillere.length<s.mindst;
   if(mellem&&mellem.trin!==s.trin)lukMellem();const her=f==="lobby";document.body.classList.toggle("vaert",her&&!mellem);rolle(f,her&&!mellem);
   if(!her&&(replik||koe.length)&&s.trin!==sidsteTrin&&!(f==="svar"&&replik&&foerTrin===s.trin-1)&&!((f==="stem"||f==="resultat")&&replik&&replik.oven))ti();if(!her){saetScene(false);opstart=false;$("spring").hidden=true;begyndt=true}
-  $("begynd").hidden=!(her&&!begyndt&&!s.proeve&&!s.spillere.length);if(s.spillere.length)begyndt=true;if(s.proeve&&her&&!proevet){proevet=true;if(!s.test)kald({h:"test",antal:5,fotos:Array.from({length:5},(_,i)=>testansigt(i))})}if(her&&!s.proeve)lobbySnak();
+  $("begynd").hidden=!(her&&!begyndt&&!s.proeve&&!s.spillere.length);if(s.spillere.length)begyndt=true;if(s.proeve&&her&&!proevet){proevet=true;if(!s.test)kald({h:"test",antal:5,fotos:Array.from({length:5},(_,i)=>TESTER.selfie(i))})}if(her&&!s.proeve)lobbySnak();
   if(f==="foer")foerTrin=s.trin;if(s.trin!==sidsteTrin){if(sidsteTrin){if(f==="slut")[523,659,784,1047].forEach((x,i)=>tone(x,.4,i*.16));else if(f==="resultat")[660,880].forEach((x,i)=>tone(x,.25,i*.12));else tone(440,.2)}sidsteTrin=s.trin;sidsteSvar=0}
   if(spoerg){if(s.svaret.length>sidsteSvar)tone(740,.08);sidsteSvar=s.svaret.length}
   const n=JSON.stringify([s.trin,s.svaret,s.spillere,s.res,s.live,s.x&&Object.assign({},s.x,{gaaet:0})]);if(n===sidst)return;
@@ -528,12 +528,9 @@ $("stemme").onclick=e=>{stemmeTil=!stemmeTil;if(!stemmeTil&&replik&&replik.lyd)r
 function medFilm(efter){const n=s.kommer;if(n&&s.film.includes(n))visFilm(n,n==="slut"?"Pokalen uddeles":s.titel,1.6,efter);else efter()}
 function videre(){if(!s||$("videre").disabled||!$("menu").hidden||!$("byg").hidden)return;if(filmSlut)return filmSlut();if(podie)return podie.slut();if(mellem)return mellem.videre();if(s.fase!=="lobby"){const trin=s.trin,v=()=>kald({h:"videre",trin});if(s.fase==="resultat"&&!s.proeve&&s.runder>=4&&s.nr===Math.ceil(s.runder/2)&&halvTrin!==trin){halvTrin=trin;return visMellem("halv",()=>medFilm(v))}return s.fase==="resultat"?medFilm(v):v()}if(!$("begynd").hidden)return begynd();if(opstart||scenen){if(replik)replik.slut();return}s.proeve?start():startsekvens()}
 $("videre").onclick=e=>{e.currentTarget.blur();videre()};
-/* Fiktive spillere får et tegnet ansigt, så billedrunderne også kan prøves */
-function testansigt(i){const c=document.createElement("canvas");c.width=c.height=320;const g=c.getContext("2d");g.fillStyle="hsl("+i*51%360+" 65% 60%)";g.fillRect(0,0,320,320);
-  g.fillStyle="#14292a";for(const x of[110,210]){g.beginPath();g.arc(x,125,12+i%3*7,0,7);g.fill()}
-  g.lineWidth=14;g.strokeStyle="#14292a";g.lineCap="round";g.beginPath();if(i%4===3)g.arc(160,215,24,0,7);else if(i%4===2){g.moveTo(105,220);g.lineTo(215,205)}else g.arc(160,175+i%2*85,62,i%2?3.5:.35,i%2?5.9:2.8);g.stroke();
-  return c.toDataURL("image/jpeg",.8).split(",")[1]}
-$("test").onchange=e=>{const n=+e.currentTarget.value;e.currentTarget.blur();kald({h:"test",antal:n,fotos:Array.from({length:n},(_,i)=>testansigt(i))})};
+/* Testspillernes billeder sendes stille: Er det for sent, gør det ikke noget */
+async function testsvar(j,foto,skitse=false){try{const r=await fetch("/vaert",{method:"POST",headers:{"Content-Type":"application/json","X-Vaert":NOEGLE},body:JSON.stringify({h:"testsvar",spil:KODE,i:j.i,job:j.id,foto,skitse})});return r.ok&&(await r.json()).ok}catch(e){return false}}
+$("test").onchange=e=>{const n=+e.currentTarget.value;e.currentTarget.blur();kald({h:"test",antal:n})};
 /* To tryk, så point ikke forsvinder ved en fejl */
 let gentagTrin=0,gentagUr=0;function gentagRo(){clearTimeout(gentagUr);gentagTrin=0;$("gentag").textContent="Tag opgaven forfra"}
 $("gentag").onclick=e=>{e.currentTarget.blur();if(filmSlut)return;if(gentagTrin!==s.trin){gentagTrin=s.trin;e.currentTarget.textContent=s.fase==="resultat"?"Sikker? Point slettes":"Sikker? Tryk igen";gentagUr=setTimeout(gentagRo,5000);return}const trin=s.trin;gentagRo();kald({h:"gentag",trin})};
