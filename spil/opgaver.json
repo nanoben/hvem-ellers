@@ -796,6 +796,17 @@
   "hvordan": "Tryk løs på telefonen for at løbe. Stå helt stille, når han kigger!",
   "sek": 70
  },
+ "71": {
+  "navn": "Hemmelighederne",
+  "ikon": "🤫",
+  "gruppe": "quiz",
+  "type": "hemmelig",
+  "min": 3,
+  "tekster": [
+   "Hvem af jer skrev det?"
+  ],
+  "hvordan": "I lobbyen svarede I på hemmelige spørgsmål. Nu kommer svarene frem."
+ },
  "63": {
   "navn": "Raketfinalen",
   "ikon": "🚀",

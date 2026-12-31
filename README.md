@@ -7,7 +7,7 @@
 ![Lobbyen på fjernsynet med QR-kode, spillere og toastmasteren](billeder/lobby.jpg)
 
 - **3-16 spillere.** Man scanner en QR-kode og er med. Ingen app og ingen konto.
-- **50 opgaver.** Tegn, tag billeder, dyst, stem på hinanden, og send bomben videre.
+- **51 opgaver.** Tegn, tag billeder, dyst, stem på hinanden, og send bomben videre.
 - **Dansk hele vejen**, også når toastmasteren taler.
 - **Kører på din egen computer.** Navne, billeder og point ligger kun i hukommelsen og er væk, når du lukker spillet. Intet gemmes på disken.
 
@@ -32,6 +32,17 @@ Mellemrum eller Enter går videre på fjernsynet.
 | ![Seks spillere står klar på en isflage](billeder/isflagen.jpg) | ![Tegnede raketter og fyrværkeri over en by](billeder/raketfinalen.jpg) |
 
 På telefonen tegner, sigter, stemmer og swiper man. Er en opgave et hit, kan man trykke på **En runde til** på fjernsynet, når resultatet vises. Mellem opgaverne kan man sende emojier op på fjernsynet. Tryk på 📷 for at tage et billede af festen: Det dukker op på fjernsynet med navn, og til sidst vises aftenens billeder igen.
+
+### Det sker også undervejs
+
+- 🎆 **Midnat tager over.** Et minut før tolv holder spillet pause. Fjernsynet tæller ned, alle telefoner blinker og ryster i takt, og jeres selfies springer ud af fyrværkeriet. Bagefter spiller I videre med de samme point. Tryk på **Flere valg → Prøv midnat nu** for at se det på forhånd.
+- 🎬 **Aftenens film.** Når vinderen er fundet, klippes jeres tegninger, billeder og svar sammen til en lille film. Bagefter kan alle hente billederne på telefonen.
+- 🤫 **Hemmeligheder.** I lobbyen svarer man på hemmelige spørgsmål. De dukker op senere som en opgave.
+- 😈 **Sabotage.** Den, der ligger sidst, må vende en andens skærm på hovedet, sende tåge, give fedtede fingre eller stjæle 5 point.
+- 💰 **Væddemål.** Hver fjerde runde kan man satse på, hvem der vinder.
+- 🍞 **Bemærkninger.** Toastmasteren kommenterer det, der faktisk sker.
+
+Midnat, sabotage og væddemål kan slås fra under **Flere valg**.
 
 ![Fire telefonskærme: lobby, tegning på uniform, Isflagen og affyring af raket](billeder/telefoner.jpg)
 
@@ -99,6 +110,7 @@ Her er alle 50. De fleste kan spilles af tre, og er I for få til en opgave, bli
 | ⚖️ **Dilemma** | Fem dilemmaer i træk. Én svarer selv, og alle andre gætter svaret. |
 | 💞 **Par-testen** | To spillere svarer hver for sig. Resten satser på, hvor enige de er. *Mindst 4 spillere.* |
 | 😀 **Emoji-året** | Beskriv dit år med højst fem emojis. Bagefter gætter alle, hvem der har skrevet hvad. |
+| 🤫 **Hemmelighederne** | Gæt, hvem der skrev de hemmelige svar i lobbyen. |
 | 📱 **Skærmtid** | Find din skærmtid i telefonen. Bagefter gætter alle, hvem der ligger højest. |
 | 🤫 **Hemmelig mission** | En af jer får en hemmelig mission, som først bliver afsløret senere. *Mindst 4 spillere.* |
 
@@ -144,7 +156,7 @@ Her er alle 50. De fleste kan spilles af tre, og er I for få til en opgave, bli
 | **Spillet er lukket** | Det lukker, når ingen har spillet i 30 minutter. Fjernsynet advarer de sidste to minutter, og et tryk holder det i gang. |
 | **En spiller røg af** | Skriv det samme navn igen. Pointene er der stadig. |
 | **Browserens menuer fylder på en iPhone** | Tryk på Del og "Føj til hjemmeskærm", og åbn spillet derfra. |
-| **Nogle opgaver mangler** | De fire opgaver med 🔒 bruger mikrofon eller bevægelse, og det tillader telefoner kun på https. De andre 46 virker på almindeligt wifi. |
+| **Nogle opgaver mangler** | De fire opgaver med 🔒 bruger mikrofon eller bevægelse, og det tillader telefoner kun på https. De andre 47 virker på almindeligt wifi. |
 
 ## For nørder
 

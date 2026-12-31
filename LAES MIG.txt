@@ -17,6 +17,8 @@ GODT AT VIDE
 - Mellemrum eller Enter går videre.
 - Prøv det alene: Flere valg > Testspillere.
 - Samme opgave igen: Tryk på "En runde til" på fjernsynet, når resultatet vises.
+- Midnat: Spillet tæller selv ned kl. 23.59. Se det på forhånd under
+  Flere valg > Prøv midnat nu.
 - Send billeder til fjernsynet: Tryk på kameraet nederst på telefonen.
 - Vælg selv opgaver med "Vælg opgaver" i lobbyen.
 - Hakker det: Flere valg > Grafik: let.
