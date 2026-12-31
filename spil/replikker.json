@@ -1,0 +1,686 @@
+{
+ "aabning": [
+  [
+   "Welcome",
+   "Godaften, godaften! Sæt jer ned. Nå, I sidder allerede. Selvfølgelig gør I det.",
+   "aabning_1"
+  ],
+  [
+   "Talk",
+   "Jeg er jeres toastmaster. Ja, jeg er en skive ristet brød i smoking. Og jeg er stadig den bedst klædte i stuen.",
+   "aabning_2"
+  ],
+  [
+   "Talk",
+   "Det er årets sidste aften, og I har valgt at tilbringe den foran en skærm sammen med et stykke brød. Stærkt valg. Lad os få det bedste ud af det.",
+   "aabning_3"
+  ],
+  [
+   "Talk",
+   "Find telefonerne frem. Det bliver ikke svært, I har haft dem i hånden hele aftenen.",
+   "aabning_4"
+  ],
+  [
+   "Talk",
+   "Scan koden på skærmen. Den firkantede med prikkerne. Nej, ikke fjernbetjeningen.",
+   "aabning_5"
+  ]
+ ],
+ "foerste": [
+  [
+   "Cheer",
+   "Den første er med! Nogen skal jo være den ivrige.",
+   "foerste_1"
+  ]
+ ],
+ "med": [
+  [
+   "Talk",
+   "Velkommen til. Jeg har hørt meget om dig. Intet af det var godt.",
+   "med_1"
+  ],
+  [
+   "Surprised",
+   "Er det dit rigtige navn, eller tabte du telefonen?",
+   "med_2"
+  ],
+  [
+   "Talk",
+   "Se der, endnu en fandt ud af det. Så er der håb for resten.",
+   "med_3"
+  ],
+  [
+   "Talk",
+   "En mere er inde. Nu mangler vi bare en, der kan vinde.",
+   "med_4"
+  ],
+  [
+   "Talk",
+   "Hej med dig. Flot navn. Jeg er selv opkaldt efter morgenmad, så jeg skal ikke sige noget.",
+   "med_5"
+  ],
+  [
+   "Oops",
+   "Åh. Dig. Ja ja. Alle er velkomne.",
+   "med_6"
+  ]
+ ],
+ "vent": [
+  [
+   "Oops",
+   "Jeg venter. Jeg er brød. Jeg bliver ikke friskere af det.",
+   "vent_1"
+  ],
+  [
+   "Talk",
+   "Tag jer endelig god tid. Midnat venter helt sikkert på jer.",
+   "vent_2"
+  ],
+  [
+   "Talk",
+   "Er der nogen, der skal have hjælp af et barn?",
+   "vent_3"
+  ],
+  [
+   "Talk",
+   "Jeg har set dej hæve hurtigere end det her.",
+   "vent_4"
+  ],
+  [
+   "Talk",
+   "I ved godt selv, hvem vi venter på. Intet pres. Alle kigger bare.",
+   "vent_5"
+  ]
+ ],
+ "selfie": [
+  [
+   "Talk",
+   "Nu skal I tage en selfie. Gør jer umage. Eller lad være, det har ikke hjulpet de andre.",
+   "selfie_1"
+  ]
+ ],
+ "billede": [
+  [
+   "Surprised",
+   "Der har vi valgt en vinkel. Modigt.",
+   "billede_1"
+  ],
+  [
+   "Talk",
+   "Fint billede. Lyset gør meget af arbejdet.",
+   "billede_2"
+  ],
+  [
+   "Talk",
+   "Er det dit bedste bud? Okay. Vi tager det.",
+   "billede_3"
+  ],
+  [
+   "Cheer",
+   "Se der! Det ligner næsten en, der har lyst til at være her.",
+   "billede_4"
+  ]
+ ],
+ "klar_3": [
+  [
+   "Talk",
+   "Er det alle? Hyggeligt. Var der ikke flere, der gad komme?",
+   "klar_3_1"
+  ]
+ ],
+ "klar_6": [
+  [
+   "Talk",
+   "Et fint lille selskab. Lige nok til, at mindst én af jer ikke fatter reglerne.",
+   "klar_6_1"
+  ]
+ ],
+ "klar_11": [
+  [
+   "Surprised",
+   "Hold da op! Hvem har inviteret alle dem? Der er ikke kransekage nok.",
+   "klar_11_1"
+  ]
+ ],
+ "regler": [
+  [
+   "Talk",
+   "Reglerne er enkle. Det skal de være, jeg har set jer.",
+   "regler_1"
+  ],
+  [
+   "Talk",
+   "Jeg giver jer en opgave. I tegner, skriver, stemmer og sladrer om hinanden på telefonen.",
+   "regler_2"
+  ],
+  [
+   "Talk",
+   "I får point for at kende hinanden. Og mister venner af samme grund.",
+   "regler_3"
+  ],
+  [
+   "Talk",
+   "Den med flest point ved midnat vinder. Resten må nøjes med et nyt år.",
+   "regler_5"
+  ]
+ ],
+ "skaal": [
+  [
+   "Skaal",
+   "Lad os hæve glassene. Skål for jer! I er ikke de skarpeste knive i skuffen, men I er de eneste, der dukkede op.",
+   "skaal_1"
+  ],
+  [
+   "Cheer",
+   "Første runde! Vær ærlige, vær hurtige, og husk, at det kun er et spil. Som de fleste af jer taber.",
+   "skaal_2"
+  ]
+ ],
+ "tegn_start": [
+  [
+   "Talk",
+   "Så er det tid til kunst. Jeg bruger ordet meget løst.",
+   "tegn_start_1"
+  ],
+  [
+   "Talk",
+   "Find pegefingeren frem. Den, I plejer at give hinanden skylden med.",
+   "tegn_start_2"
+  ],
+  [
+   "Talk",
+   "Husk, der findes ingen grimme tegninger. Det er løgn, men det lyder pænt.",
+   "tegn_start_3"
+  ],
+  [
+   "Cheer",
+   "Værsgo at tegne! Picasso begyndte også et sted. Han havde bare talent.",
+   "tegn_start_4"
+  ],
+  [
+   "Talk",
+   "Tegn med hjertet. Hovedet har I jo ikke fået meget ud af i aften.",
+   "tegn_start_5"
+  ]
+ ],
+ "tegn_midt": [
+  [
+   "Talk",
+   "Her er stille. Enten koncentrerer I jer, eller også er promillen slået igennem.",
+   "tegn_midt_1"
+  ],
+  [
+   "Surprised",
+   "Hov. Er det en tegning, eller har nogen tabt telefonen?",
+   "tegn_midt_2"
+  ],
+  [
+   "Talk",
+   "Jeg kan se en streg. Så er toppen vist nået.",
+   "tegn_midt_3"
+  ],
+  [
+   "Talk",
+   "Nogen har tungen ude af munden. Det er ikke kønt, men det er tegningen heller ikke.",
+   "tegn_midt_4"
+  ],
+  [
+   "Talk",
+   "Lad være med at kigge hos sidemanden. Der er heller ingen hjælp at hente.",
+   "tegn_midt_5"
+  ],
+  [
+   "Oops",
+   "Jeg har set børnehavebørn gøre det bedre. Og de spiste farverne.",
+   "tegn_midt_6"
+  ],
+  [
+   "Cheer",
+   "Se nu der! Det ligner næsten noget! Nej. Nu blev det ødelagt.",
+   "tegn_midt_7"
+  ],
+  [
+   "Talk",
+   "Er du i tvivl, så tegn en hat på. Det reddede mit udseende.",
+   "tegn_midt_8"
+  ],
+  [
+   "Talk",
+   "Hænder er svære at tegne. Ansigter åbenbart også.",
+   "tegn_midt_9"
+  ],
+  [
+   "Talk",
+   "Kunst tager tid. Talent tager længere. Vi venter ikke på det sidste.",
+   "tegn_midt_10"
+  ],
+  [
+   "Surprised",
+   "Orv. Var den farve med vilje?",
+   "tegn_midt_11"
+  ],
+  [
+   "Talk",
+   "Der er én af jer, der slet ikke kan tegne. Jeg siger ikke hvem. Men alle ser det om lidt.",
+   "tegn_midt_12"
+  ]
+ ],
+ "tegn_sidst": [
+  [
+   "Surprised",
+   "Tiden løber! Sæt den sidste streg! Og så aldrig flere!",
+   "tegn_sidst_1"
+  ],
+  [
+   "Talk",
+   "Få sekunder igen. Det bliver ikke bedre, kun mere.",
+   "tegn_sidst_2"
+  ],
+  [
+   "Cheer",
+   "Skynd jer! Send det, I har! Det gjorde jeres forældre også.",
+   "tegn_sidst_3"
+  ],
+  [
+   "Oops",
+   "Slip telefonen. Tegningen har lidt nok.",
+   "tegn_sidst_4"
+  ]
+ ],
+ "tegn_vis": [
+  [
+   "Surprised",
+   "Hold da op. Og den her var ædru, da den blev tegnet?",
+   "tegn_vis_1"
+  ],
+  [
+   "Talk",
+   "Her ser vi en kunstner, der ikke lod sig stoppe af manglende evner.",
+   "tegn_vis_2"
+  ],
+  [
+   "Cheer",
+   "Den ville jeg hænge op! Ude i skuret. Med forsiden indad.",
+   "tegn_vis_3"
+  ],
+  [
+   "Talk",
+   "Modigt. Ikke godt. Men modigt.",
+   "tegn_vis_4"
+  ],
+  [
+   "Talk",
+   "Jeg er et stykke brød uden uddannelse, og selv jeg kan se, at noget gik galt.",
+   "tegn_vis_5"
+  ],
+  [
+   "Cheer",
+   "Bravo! Der er både streger og farver! Så er alt det gode sagt.",
+   "tegn_vis_6"
+  ],
+  [
+   "Oops",
+   "Åh. Ja. Den er … færdig. Det er det bedste ved den.",
+   "tegn_vis_7"
+  ],
+  [
+   "Talk",
+   "Museet har ringet. De betaler for at slippe.",
+   "tegn_vis_8"
+  ],
+  [
+   "Surprised",
+   "Vent. Vender den rigtigt? Åh nej. Det gør den.",
+   "tegn_vis_9"
+  ],
+  [
+   "Talk",
+   "Undskyld. Jeg griner ikke ad den. Jo, det gør jeg.",
+   "tegn_vis_10"
+  ]
+ ],
+ "tegn_stem": [
+  [
+   "Talk",
+   "Så skal der stemmes. Vælg den bedste. Eller den, der gjorde mindst ondt.",
+   "tegn_stem_1"
+  ],
+  [
+   "Cheer",
+   "Nu afgør I det! Vær ærlige! Man kan altid få nye venner!",
+   "tegn_stem_3"
+  ]
+ ],
+ "tegn_opg_1": [
+  [
+   "Talk",
+   "En god hat kan redde et ansigt. Her skal den arbejde hårdt.",
+   "tegn_opg_1_1"
+  ]
+ ],
+ "tegn_opg_2": [
+  [
+   "Talk",
+   "Den første januar klokken ti. Tegn poserne under øjnene så store, at der er pant på dem.",
+   "tegn_opg_2_1"
+  ]
+ ],
+ "tegn_opg_3": [
+  [
+   "Talk",
+   "Hæng rigeligt med ordner på. Hovedpersonen får aldrig nogen i virkeligheden.",
+   "tegn_opg_3_1"
+  ]
+ ],
+ "tegn_opg_4": [
+  [
+   "Talk",
+   "Et nytårsforsæt, der lykkedes. Her må I virkelig bruge fantasien.",
+   "tegn_opg_4_1"
+  ]
+ ],
+ "tegn_opg_5": [
+  [
+   "Talk",
+   "Ingen må vide, at det er dig. Så hold op med at grine ad din egen tegning.",
+   "tegn_opg_5_1"
+  ]
+ ],
+ "tegn_opg_6": [
+  [
+   "Talk",
+   "I tegner på den samme tegning. Så er der altid en anden at give skylden.",
+   "tegn_opg_6_1"
+  ]
+ ],
+ "tegn_opg_7": [
+  [
+   "Talk",
+   "Skærmen er sort, og det er med vilje. Nu har I i det mindste en undskyldning.",
+   "tegn_opg_7_1"
+  ]
+ ],
+ "tegn_opg_8": [
+  [
+   "Talk",
+   "I laver hver jeres halvdel og taler ikke sammen. Ligesom et langt ægteskab.",
+   "tegn_opg_8_1"
+  ]
+ ],
+ "tegn_opg_9": [
+  [
+   "Talk",
+   "Kig på skærmen, og gæt. Vær ikke flov. Tegneren burde være det.",
+   "tegn_opg_9_1"
+  ]
+ ],
+ "tegn_opg_10": [
+  [
+   "Talk",
+   "En flot etiket kan sælge hvad som helst. Se bare på mig i smoking.",
+   "tegn_opg_10_1"
+  ]
+ ],
+ "tegn_opg_11": [
+  [
+   "Talk",
+   "Hvad gemmer bordbomben? Tegn noget sjovt. Eller noget, værten skal gøre rent efter.",
+   "tegn_opg_11_1"
+  ]
+ ],
+ "tegn_opg_12": [
+  [
+   "Oops",
+   "Natmad klokken tre. Sådan mistede jeg hele min familie.",
+   "tegn_opg_12_1"
+  ]
+ ],
+ "tegn_opg_13": [
+  [
+   "Talk",
+   "Et helt år i ét billede. For nogle af jer bliver der rigtig god plads.",
+   "tegn_opg_13_1"
+  ]
+ ],
+ "tegn_opg_63": [
+  [
+   "Cheer",
+   "Tegn jeres raket! Gør den stor og flot! Det er det eneste i aften, der får jer til vejrs!",
+   "tegn_opg_63_1"
+  ]
+ ],
+ "velkomst": [
+  [
+   "Cheer",
+   "Mine damer og herrer! Og jer andre! Velkommen til årets sidste, årets vildeste og helt sikkert årets dårligst planlagte show!",
+   "velkomst_1"
+  ],
+  [
+   "Talk",
+   "I aften skal vi tegne, lyve, gætte og hoppe oven på hinanden. Ved midnat er der én vinder. Og en hel stue fuld af dårlige undskyldninger.",
+   "velkomst_2"
+  ],
+  [
+   "Talk",
+   "Kig lige på den, der sidder ved siden af dig. Vedkommende stemmer på dig om lidt. Og det bliver ikke pænt.",
+   "velkomst_3"
+  ]
+ ],
+ "program": [
+  [
+   "Cheer",
+   "Her er aftenens program! Det ser uoverskueligt ud. Det er det også!",
+   "program_1"
+  ],
+  [
+   "Talk",
+   "Alt det her skal vi igennem. Nej, man må ikke gå hjem. Dørene er låst.",
+   "program_2"
+  ]
+ ],
+ "halv": [
+  [
+   "Cheer",
+   "Vi er halvvejs! Se godt på stillingen. Nogle af jer bør skamme sig!",
+   "halv_1"
+  ],
+  [
+   "Talk",
+   "Halvvejs. Til jer i toppen: Nyd det. Til jer i bunden: Der er stadig mad i køkkenet.",
+   "halv_2"
+  ]
+ ],
+ "podie_3": [
+  [
+   "Talk",
+   "Tredjepladsen! Den bedste af dem, der ikke var gode nok.",
+   "podie_3"
+  ]
+ ],
+ "podie_2": [
+  [
+   "Talk",
+   "Andenpladsen. Den første af taberne.",
+   "podie_2"
+  ]
+ ],
+ "podie_1": [
+  [
+   "Talk",
+   "Og nu. Årets vinder er …",
+   "podie_1"
+  ]
+ ],
+ "vinder": [
+  [
+   "Cheer",
+   "Tillykke! Du har slået dine venner! Håber, det var det værd!",
+   "vinder_1"
+  ]
+ ],
+ "bang": [
+  [
+   "Talk",
+   "PIF! Der røg øjenbrynene!",
+   "bang_1"
+  ],
+  [
+   "Talk",
+   "Den så du ikke komme. Det gjorde alle vi andre.",
+   "bang_2"
+  ],
+  [
+   "Cheer",
+   "PIF! Og derfor skal man have sikkerhedsbriller på!",
+   "bang_3"
+  ],
+  [
+   "Oops",
+   "Jeg lugter varm toast. Vent, det er mig.",
+   "bang_4"
+  ]
+ ],
+ "start_kamera": [
+  [
+   "Talk",
+   "Kameraet frem. Og nej, der findes ikke et filter, der kan klare det her.",
+   "start_kamera_1"
+  ],
+  [
+   "Talk",
+   "Smil. Eller gør det, du plejer at gøre i stedet for.",
+   "start_kamera_2"
+  ]
+ ],
+ "start_quiz": [
+  [
+   "Talk",
+   "Nu skal hovedet bruges. Jeg ved godt, det er sent på året.",
+   "start_quiz_1"
+  ],
+  [
+   "Talk",
+   "Et spørgsmål. Den, der googler, skal vaske op.",
+   "start_quiz_2"
+  ]
+ ],
+ "start_skriv": [
+  [
+   "Talk",
+   "Skriv noget sjovt. Ikke noget, du selv synes er sjovt. Noget sjovt.",
+   "start_skriv_1"
+  ],
+  [
+   "Talk",
+   "Nu skal der skrives. Stavefejl giver ikke minuspoint. Bare minusrespekt.",
+   "start_skriv_2"
+  ]
+ ],
+ "start_stem": [
+  [
+   "Talk",
+   "Nu skal der peges fingre. Vær ærlige. Vi kan altid blive uvenner i morgen.",
+   "start_stem_1"
+  ],
+  [
+   "Talk",
+   "Tænk på én i rummet. Ja, præcis den person. Stem.",
+   "start_stem_2"
+  ]
+ ],
+ "start_hold": [
+  [
+   "Talk",
+   "I skal samarbejde. Jeg ved det godt. Jeg er også nervøs.",
+   "start_hold_1"
+  ]
+ ],
+ "start_bevaegelse": [
+  [
+   "Cheer",
+   "Op af sofaen! Ja, også dig! Det hedder bevægelse!",
+   "start_bevaegelse_1"
+  ],
+  [
+   "Oops",
+   "Nu skal du bevæge dig. Ring gerne til skadestuen på forhånd.",
+   "start_bevaegelse_2"
+  ]
+ ],
+ "resultat": [
+  [
+   "Cheer",
+   "Se det! Nogen kan jo godt!",
+   "resultat_1"
+  ],
+  [
+   "Talk",
+   "Flot. Resten af jer deltog også.",
+   "resultat_2"
+  ],
+  [
+   "Talk",
+   "Nej, altså. Det der var pinligt. Næste!",
+   "resultat_3"
+  ],
+  [
+   "Oops",
+   "Nul point. Det kræver faktisk også noget.",
+   "resultat_4"
+  ],
+  [
+   "Talk",
+   "Der kom vist lidt dårlig stemning. Dejligt.",
+   "resultat_5"
+  ],
+  [
+   "Talk",
+   "Hvis du ikke fik point, så husk, at det vigtigste er at være med. Siger taberne.",
+   "resultat_6"
+  ],
+  [
+   "Surprised",
+   "Er der nogen, der snyder? Eller er resten bare så dårlige?",
+   "resultat_7"
+  ]
+ ],
+ "fuld": [
+  [
+   "Talk",
+   "Skål! Den var til jer. Den næste er til mig.",
+   "fuld_1"
+  ],
+  [
+   "Talk",
+   "Jeg er ikke fuld. Jeg er bare … godt gennemblødt.",
+   "fuld_2"
+  ],
+  [
+   "Surprised",
+   "Hvorfor er der pludselig dobbelt så mange af jer? Og dobbelt så grimme?",
+   "fuld_3"
+  ],
+  [
+   "Talk",
+   "Jeg skal fortælle jer en hemmelighed. Jeg har glemt den.",
+   "fuld_4"
+  ],
+  [
+   "Oops",
+   "Jeg elsker jer. Nej. Jeg elsker champagnen. I er her bare samtidig.",
+   "fuld_5"
+  ],
+  [
+   "Cheer",
+   "Er klokken tolv? Nej? Så skåler vi for det!",
+   "fuld_6"
+  ]
+ ],
+ "farvel": [
+  [
+   "Cheer",
+   "Godt nytår! Kør forsigtigt, skyd lige op, og lad være med at riste nogen, jeg kender!",
+   "farvel_1"
+  ]
+ ]
+}

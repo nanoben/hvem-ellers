@@ -1,0 +1,30 @@
+﻿HVEM ELLERS?!
+Nytårsspil til fjernsyn og telefoner. 3-16 spillere, alle på egen telefon.
+
+SÅDAN STARTER DU
+1. Pak zip-filen helt ud først. Start den ikke inde fra zip-filen.
+2. Mac: Dobbeltklik på "Start paa Mac.command".
+   Siger Mac'en nej: Åbn Systemindstillinger > Anonymitet og sikkerhed, rul ned, og tryk "Åbn alligevel".
+   Windows: Dobbeltklik på "Start paa Windows.bat".
+   Advarer Windows: Tryk "Flere oplysninger" og "Kør alligevel".
+3. Mangler Python, så hent det gratis på https://www.python.org/downloads/
+   På Windows: Sæt flueben ved "Add python.exe to PATH".
+4. Spørger computeren, om Python må bruge netværket, så sig ja.
+5. Fjernsynssiden åbner i browseren. Brug Chrome, Edge eller Safari, og sæt computeren til fjernsynet.
+6. Alle scanner QR-koden. Telefonerne skal være på samme wifi som computeren, ikke et gæstenet.
+
+GODT AT VIDE
+- Mellemrum eller Enter går videre.
+- Prøv det alene: Flere valg > Testspillere.
+- Vælg selv opgaver med "Vælg opgaver" i lobbyen.
+- Hakker det: Flere valg > Grafik: let.
+- Der er 50 opgaver. 46 af dem kan spilles på almindeligt wifi. Resten bruger mikrofon eller
+  bevægelse, og det tillader telefonerne kun på en sikker hjemmeside (https). De springes over af sig selv.
+- Navne, billeder og point ligger kun i computerens hukommelse og er væk, når vinduet lukkes.
+- Ryger en spiller af, skriver de samme navn igen og beholder deres point.
+
+PÅ EN HJEMMESIDE
+ADRESSE=https://dit-domæne.dk/ VAERTSKODE=din-kode python3 server.py
+Kør den bag en https-proxy, der sender videre til port 8795.
+
+Skål, og godt nytår!

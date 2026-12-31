@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#180d36"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hvem ellers?!"><title>Hvem ellers?!</title>
+<link rel="preload" href="/skrift.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Spil;src:url(/skrift.woff2) format("woff2");font-weight:400 900;font-display:block}
+
+:root{--bund:#26164f;--dyb:#180d36;--creme:#fff3dc;--koral:#ff6f59;--sol:#ffc145;--mynte:#8fe0c0;--blaek:#1d1238}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#180d36b8,#180d36e6 30%,#180d36e6 75%,#180d3699),url(/scene.jpg) center/cover var(--bund)}
+body{margin:0;min-height:100dvh;background:none;color:var(--creme);font:18px/1.4 Spil,"Avenir Next",-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;touch-action:manipulation}
+header{display:flex;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 18px 12px;background:var(--dyb);font-weight:700}
+#tid{height:8px;background:var(--dyb)}#tid i{display:block;height:100%;background:var(--sol);width:100%}#tid.sidst i{background:var(--koral)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:18px 18px max(22px,env(safe-area-inset-bottom));width:100%;max-width:560px;margin:auto}
+h1{margin:0;font-size:27px;line-height:1.18;font-weight:800;text-align:center;overflow-wrap:anywhere}p{margin:0;text-align:center}
+.fejl{color:var(--sol);font-weight:700;min-height:1.4em}
+input,textarea{width:100%;font:700 20px/1.3 inherit;font-family:inherit;font-size:20px;padding:14px;border-radius:14px;border:3px solid var(--creme);background:var(--dyb);color:var(--creme)}
+:focus-visible{outline:4px solid var(--sol);outline-offset:2px}
+button,.foto,.maerke{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}button,.foto{display:block;width:100%;font:800 19px/1.2 inherit;font-family:inherit;font-size:19px;font-weight:800;text-align:center;border:0;border-radius:16px;padding:16px;background:var(--koral);color:var(--blaek)}
+.foto{position:relative}.foto input{position:absolute;opacity:0;inset:0;width:100%;height:100%;padding:0}
+.let{background:none;color:var(--creme);border:2px solid #ffffff55;font-size:16px;padding:12px}
+.liste{display:grid;gap:10px}.liste.to{grid-template-columns:1fr 1fr}
+.liste button{background:var(--creme);border:4px solid var(--creme);min-height:62px;display:flex;align-items:center;gap:10px;text-align:left;overflow-wrap:anywhere;padding:10px 12px}
+.liste button.valgt{background:var(--sol);border-color:var(--koral)}
+.liste.to button{flex-direction:column;justify-content:center;text-align:center;gap:6px;font-size:17px}
+.liste .bil{padding:6px}.liste .bil img{width:100%;display:block;border-radius:10px}
+.hoved{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--mynte);color:var(--blaek);display:grid;place-items:center;font-weight:800;flex:none}
+.braet{width:100%;aspect-ratio:1;border-radius:16px;touch-action:none;display:block;background:#000;-webkit-user-select:none;user-select:none}
+.egen{opacity:.4;position:relative}.egen::after{content:"Din egen";display:block;font-size:15px;font-weight:800}
+#emojier{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:6px 8px max(8px,env(safe-area-inset-bottom));background:#180d36f2;border-top:2px solid #ffffff22}#emojier button{background:none;padding:0;height:50px;font-size:29px;line-height:1;border-radius:12px;position:relative;touch-action:manipulation}#emojier button:active{background:#fff2}#emojier i{position:absolute;left:0;right:0;top:4px;font-style:normal;pointer-events:none;animation:emoop .7s ease-out forwards}@keyframes emoop{to{transform:translateY(-110px) scale(1.5);opacity:0}}
+.tip{font-size:15px;opacity:.85;border:2px dashed #ffffff44;border-radius:14px;padding:10px}
+.farver{display:flex;gap:8px;justify-content:space-between}.farver button{width:auto;flex:1;height:44px;padding:0;border-radius:12px;border:3px solid transparent;font-size:18px}.farver button[aria-pressed=true]{border-color:#fff}.palet{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}.palet button{height:38px;border-color:#fff3}.palet button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--sol);transform:scale(1.08)}
+.liste.tal{grid-template-columns:repeat(4,1fr)}.liste.tal button{justify-content:center;min-height:50px;padding:6px}.kaempe{min-height:240px;border-radius:40px;font-size:44px}
+.maerke{align-self:center;background:var(--mynte);color:var(--blaek);font-weight:800;border-radius:99px;padding:5px 16px}
+.raket.nu{background:var(--sol);color:var(--blaek);border-color:var(--sol)}
+.plus{font-size:84px;font-weight:900;text-align:center;line-height:1;color:var(--sol)}
+.blind{filter:brightness(0);outline:3px dashed #fff8;outline-offset:-3px}.citat{font-size:22px;font-weight:700;background:#ffffff1c;border-radius:14px;padding:12px}
+.maaling:empty{display:none}.maaling.glas,.maaling.soejle{display:block;width:150px;height:200px;margin:auto;border:5px solid var(--creme);border-radius:10px 10px 34px 34px;background:linear-gradient(0deg,var(--sol) var(--n,0%),transparent var(--n,0%));transform:rotate(var(--v,0deg))}
+.ballonlaerred,.luntelaerred{display:block;margin:auto;max-width:100%}.luntelaerred{width:100%;max-height:46dvh;object-fit:contain}.blitz{animation:bl .5s}@keyframes bl{0%{filter:brightness(5)}30%{transform:translate(9px,-7px)}60%{transform:translate(-8px,6px)}}.skaal{background:radial-gradient(circle at 40% 30%,#ffe9a8,#ffc145 60%,#c98a12)}.liste button.stort{font-size:34px}
+.laas{position:relative;overflow:hidden;border-radius:99px;background:#180d36;border:2px solid var(--creme);padding:8px;text-align:center;font-weight:800}.laas i{position:absolute;inset:0;background:var(--koral);transform-origin:0 50%;animation:laas linear both}.laas span{position:relative}@keyframes laas{from{transform:scaleX(0)}}.laast{opacity:.35;pointer-events:none}.bangtekst{color:#ff4d3d;font-size:44px}
+.bombeur{font-size:120px;line-height:1.05;font-weight:900;text-align:center;color:var(--sol);font-variant-numeric:tabular-nums}.bombeur.snart{color:#ff4d3d}.bombeur.slag{animation:slag .35s ease-out}@keyframes slag{from{transform:scale(1.45)}}
+.regnstort{font-size:52px;font-weight:900;color:var(--sol);text-align:center}
+.pumpeknap{width:170px;height:170px;border-radius:50%;margin:0 auto;touch-action:none;padding:0;background:radial-gradient(circle at 38% 28%,#ff9a86,#f0402b 45%,#a01508);border:9px solid #d9d2ee;box-shadow:0 14px 0 #7a1007,0 20px 26px #000a,inset 0 5px 12px #fff7;position:relative;top:-7px}.pumpeknap:active,.pumpeknap.ned{animation:ned .13s ease-out}@keyframes ned{50%{transform:translateY(12px);box-shadow:0 2px 0 #7a1007,0 5px 9px #000a,inset 0 5px 12px #fff7}}
+.lunte{height:22px;border-radius:99px;background:#fff3;overflow:hidden}.lunte i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sol),var(--koral))}.bang{background:#ff3b2f!important}.ryster{animation:ry .18s infinite}@keyframes ry{50%{transform:rotate(9deg) scale(1.12)}}
+#flise{min-height:62vh;border-radius:10px;background-color:#120828;border:0;padding:0}#flise.taendt{background:#fff}.halv{display:grid;grid-template-columns:1fr 1fr;width:100%}.liste .bil .halv img{border-radius:0}.trin{width:100%;display:block;border-radius:10px}.halvkort{display:grid;grid-template-columns:1fr 1fr;width:230px;margin:auto;border:3px solid var(--creme);border-radius:12px;overflow:hidden;text-align:center;font-weight:800;font-size:15px}.halvkort span{padding:7px 4px;opacity:.55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.halvkort .mig{background:var(--sol);color:var(--blaek);opacity:1}.halvbraet{position:relative}.halvbraet i{position:absolute;bottom:8px;font-style:normal;font-weight:800;font-size:13px;color:#14292a99;pointer-events:none}.halvbraet.v i{right:12px}.halvbraet.h i{left:12px}.halvbraet.v{border-right:7px dashed var(--koral)}.halvbraet.v .braet{border-radius:16px 0 0 16px}.halvbraet.h{border-left:7px dashed var(--koral)}.halvbraet.h .braet{border-radius:0 16px 16px 0}.lydvalg{display:grid;grid-template-columns:72px 1fr;gap:8px}.liste .afspil{justify-content:center;font-size:26px}
+.vis{width:62%;margin:auto;border-radius:20px;border:6px solid var(--creme);display:block}
+#net{background:var(--koral);color:var(--blaek);text-align:center;font-weight:700;padding:6px}
+.trinliste{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:left}.trinliste li{background:#ffffff1c;border-radius:14px;padding:12px 14px;font-weight:700}.kaempe.venter{filter:grayscale(.7) brightness(.75)}#raabtal{font-size:30px;font-weight:900;color:var(--sol);min-height:150px;display:grid;place-items:center}#raabtal.stort{font-size:140px;line-height:1}#raabmaal{height:34px;border-radius:99px;border:3px solid var(--creme);overflow:hidden}#raabmaal i{display:block;height:100%;width:var(--n,0%);background:linear-gradient(90deg,var(--mynte,#8fe0c0),var(--sol),var(--koral));transition:width .08s}
+.arena{width:100%;max-width:min(100%,58dvh);margin:auto;display:block;border-radius:22px}.loeb{user-select:none;-webkit-user-select:none}.loeb.ned{animation:loebned .12s}@keyframes loebned{50%{transform:scale(.94)}}.loeb.fanget{background:#ff2b1a;animation:laasryst .1s 8}@keyframes laasryst{50%{transform:translateX(8px)}}button:disabled{opacity:.55}
+</style></head><body>
+<header hidden><span id="navn"></span><span id="point"></span></header><div id="tid" hidden><i></i></div>
+<div id="net" hidden>Ingen forbindelse. Er du på wifi?</div><main id="felt"></main><div id="emojier" hidden aria-label="Send en emoji til fjernsynet"></div>
+<script src="/grafik.js"></script><script>
+"use strict";
+const $=i=>document.getElementById(i),felt=$("felt"),hoved=document.querySelector("header");
+let braet=null,valgt=null,autoTrin=0;
+let sidst="",sender=false,henter=false,nu=null,udloeb=0,lang=1,udenFoto=false,kladde=[],kladdeTrin=0;
+function el(tag,a,...b){const e=document.createElement(tag);for(const[k,v]of Object.entries(a||{})){if(k==="text")e.textContent=v;else if(k==="klik")e.addEventListener("click",v);else if(k==="class")e.className=v;else e.setAttribute(k,v)}e.append(...b.filter(Boolean));return e}
+const tegn=(...d)=>felt.replaceChildren(...d.filter(Boolean));
+const ryst=m=>{try{navigator.vibrate&&navigator.vibrate(m)}catch(e){}};
+async function kald(d){
+  const afsendt=Date.now(),stop=new AbortController(),ur=setTimeout(()=>stop.abort(),d.foto||d.lyd?25000:6000);
+  try{const r=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d),signal:stop.signal});const s=await r.json(),rt=Date.now()-afsendt;$("net").hidden=true;
+    /* Serverens ur ud fra de hurtigste svar, så et langsomt net ikke afgør, hvem der trykkede først */
+    if(s.ur){urMaal.push([rt,s.ur-(afsendt+rt/2)]);if(urMaal.length>25)urMaal.shift();urForskel=urMaal.reduce((a,b)=>b[0]<a[0]?b:a)[1]}return s}
+  catch(e){$("net").hidden=false;return null}finally{clearTimeout(ur)}}
+async function send(d,besked){
+  if(sender)return;sender=true;const r=await kald(d);sender=false;
+  if(r&&r.fase){if(d.h==="tilmeld"&&r.kode){history.replaceState(null,"","#"+r.kode);sidst="";udenFoto=false}ryst(30);vis(r)}else if(besked)besked.textContent=r?r.fejl:"Ingen forbindelse. Prøv igen.";
+  return r}
+const fejlfelt=()=>el("p",{class:"fejl",role:"alert"});
+const ansigt=p=>p.foto?el("img",{class:"hoved",src:"/foto/"+p.foto,alt:""}):el("span",{class:"hoved",text:p.navn[0].toUpperCase()});
+
+function visTilmeld(){
+  if(sidst==="ny")return;sidst="ny";hoved.hidden=true;$("tid").hidden=true;
+  const k=location.hash.slice(1).toUpperCase().slice(0,4),fejl=fejlfelt();
+  const kode=el("input",{maxlength:"4",autocomplete:"off",autocapitalize:"characters",placeholder:"Koden på fjernsynet","aria-label":"Koden på fjernsynet"});kode.value=k;kode.hidden=k.length===4;
+  const navn=el("input",{maxlength:"14",autocomplete:"off",placeholder:"Dit navn","aria-label":"Dit navn"});
+  const igen=el("button",{class:"let",text:"Det er mig. Luk mig ind igen",klik:()=>meld(true)});igen.hidden=true;
+  const meld=async paany=>{const r=await send({h:"tilmeld",kode:kode.value,navn:navn.value,igen:paany===true},fejl);
+    if(r&&r.findes){igen.hidden=false;fejl.textContent="»"+r.findes+"« er allerede med. Hedder I det samme, så tilføj et bogstav."}
+    if(r&&r.fejl&&r.fejl.startsWith("Koden")){kode.hidden=false;kode.focus()}};
+  navn.addEventListener("input",()=>{igen.hidden=true});navn.addEventListener("keydown",e=>{if(e.key==="Enter")meld()});
+  tegn(el("h1",{text:"Hvem ellers?!"}),el("p",{text:"Skriv dig ind, så er du med."}),kode,navn,fejl,igen,el("button",{text:"Jeg er med",klik:()=>meld()}));
+}
+function jpeg(c){for(let q=.82;q>.2;q-=.12){const b=c.toDataURL("image/jpeg",q).split(",")[1];if(b.length<320000)return b}throw 0}
+/* Billedet beskæres og formindskes her. Så forsvinder også sted og tid fra fotoet */
+async function lille(fil){
+  const url=URL.createObjectURL(fil);
+  try{const i=new Image();i.src=url;await i.decode();const s=Math.min(i.naturalWidth,i.naturalHeight),c=document.createElement("canvas");c.width=c.height=640;
+    c.getContext("2d").drawImage(i,(i.naturalWidth-s)/2,(i.naturalHeight-s)/2,s,s,0,0,640,640);
+    return jpeg(c)}
+  finally{URL.revokeObjectURL(url)}}
+function fotoknap(tekst,klasse,besked,mere,kamera){
+  const i=el("input",{type:"file",accept:"image/*","aria-label":tekst});if(kamera!=="rulle")i.setAttribute("capture",kamera==="bag"?"environment":"user");
+  i.addEventListener("change",async()=>{if(!i.files[0])return;besked.textContent="Sender billedet …";
+    let b;try{b=await lille(i.files[0])}catch(e){besked.textContent="Billedet kunne ikke læses. Prøv igen.";return}
+    while(sender)await new Promise(r=>setTimeout(r,100));
+    await send(Object.assign({foto:b},mere),besked);i.value=""});
+  return el("label",{class:"foto "+klasse},tekst,i)}
+function raketknap(s,besked){
+  if(s.raket==="brugt")return null;
+  return el("button",{class:"let raket "+s.raket,"aria-pressed":String(s.raket==="nu"),text:s.raket==="nu"?"🚀 Raketten er tændt: dobbelt point":"🚀 Tænd din ene raket: dobbelt point",klik:()=>send({h:"raket",trin:s.trin},besked)})}
+
+function visLobby(s,jeg){
+  const fejl=fejlfelt();
+  if(!jeg.foto&&!udenFoto)return tegn(el("h1",{text:"Hej "+jeg.navn+"!"}),el("p",{text:"Tag et billede af dig selv. De andre skal kunne pege på dig."}),fotoknap("📸 Tag billedet","",fejl,{h:"selfie"}),fejl,el("button",{class:"let",text:"Spring over",klik:()=>{udenFoto=true;sidst="";vis(nu)}}));
+  tegn(jeg.foto?el("img",{class:"vis",src:"/foto/"+jeg.foto,alt:"Dit billede"}):null,el("h1",{text:"Du er med, "+jeg.navn+"!"}),el("p",{text:"Kig op. Vi går i gang om lidt."}),fuldtip(),fejl,fotoknap("Tag et nyt billede","let",fejl,{h:"selfie"}));
+}
+/* Ét stykke af en fælles tegning: det nye står klart, resten er bleget */
+function trinbillede(v){const c=el("canvas",{class:"trin",width:"320",height:"320","aria-label":"Stykket, som "+v.navn+" tegnede"}),g=c.getContext("2d",{willReadFrequently:true}),hent=n=>new Promise((a,b)=>{const i=new Image();i.onload=()=>a(i);i.onerror=b;i.src="/foto/"+n});
+  Promise.all([hent(v.nu),v.foer?hent(v.foer):null]).then(([ny,gl])=>{const l=i=>{g.fillStyle="#fff3dc";g.fillRect(0,0,320,320);if(i)g.drawImage(i,0,0,320,320);return g.getImageData(0,0,320,320)},a=l(gl),b=l(ny);
+    for(let i=0;i<b.data.length;i+=4)if(Math.abs(a.data[i]-b.data[i])+Math.abs(a.data[i+1]-b.data[i+1])+Math.abs(a.data[i+2]-b.data[i+2])<70){b.data[i]=b.data[i]*.22+199;b.data[i+1]=b.data[i+1]*.22+190;b.data[i+2]=b.data[i+2]*.22+172}g.putImageData(b,0,0)}).catch(()=>{});return c}
+/* Hel krop i gallauniform, med spillerens ansigt som hoved. Brystet er tomt, så der er plads til ordner */
+function uniform(g,foto){
+  const f=(c,...p)=>{g.fillStyle=c;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()},rund=(c,x,y,rx,ry)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()},stok=(c,b,...p)=>{g.strokeStyle=c;g.lineWidth=b;g.lineCap=g.lineJoin="round";g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()};
+  const blaa="#24407e",lys="#33549c",guld="#f0b429",sort="#1b1f2e",hud="#f1c39c";
+  g.save();rund("#0002",320,622,170,14);
+  f(sort,[250,400],[390,400],[384,592],[326,592],[320,452],[314,592],[256,592]);stok(guld,5,[261,432],[266,584]);stok(guld,5,[379,432],[374,584]);
+  f("#0c0e16",[250,584],[314,584],[314,618],[228,618],[232,602]);f("#0c0e16",[390,584],[326,584],[326,618],[412,618],[408,602]);
+  stok(blaa,46,[232,262],[192,350],[186,414]);stok(blaa,46,[408,262],[448,350],[454,414]);stok(guld,9,[166,404],[208,408]);stok(guld,9,[474,404],[432,408]);rund("#fff",185,440,21,24);rund("#fff",455,440,21,24);
+  f(blaa,[270,228],[370,228],[424,250],[408,340],[410,440],[230,440],[232,340],[216,250]);f(lys,[270,228],[320,240],[320,440],[230,440],[232,340],[216,250]);
+  stok(guld,5,[320,246],[320,438]);for(const y of[268,302,336,406])rund(guld,320,y,8,8);
+  f(sort,[231,364],[409,364],[409,388],[231,388]);g.fillStyle=guld;g.fillRect(301,360,38,32);g.fillStyle=sort;g.fillRect(309,368,22,16);
+  for(const x of[222,418]){rund(guld,x,246,36,13);for(let i=-3;i<4;i++)stok(guld,5,[x+i*10,250],[x+i*11,270])}
+  f(hud,[290,196],[350,196],[354,232],[286,232]);f(guld,[280,218],[360,218],[366,240],[274,240]);
+  g.beginPath();g.ellipse(320,138,82,92,0,0,7);g.fillStyle=hud;g.fill();if(foto){g.save();g.clip();g.drawImage(foto,220,38,200,200);g.restore()}g.lineWidth=4;g.strokeStyle="#14292a";g.beginPath();g.ellipse(320,138,82,92,0,0,7);g.stroke();
+  g.restore()}
+/* Tegnebrættet lever, så længe opgaven varer, så intet går tabt, når skærmen tegnes igen */
+function lavBraet(s){
+  const u=s.ui,c=el("canvas",{class:"braet"+(u.blind?" blind":""),width:"640",height:"640","aria-label":"Tegn her"}),g=c.getContext("2d"),streger=[];let bund=null,nu=null;
+  const b={trin:s.trin,c,streger,farve:u.sort?"#ffc145":"#14292a",bred:12,aendret:false,skitse:false};
+  const streg=x=>{g.strokeStyle=g.fillStyle=x.f;g.lineWidth=x.b;g.lineCap=g.lineJoin="round";g.beginPath();g.moveTo(...x.p[0]);x.p.length===1?g.lineTo(x.p[0][0]+.1,x.p[0][1]):x.p.slice(1).forEach(q=>g.lineTo(...q));g.stroke()};
+  b.mal=()=>{g.fillStyle=u.sort?"#000":"#fff3dc";g.fillRect(0,0,640,640);if(u.skabelon==="uniform")uniform(g,bund);else if(bund)g.drawImage(bund,0,0,640,640);streger.forEach(streg)};
+  const punkt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width*640,(e.clientY-r.top)/r.height*640]};
+  c.addEventListener("pointerdown",e=>{if(nu)return;e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(x){}nu={id:e.pointerId,f:b.farve,b:b.bred,p:[punkt(e)]};streger.push(nu);b.aendret=b.skitse=true;streg(nu)});
+  c.addEventListener("pointermove",e=>{if(!nu||e.pointerId!==nu.id)return;(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e]).forEach(x=>nu.p.push(punkt(x)));b.skitse=true;streg({f:nu.f,b:nu.b,p:nu.p.slice(-6)})});
+  const slip=e=>{if(nu&&e.pointerId===nu.id)nu=null};c.addEventListener("pointerup",slip);c.addEventListener("pointercancel",slip);
+  b.mal();if(u.bund){const i=new Image();i.onload=()=>{bund=i;b.mal()};i.src="/foto/"+u.bund}
+  return b}
+/* Stregen vises på fjernsynet, mens man tegner */
+setInterval(async()=>{const s=nu;if(!s||s.fase!=="svar"||!s.maa||!s.ui||!(s.ui.live||s.ui.blind)||!braet||braet.trin!==s.trin||!braet.skitse||sender)return;braet.skitse=false;
+  const l=document.createElement("canvas");l.width=l.height=400;l.getContext("2d").drawImage(braet.c,0,0,400,400);await kald({h:"skitse",trin:s.trin,foto:l.toDataURL("image/jpeg",.6).split(",")[1]})},900);
+function sendTegning(besked){if(!braet||!braet.streger.length){if(besked)besked.textContent="Tegn noget først.";return}braet.aendret=false;const b=braet;return send({h:"svar",trin:b.trin,foto:jpeg(b.c)},besked).then(r=>{if(!r||!r.fase)b.aendret=true})}
+const note=u=>u.note?el("div",{class:"maerke",text:u.note}):null,svarSend=(s,v,fejl)=>send({h:"svar",trin:s.trin,svar:v},fejl);
+function visTegn(s,u,fejl){
+  if(!braet||braet.trin!==s.trin)braet=lavBraet(s);const b=braet;
+  const farver=el("div",{class:"farver palet"},...["#14292a","#7d8590","#ffffff","#ffd9b8","#c98a5b","#7a4526","#a3122a","#ff4d3d","#ff8a1f","#ffc145","#b6e04a","#1f7a48","#5fd3e6","#3d8bff","#b45cff","#ff7ac2"].filter(f=>!u.sort||f!=="#14292a").map(f=>{const k=el("button",{"aria-label":"Farve","aria-pressed":String(f===b.farve),klik:()=>{b.farve=f;[...farver.children].forEach(x=>x.setAttribute("aria-pressed",String(x===k)))}});k.style.background=f;return k}));
+  const tykke=el("div",{class:"farver"},...[[5,"Tynd"],[12,"Mellem"],[34,"Tyk"]].map(([n,t])=>{const k=el("button",{text:t,"aria-pressed":String(n===b.bred),klik:()=>{b.bred=n;[...tykke.children].forEach(x=>x.setAttribute("aria-pressed",String(x===k)))}});return k}),el("button",{text:"Fortryd",klik:()=>{b.streger.pop();b.aendret=b.skitse=true;b.mal()}}));
+  /* Halv og halv: vis, hvilken side man tegner, og hvor den anden tager over */
+  const v=u.side==="venstre",flade=u.side?el("div",{class:"halvbraet "+(v?"v":"h")},b.c,el("i",{text:v?"fortsætter her →":"← fortsætter her"})):b.c;
+  const kort=u.side?el("div",{class:"halvkort","aria-hidden":"true"},el("span",{class:v?"mig":"",text:v?"Dig":u.makker}),el("span",{class:v?"":"mig",text:v?u.makker:"Dig"})):null;
+  tegn(note(u),el("h1",{text:u.tekst}),kort,flade,farver,tykke,el("button",{text:s.sendt?"Send den nye":"Send tegningen",klik:()=>sendTegning(fejl)}),s.sendt?el("p",{text:"Tegningen er sendt. Du kan stadig ændre den."}):null,fejl,u.sort?null:raketknap(s,fejl))}
+function visFelter(s,u,fejl,felter){
+  if(kladdeTrin!==s.trin){kladdeTrin=s.trin;kladde=s.svar?[].concat(s.svar):felter.map(()=>"")}
+  const f=felter.map((navn,i)=>{const t=el(u.k==="skriv"?"textarea":"input",Object.assign({maxlength:String(u.maks||60),"aria-label":navn,placeholder:navn},u.k==="skriv"?{rows:"3"}:u.k==="tal"?{inputmode:"numeric",pattern:"[0-9]*"}:{}));t.value=kladde[i]||"";t.addEventListener("input",()=>{kladde[i]=t.value});return t});
+  tegn(note(u),el("h1",{text:u.tekst}),u.foer?el("p",{class:"citat",text:"»"+u.foer+"«"}):null,el("div",{class:"liste"},...f),el("button",{text:s.sendt?"Send det nye":"Send",klik:()=>sendFelter(fejl)}),el("p",{text:s.sendt?"Sendt! Du kan ændre det, til alle har svaret.":""}),fejl,raketknap(s,fejl))}
+function sendFelter(fejl){const s=nu,k=s.ui.k;if(k==="tal"){const n=parseInt(String(kladde[0]).replace(/\D/g,""),10);if(isNaN(n)){if(fejl)fejl.textContent="Skriv et tal.";return}return svarSend(s,n,fejl)}
+  return svarSend(s,k==="skriv"?kladde[0]:kladde,fejl)}
+const venteskaerm=(ikon,t,p)=>tegn(el("div",{class:"plus",text:ikon}),el("h1",{text:t}),p?el("p",{text:p}):null);
+function visJa(s,u,fejl){
+  const v=s.svar,ja=valgt===null&&v?v.ja:valgt;
+  const k=(t,x)=>el("button",{class:ja===x?"valgt":"","aria-pressed":String(ja===x),text:t,klik:()=>{valgt=x;visJa(nu,nu.ui,fejl);if(nu.svar)svarSend(s,{ja:x,antal:nu.svar.antal},fejl)}});
+  tegn(el("div",{class:"maerke",text:"Kun antallet bliver vist, aldrig navnet"}),el("h1",{text:u.tekst}),el("div",{class:"liste to"},k("Ja",true),k("Nej",false)),
+    ja===null?null:el("p",{text:"Hvor mange svarer ja i alt?"}),ja===null?null:el("div",{class:"liste tal"},...Array.from({length:u.antal+1},(_,i)=>el("button",{class:v&&v.antal===i?"valgt":"","aria-pressed":String(!!v&&v.antal===i),text:i,klik:()=>svarSend(s,{ja,antal:i},fejl)}))),fejl,raketknap(s,fejl))}
+const personer=(s,ids)=>s.spillere.filter(p=>ids.includes(p.id)).sort((a,b)=>a.navn.localeCompare(b.navn,"da"));
+function visRang(s,u,fejl){
+  if(!Array.isArray(valgt))valgt=s.svar?[...s.svar]:[];
+  tegn(el("h1",{text:u.tekst}),el("p",{text:"Tryk på dem i rækkefølge. Den, der passer bedst, først."}),el("div",{class:"liste to"},...personer(s,u.ids).map(p=>{const n=valgt.indexOf(p.id);return el("button",{class:n>=0?"valgt":"",klik:()=>{n>=0?valgt.splice(n,1):valgt.push(p.id);visRang(nu,u,fejl);if(valgt.length===u.ids.length)svarSend(s,valgt,fejl)}},ansigt(p),(n>=0?(n+1)+". ":"")+p.navn)})),el("p",{text:s.sendt?"Sendt! Tryk på et navn for at ændre.":""}),fejl,raketknap(s,fejl))}
+function visFlere(s,u,fejl){
+  if(!Array.isArray(valgt))valgt=s.svar?[...s.svar]:u.spoerg.map(()=>null);
+  tegn(el("h1",{text:u.tekst}),...u.spoerg.flatMap((q,i)=>[el("p",{text:q}),el("div",{class:"liste to"},...personer(s,u.valg).map(p=>el("button",{class:valgt[i]===p.id?"valgt":"",klik:()=>{valgt[i]=p.id;visFlere(nu,u,fejl);if(valgt.every(Boolean))svarSend(s,valgt,fejl)}},p.id===s.jeg?"Mig":p.navn)))]),el("p",{text:s.sendt?"Sendt!":""}),fejl)}
+/* ---------- Mikrofon ---------- */
+let mikrofon=null;function slukMik(){if(mikrofon){mikrofon.getTracks().forEach(t=>t.stop());mikrofon=null}}
+async function taendMik(){slukMik();return mikrofon=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+const kanIkke=(s,fejl)=>el("button",{class:"let",text:"Min telefon kan ikke",klik:()=>svarSend(s,null,fejl)});
+function visLyd(s,u,fejl){
+  const start=el("button",{class:"kaempe",text:"🎤 Optag"}),igen=el("div",{class:"liste"});
+  start.onclick=async()=>{start.disabled=true;igen.replaceChildren();fejl.textContent="";
+    try{const m=await taendMik(),typ=["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t)),r=new MediaRecorder(m,Object.assign({audioBitsPerSecond:64000},typ?{mimeType:typ}:{})),d=[];
+      r.ondataavailable=e=>d.push(e.data);r.onstop=()=>{slukMik();start.disabled=false;start.textContent="🎤 Optag igen";if(nu.trin!==s.trin)return;const b=new Blob(d,{type:(r.mimeType||"audio/mp4").split(";")[0]}),l=el("audio",{controls:"",src:URL.createObjectURL(b)});l.style.width="100%";
+        igen.replaceChildren(l,el("button",{text:"Send",klik:()=>sendLyd(b)}));lydklip=b;lydTrin=s.trin};
+      r.start();let t=u.sek;start.textContent="🔴 "+t;const ur=setInterval(()=>{t--;if(t<=0){clearInterval(ur);if(r.state!=="inactive")r.stop()}else start.textContent="🔴 "+t},1000)}
+    catch(e){start.disabled=false;fejl.textContent="Giv siden lov til at bruge mikrofonen, og prøv igen."}};
+  const sendLyd=async b=>{const f=await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(",")[1]);x.readAsDataURL(b)});lydklip=null;send({h:"svar",trin:s.trin,lyd:f},fejl)};autoLyd=sendLyd;
+  tegn(note(u),el("h1",{text:u.tekst}),start,igen,fejl,raketknap(s,fejl))}
+let lydklip=null,lydTrin=0,autoLyd=null;
+/* ---------- Målinger med telefonen ---------- */
+let oprydning=null;function ryd(){if(oprydning){const f=oprydning;oprydning=null;f()}}
+async function bevaeg(navn,f){for(const E of[window.DeviceMotionEvent,window.DeviceOrientationEvent])if(E&&E.requestPermission){if(await E.requestPermission()!=="granted")throw 0}
+  let set=false;const l=e=>{if(navn==="devicemotion"?e.accelerationIncludingGravity&&e.accelerationIncludingGravity.x!==null:e.beta!==null){set=true;f(e)}};addEventListener(navn,l);
+  oprydning=()=>removeEventListener(navn,l);await new Promise(r=>setTimeout(r,900));if(!set){ryd();throw 0}}
+function visMaal(s,u,fejl){
+  const sp=u.spil,k=el("button",{class:"kaempe",text:"START"}),boks=el("div",{class:"maaling"}),faerdig=v=>{ryd();slukMik();k.disabled=true;ryst(80);svarSend(s,v,fejl)};
+  const kan=kanIkke(s,fejl);kan.hidden=["blind","lunte"].includes(sp);
+  tegn(note(u),el("h1",{text:u.tekst}),el("p",{text:u.hvordan}),boks,k,kan,fejl,raketknap(s,fejl));
+  const fejler=()=>{ryd();k.disabled=false;k.textContent="Prøv igen";fejl.textContent="Telefonen gav ikke adgang til sensorerne."};
+  const nedtael=f=>{let n=3;k.disabled=true;k.textContent=n;const ur=setInterval(()=>{if(nu.trin!==s.trin)return clearInterval(ur);if(--n)k.textContent=n;else{clearInterval(ur);f()}},700)};
+  if(sp==="blind"){let t0=0;k.addEventListener("pointerdown",()=>{if(!t0){t0=performance.now();k.textContent="STOP";ryst(30)}else{const t=(performance.now()-t0)/1000;if(t>.5)faerdig(Math.min(99,t))}});return}
+  if(sp==="lunte"){k.textContent="Hold fingeren her";k.style.cssText="touch-action:none;min-height:120px;font-size:28px";let t0=0,ur=0,brugt=false,sendt=0;const l=lavLunte();boks.append(l.c);
+    const gnist=p=>kald({h:"gnist",trin:s.trin,svar:p});
+    const bang=()=>{brugt=true;clearInterval(ur);l.p=1;l.eksploder();document.body.classList.add("blitz");setTimeout(()=>document.body.classList.remove("blitz"),500);k.textContent="💥 BANG!";k.classList.add("bang");ryst([300,60,300]);gnist(1);setTimeout(()=>faerdig(0),1500)};
+    k.addEventListener("pointerdown",e=>{if(brugt||t0)return;try{k.setPointerCapture(e.pointerId)}catch(x){}t0=performance.now();l.taendt=true;k.textContent="Hold … hold …";
+      ur=setInterval(()=>{if(nu.trin!==s.trin)return clearInterval(ur);const t=(performance.now()-t0)/1000;l.p=luntePos(t,u.laengde,u.fase);if(t>=u.laengde)return bang();if(l.p>.75)ryst(20);if(performance.now()-sendt>450){sendt=performance.now();gnist(Math.max(0,Math.min(1,+l.p.toFixed(3))))}},33)});
+    const slip=()=>{if(!t0||brugt)return;brugt=true;clearInterval(ur);const t=(performance.now()-t0)/1000;l.red();k.textContent="Pyha! Du nåede "+Math.round(l.p*100)+" % af vejen";setTimeout(()=>faerdig(Math.max(.1,Math.min(t,u.laengde-.01))),1300)};k.addEventListener("pointerup",slip);k.addEventListener("pointercancel",slip);return}
+  if(sp==="labyrint"){k.style.minHeight="90px";visLabyrint(k,boks,faerdig,s);return}
+  k.onclick=async()=>{let sidst=null,naar=performance.now(),paa=false,sum=0,t0=0,luft=0,bedst=0,tilbage=100;fejl.textContent="";
+    const maal=e=>{const t=performance.now(),dt=Math.min(.1,(t-naar)/1000);naar=t;if(!paa)return;
+      if(sp==="ryst"){const a=e.accelerationIncludingGravity,g=Math.abs(Math.hypot(a.x,a.y,a.z)-9.8);sum+=Math.max(0,g-3)*dt;const p=Math.min(100,sum/1.1);boks.style.setProperty("--n",p+"%");if(p>=100){paa=false;k.textContent="🍾 POP!";faerdig((t-t0)/1000)}}
+      if(sp==="hop"){const a=e.accelerationIncludingGravity,g=Math.hypot(a.x,a.y,a.z);if(g<4){if(!luft)luft=t}else if(luft){const l=(t-luft)/1000;luft=0;if(l>.12)bedst=Math.max(bedst,Math.min(120,9.82*l*l/8*100*1.3));k.textContent=Math.round(bedst)+" cm"}}
+      if(sp==="skaal"){const v=Math.acos(Math.cos(e.beta*Math.PI/180)*Math.cos(e.gamma*Math.PI/180))*57.3;tilbage=Math.max(0,tilbage-Math.max(0,v-6)*dt*.9);boks.style.setProperty("--n",tilbage+"%");boks.style.setProperty("--v",(-e.gamma||0)+"deg")}
+      if(sp==="taarn"){const v=Math.acos(Math.cos(e.beta*Math.PI/180)*Math.cos(e.gamma*Math.PI/180))*57.3;boks.firstChild.style.transform=`rotate(${(e.gamma||0)*2}deg)`;k.textContent=((t-t0)/1000).toFixed(1).replace(".",",");if(v>9||t-t0>45000){paa=false;faerdig(Math.max(.1,(t-t0)/1000))}}};
+    k.disabled=true;try{await bevaeg(sp==="ryst"||sp==="hop"?"devicemotion":"deviceorientation",maal)}catch(e){return fejler()}
+    nedtael(()=>{paa=true;t0=naar=performance.now();k.textContent={ryst:"RYST!",hop:"HOP!",skaal:"Gå!",taarn:"0,0"}[sp];if(sp==="ryst")setTimeout(()=>{if(paa){paa=false;faerdig(40)}},40000);if(sp==="hop")setTimeout(()=>{if(paa){paa=false;faerdig(bedst)}},7000);if(sp==="skaal")setTimeout(()=>{if(paa){paa=false;faerdig(tilbage)}},15000)})};
+  if(sp==="ryst"||sp==="skaal")boks.classList.add("glas");if(sp==="skaal")boks.style.setProperty("--n","100%");if(sp==="taarn")boks.append(el("div",{class:"plus",text:"🍰"}));
+}
+function visLabyrint(k,boks,faerdig,s){
+  const c=el("canvas",{class:"braet",width:"600",height:"600"}),g=c.getContext("2d");boks.append(c);
+  const V=[[0,110,440,18],[160,230,440,18],[0,350,440,18],[160,470,440,18],[290,128,18,32],[290,438,18,32],[436,488,164,8],[436,594,164,6]],maal={x:450,y:545};let b={x:45,y:45,vx:0,vy:0},hx=0,hy=0,paa=false,naar=0,t0=0;
+  const mal=()=>{g.fillStyle="#fff3dc";g.fillRect(0,0,600,600);g.fillStyle="#26164f";V.slice(0,6).forEach(v=>g.fillRect(...v));const p=.5+.5*Math.sin(performance.now()/220),y=maal.y;
+    /* Flasken ligger ned med åbningen mod venstre. Det er kun åbningen, der tæller */
+    g.fillStyle="#1f7a4a";g.beginPath();g.moveTo(436,y-38);g.lineTo(490,y-38);g.quadraticCurveTo(512,y-56,540,y-56);g.lineTo(600,y-56);g.lineTo(600,y+55);g.lineTo(540,y+55);g.quadraticCurveTo(512,y+55,490,y+38);g.lineTo(436,y+38);g.fill();
+    g.fillStyle="#0d2b1b";g.fillRect(430,y-33,64,66);g.fillStyle="#ffc145";g.fillRect(432,y-46,14,13);g.fillRect(432,y+33,14,13);g.fillStyle="#fff3dc";g.fillRect(530,y-28,70,56);g.fillStyle="#1f7a4a";g.font="800 20px Spil,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText("2027",565,y);
+    g.strokeStyle=`rgba(255,77,61,${.45+.55*p})`;g.lineWidth=7;g.beginPath();g.ellipse(440,y,13+4*p,40+4*p,0,0,7);g.stroke();
+    g.fillStyle="#ff4d3d";g.font="900 26px Spil,sans-serif";g.fillText("MÅL",330,y-22);g.beginPath();const q=300+14*p;g.moveTo(q,y+2);g.lineTo(q+50,y+2);g.lineTo(q+50,y-8);g.lineTo(q+78,y+10);g.lineTo(q+50,y+28);g.lineTo(q+50,y+18);g.lineTo(q,y+18);g.fill();
+    if(!paa){g.fillStyle="#26164f";g.font="800 22px Spil,sans-serif";g.fillText("START",45,88)}
+    g.fillStyle="#c98a4b";g.strokeStyle="#6e431c";g.lineWidth=4;g.beginPath();g.arc(b.x,b.y,18,0,7);g.fill();g.stroke();g.fillStyle="#6e431c";for(const[x,z]of[[-6,-5],[5,-2],[-2,7],[8,7]]){g.beginPath();g.arc(b.x+x,b.y+z,2,0,7);g.fill()}};mal();
+  const ro=setInterval(()=>{if(nu.trin!==s.trin||!c.isConnected)return clearInterval(ro);if(!paa)mal()},60);
+  const ram=(x,y)=>x<20||y<20||x>580||y>580||V.some(v=>{const dx=x-Math.max(v[0],Math.min(x,v[0]+v[2])),dy=y-Math.max(v[1],Math.min(y,v[1]+v[3]));return dx*dx+dy*dy<400});
+  const trin=t=>{if(!paa||nu.trin!==s.trin)return;const dt=Math.min(.03,(t-naar)/1000);naar=t;b.vx=(b.vx+hx*dt*42)*.985;b.vy=(b.vy+hy*dt*42)*.985;if(b.y>488&&b.x>330)b.vy+=(maal.y-b.y)*dt*22;for(const v of["vx","vy"])b[v]=Math.max(-500,Math.min(500,b[v]));
+    if(ram(b.x+b.vx*dt,b.y))b.vx*=-.3;else b.x+=b.vx*dt;if(ram(b.x,b.y+b.vy*dt))b.vy*=-.3;else b.y+=b.vy*dt;mal();if(b.x>maal.x&&Math.abs(b.y-maal.y)<44){paa=false;b.x=470;b.y=maal.y;mal();k.textContent="🍾 I hul!";ryst([80,50,200]);const tid=(t-t0)/1000;return setTimeout(()=>{if(nu.trin===s.trin)faerdig(tid)},700)}requestAnimationFrame(trin)};
+  /* Uden sensorer kan man trække med fingeren */
+  c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();hx=((e.clientX-r.left)/r.width-.5)*50;hy=((e.clientY-r.top)/r.height-.5)*50});
+  k.onclick=async()=>{k.disabled=true;k.textContent="Vip!";try{await bevaeg("deviceorientation",e=>{hx=Math.max(-35,Math.min(35,e.gamma));hy=Math.max(-35,Math.min(35,e.beta))})}catch(e){k.textContent="Brug fingeren"}paa=true;t0=naar=performance.now();requestAnimationFrame(trin)}}
+/* ---------- Tryk, bombe, ballon og rækkefølge ---------- */
+function visTryk(s,u,fejl){const b=el("button",{class:"kaempe"+(u.skaal?" skaal":""),text:u.knap});b.style.touchAction="none";if(u.skaal){b.id="skaalknap";setTimeout(omTik,0)}
+  b.addEventListener("pointerdown",e=>{e.preventDefault();if(b.disabled)return;if(u.skaal&&omSlut-Date.now()>0){fejl.textContent="Vent på SKÅL!";return}fejl.textContent="";const kl=Date.now()+urForskel;b.disabled=true;ryst(60);const prov=async n=>{const r=await kald({h:"svar",trin:s.trin,svar:true,kl});if(r&&r.fase)vis(r);else if(!r&&n)prov(n-1);else{b.disabled=false;fejl.textContent=r?r.fejl:"Ingen forbindelse. Prøv igen."}};prov(2)});
+  tegn(el("h1",{text:u.tekst}),u.skaal?el("p",{text:"Kig på fjernsynet. Tryk i det øjeblik, der står SKÅL!"}):null,b,fejl,raketknap(s,fejl))}
+/* Fælles nedtælling: serveren siger, hvor længe der er til, og telefonen tæller selv */
+let omSlut=0;const trinliste=l=>el("ol",{class:"trinliste"},...l.map(t=>el("li",{text:t})));
+function omTik(){const b=$("skaalknap"),t=(omSlut-Date.now())/1000;if(b&&!b.disabled){b.textContent=t>3?"Gør klar …":t>0?Math.ceil(t):"SKÅL!";b.classList.toggle("venter",t>0)}
+  const r=$("raabtal");if(r){r.textContent=t>5?"Gør jer klar …":t>0?"Om "+Math.ceil(t):t>-5?String(5+Math.ceil(t)):"Færdig!";r.classList.toggle("stort",t<=0&&t>-5)}}
+setInterval(omTik,40);
+/* Dyster på skærmen: sigt med fingeren, eller løb ved at trykke */
+let sigte=null;
+function visSigt(s,u,fejl){
+  const a=lavArena(u.variant),d=s.arena||{pos:{}},b=el("button",{text:"Træk en pil først",klik:()=>sigte.v?svarSend(s,sigte.v,fejl):null});sigte={trin:s.trin,v:null};a.R=d.R;a.r=d.r;a.jeg=s.jeg;b.disabled=true;
+  a.folk=s.spillere.filter(p=>d.pos[p.id]).map(p=>({id:p.id,navn:p.navn,foto:p.foto,farve:spillerfarve(s.spillere,p.id),x:d.pos[p.id][0],y:d.pos[p.id][1]}));
+  let fra=null;const c=a.c;c.style.touchAction="none";c.addEventListener("pointerdown",e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(x){}fra=[e.clientX,e.clientY]});
+  c.addEventListener("pointermove",e=>{if(!fra)return;const m=c.getBoundingClientRect().width*.4,x=(e.clientX-fra[0])/m,y=(e.clientY-fra[1])/m,q=Math.max(1,Math.hypot(x,y));if(Math.hypot(x,y)<.06)return;a.pil=sigte.v=[x/q,y/q];b.disabled=false;b.textContent="Klar! ("+Math.round(Math.hypot(x/q,y/q)*100)+" % kraft)"});
+  const op=()=>{fra=null};c.addEventListener("pointerup",op);c.addEventListener("pointercancel",op);
+  tegn(el("h1",{text:u.tekst}),el("p",{text:"Jo længere træk, jo mere fart. Du er den med rød kant."}),c,b,fejl,raketknap(s,fejl))}
+let loebTryk=[],loebTaget=0;
+function visStaa(s,u,fejl){loebTryk=[];loebTaget=s.loeb.taget;const b=el("button",{class:"kaempe loeb",id:"loebknap",text:"🏃 LØB!"});b.style.touchAction="none";b.addEventListener("contextmenu",e=>e.preventDefault());
+  b.addEventListener("pointerdown",e=>{e.preventDefault();loebTryk.push(Date.now()+urForskel);b.classList.remove("ned");void b.offsetWidth;b.classList.add("ned");ryst(10)});
+  tegn(el("h1",{id:"loebtekst",text:"Kig på fjernsynet"}),el("div",{id:"raabmaal",class:"loebmaal"},el("i")),b,el("p",{text:"Tryk løs, når han kigger væk. Rør den ikke, når han kigger på jer!"}),fejl);loebNyt(s)}
+function loebNyt(s){const l=s.loeb,h=$("loebtekst"),m=document.querySelector(".loebmaal"),b=$("loebknap");if(!l||!h)return;m.style.setProperty("--n",Math.min(100,l.pos/l.laengde*100)+"%");if(l.taget>loebTaget){loebTaget=l.taget;ryst([300,80,300]);b.classList.add("fanget");setTimeout(()=>b.classList.remove("fanget"),1500)}
+  h.textContent=l.maal?"🏁 I mål som nr. "+l.maal+"!":b.classList.contains("fanget")?"TAGET! Tilbage med dig":l.t<0?"Gør klar …":"Kig på fjernsynet";b.disabled=!!l.maal}
+setInterval(async()=>{if(!loebTryk.length||!nu||nu.fase!=="svar"||!nu.ui||nu.ui.k!=="staa")return;const v=loebTryk.splice(0,40),r=await kald({h:"skridt",trin:nu.trin,svar:v});if(r&&r.fase)vis(r)},180);
+/* Råb nedtællingen: mikrofonen tændes én gang og måler kun, mens ens eget hold råber */
+let raabLyt=null;
+async function taendRaab(){const m=await taendMik(),ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser(),d=new Float32Array(2048);an.fftSize=2048;ac.resume();ac.createMediaStreamSource(m).connect(an);if(raabLyt)raabLyt.ac.close().catch(()=>{});
+  raabLyt={ac,maal(){an.getFloatTimeDomainData(d);const r=Math.sqrt(d.reduce((a,x)=>a+x*x,0)/d.length);return Math.max(0,Math.min(100,100+20*Math.log10(r+1e-5)*1.6))}}}
+let raabTop=0,raabSendt=0;
+setInterval(()=>{const s=nu;if(!mikrofon||!raabLyt||!s||s.fase!=="svar"||!s.maa||!s.ui||s.ui.k!=="raab"||s.ui.stade!=="raab")return;const t=(omSlut-Date.now())/1000;if(t>0||t<-5.2)return;const v=raabLyt.maal();raabTop=Math.max(raabTop,v);const m=$("raabmaal");if(m)m.style.setProperty("--n",v+"%");
+  if(Date.now()-raabSendt>300){raabSendt=Date.now();kald({h:"styrke",trin:s.trin,svar:+raabTop.toFixed(1)});raabTop=0}},50);
+function visRaab(s,u,fejl){
+  if(u.stade==="klar"){if(s.sendt)return venteskaerm("🎤",s.svar?"Mikrofonen er tændt":"Det er i orden","Kig på fjernsynet. Holdene råber på skift.");
+    const b=el("button",{class:"kaempe",text:"🎤 Tænd"});b.onclick=async()=>{b.disabled=true;fejl.textContent="";try{await taendRaab();svarSend(s,true,fejl)}catch(e){b.disabled=false;fejl.textContent="Giv siden lov til at bruge mikrofonen, og prøv igen."}};
+    return tegn(note(u),el("h1",{text:u.tekst}),el("p",{text:"Dit hold skal råbe 5 · 4 · 3 · 2 · 1, når fjernsynet siger til. Det højeste hold vinder."}),b,el("button",{class:"let",text:"Min telefon kan ikke",klik:()=>svarSend(s,false,fejl)}),fejl,raketknap(s,fejl))}
+  tegn(note(u),el("h1",{text:u.tekst}),el("div",{id:"raabtal"}),el("div",{id:"raabmaal"},el("i")),el("p",{text:"Hold telefonen op foran munden, og råb alt, hvad du kan."}),fejl);omTik()}
+/* Man skal holde bomben et øjeblik, før den kan sendes videre */
+function laasbar(sek){if(!(sek>0))return null;const b=el("div",{class:"laas"},el("i",{}),el("span",{text:"🔒 Hold den et øjeblik"}));b.firstChild.style.animationDuration=sek+"s";setTimeout(()=>{if(!b.isConnected)return;b.style.visibility="hidden";const l=felt.querySelector(".laast");if(l)l.classList.remove("laast");ryst(30)},sek*1000+60);return b}
+let sidstHar=false;
+/* Nedtællingen på bomben. Telefonens eget ur tæller mellem svarene fra serveren */
+let bombeSlut=0,bombeTal=-1;const bombeur=()=>el("div",{class:"bombeur",id:"bombeur"});
+function bombeTik(){const e=$("bombeur");if(!e||!nu||nu.fase!=="svar")return;const t=Math.max(0,bombeSlut-Date.now())/1000,n=Math.ceil(t);e.textContent=n;e.classList.toggle("snart",n<=3);if(n!==bombeTal){bombeTal=n;e.classList.remove("slag");void e.offsetWidth;e.classList.add("slag");if(nu.har)ryst(n<=3?[90,40,90]:40)}}
+setInterval(bombeTik,60);
+function visBombe(s,u,fejl){const tid=typeof s.tilbage==="number";if(tid)setTimeout(bombeTik,0);
+  if(s.bang&&s.bang.length){if(s.har)ryst([500,80,300]);return tegn(el("div",{class:"plus",text:s.har?"💥":"😮‍💨"}),el("h1",{class:s.har?"bangtekst":"",text:s.har?"BANG! Den sprang hos dig":"BANG! Den sprang hos "+s.bang.join(" og ")}),s.har?null:el("p",{text:"Du slap."}))}const bp=typeof s.bpoint==="number"?el("div",{class:"maerke",text:"Du har samlet "+s.bpoint+" point"}):null;
+  if(!s.har){sidstHar=false;return tegn(bp,tid?bombeur():el("div",{class:"plus",text:"😅"}),el("h1",{text:s.andens?s.andens.navn+(s.andens.tekst?" regner":" sender den videre"):"Du har den ikke"}),s.andens&&s.andens.tekst?el("div",{class:"regnstort",text:s.andens.tekst}):null,el("p",{text:"Hold øje. Den kan komme når som helst."}))}
+  if(!sidstHar)ryst([90,60,90,60,90]);sidstHar=true;const b=v=>send({h:"bombe",trin:s.trin,svar:v},fejl);
+  if(s.regn)return tegn(el("div",{class:"plus ryster",text:"💣"}),el("h1",{text:s.regn.tekst}),el("div",{class:"liste to"},...s.regn.valg.map(v=>el("button",{class:"stort",text:v,klik:()=>b(v)}))),el("p",{text:"Regn rigtigt for at låse bomben op."}),fejl);
+  tegn(bp,tid?bombeur():el("div",{class:"plus ryster",text:"💣"}),el("h1",{text:bp?"Du har bomben! Hvor længe tør du?":"Du har bomben! Send den videre!"}),laasbar(s.laas),el("div",{class:"liste to"+(s.laas>0?" laast":"")},...personer(s,u.ids).filter(p=>p.id!==s.jeg&&!s.optaget.includes(p.id)).map(p=>el("button",{klik:()=>b(p.id)},ansigt(p),p.navn))),fejl)}
+let pumpet=0;setInterval(async()=>{if(!pumpet||!nu||nu.fase!=="svar"||!nu.ui||nu.ui.k!=="pump")return;const n=Math.min(12,pumpet);pumpet=0;const r=await kald({h:"pump",trin:nu.trin,svar:n});if(r&&r.fase)vis(r)},150);
+let slutTrin=0,slutTid=0;
+let minBallon=null;
+function visPump(s,u,fejl){if(!minBallon||minBallon.trin!==s.trin){minBallon=lavBallon(s.mithold,"min(78vw,40dvh)",s.zone);minBallon.trin=s.trin}
+  const b=el("button",{class:"pumpeknap",id:"pump","aria-label":"Pump"});b.addEventListener("pointerdown",e=>{e.preventDefault();pumpet++;minBallon.ryk=1;b.classList.remove("ned");void b.offsetWidth;b.classList.add("ned");ryst(12)});b.addEventListener("contextmenu",e=>e.preventDefault());
+  tegn(note(u),el("h1",{id:"pumptekst",text:"Gør klar …"}),minBallon.c,b,fejl)}
+const urMaal=[];let urForskel=0;
+setInterval(()=>{const f=$("flise");if(f&&f.dataset.lys){const [n,a]=f.dataset.lys.split(",").map(Number),t=(Date.now()+urForskel)/450%(a+2);f.classList.toggle("taendt",Math.floor(t)===n)}},40);
+function visOrden(s,u,fejl){const f=el("button",{id:"flise","aria-label":"Tryk, når det er din tur"});
+  if(u.slags==="lys")f.dataset.lys=u.nr+","+u.antal;else{const x=u.nr%u.kol,y=Math.floor(u.nr/u.kol);f.style.cssText=`background-image:url(/plakat.jpg);background-size:${u.kol*100}% ${u.raek*100}%;background-position:${u.kol>1?x/(u.kol-1)*100:0}% ${u.raek>1?y/(u.raek-1)*100:0}%;aspect-ratio:${16/u.kol}/${9/u.raek};min-height:0;max-height:68vh`}
+  f.onclick=()=>{if(!s.sendt)svarSend(s,true,fejl)};tegn(el("p",{text:s.sendt?"Trykket er registreret.":u.slags==="lys"?"Stil jer i rækkefølge. Tryk så på telefonerne fra venstre mod højre.":"Læg telefonerne sammen til ét billede. Tryk så fra øverst til venstre, række for række."}),f,fejl)}
+function visAffyr(s){
+  if(s.svar)return venteskaerm("🎆","Se op!");
+  const fejl=fejlfelt(),fyr=()=>send({h:"affyr",trin:s.trin},fejl),b=el("button",{class:"kaempe",text:"🚀 Swipe op",klik:fyr});let y=null;b.style.touchAction="none";
+  b.addEventListener("pointerdown",e=>{y=e.clientY;try{b.setPointerCapture(e.pointerId)}catch(x){}});b.addEventListener("pointerup",e=>{if(y!==null&&y-e.clientY>40)fyr();y=null});
+  tegn(el("h1",{text:"Fyr din raket af!"}),b,fejl)}
+function visSvar(s){
+  const u=s.ui,fejl=fejlfelt(),k=u.k;
+  if(s.sendt&&(u.laas||["maal","lyd","knap","tryk","sigt"].includes(k)))return venteskaerm("👍",k==="maal"&&s.svar===null?"Det er i orden":"Sendt!","Se op på fjernsynet.");
+  if(k==="tegn")return visTegn(s,u,fejl);
+  if(k==="skriv")return visFelter(s,u,fejl,[u.emoji?"Kun emojis":"Skriv noget sjovt"]);
+  if(k==="liste")return visFelter(s,u,fejl,u.felter);
+  if(k==="tal")return visFelter(s,u,fejl,[u.enhed||"Skriv et tal"]);
+  const F={ja:visJa,rang:visRang,flere:visFlere,lyd:visLyd,maal:visMaal,tryk:visTryk,bombe:visBombe,raab:visRaab,sigt:visSigt,staa:visStaa,pump:visPump,orden:visOrden}[k];if(F)return F(s,u,fejl);
+  if(k==="knap"&&u.skaal)return tegn(el("h1",{text:u.tekst}),trinliste(["🥂 Tag glasset i den ene hånd","📱 Hold telefonen i den anden, med tommelfingeren klar","📺 Kig på fjernsynet. Det tæller ned: 3 · 2 · 1","👍 Tryk på knappen, når der står SKÅL!"]),el("button",{text:u.knap,klik:()=>svarSend(s,true,fejl)}),fejl,raketknap(s,fejl));
+  if(k==="knap")return tegn(el("h1",{text:u.tekst}),el("button",{text:u.knap,klik:()=>svarSend(s,true,fejl)}),fejl);
+  let krop;
+  if(k==="folk")krop=el("div",{class:"liste to"},...personer(s,u.ids).map(p=>el("button",{class:s.svar===p.id?"valgt":"","aria-pressed":String(s.svar===p.id),klik:()=>svarSend(s,p.id,fejl)},ansigt(p),p.id===s.jeg?p.navn+" (dig)":p.navn)));
+  if(k==="valg")krop=el("div",{class:"liste"},...u.valg.map(v=>el("button",{class:s.svar===v?"valgt":"","aria-pressed":String(s.svar===v),text:v,klik:()=>svarSend(s,v,fejl)})));
+  if(k==="foto")krop=el("div",{class:"liste"},s.svar?el("img",{class:"vis",src:"/foto/"+s.svar,alt:"Dit billede"}):null,fotoknap(s.svar?"Vælg et nyt":u.kamera==="rulle"?"🖼️ Vælg billedet":"📸 Tag billedet",s.svar?"let":"",fejl,{h:"svar",trin:s.trin},u.kamera));
+  tegn(note(u),el("h1",{text:u.tekst}),krop,el("p",{text:s.sendt?"Sendt! Du kan ændre det, til alle har svaret.":""}),fejl,raketknap(s,fejl));
+}
+function visStem(s){
+  const fejl=fejlfelt(),o=s.omg,t=o.valg[0].t,billed=t==="foto"||t==="halv"||t==="trin",stem=v=>send({h:"stem",trin:s.trin,svar:v.id},fejl);
+  tegn(el("h1",{text:o.titel}),el("div",{class:"liste"+(billed||t==="person"?" to":"")},...o.valg.map(v=>{const a={class:(billed?"bil ":"")+(s.svar===v.id?"valgt":""),"aria-pressed":String(s.svar===v.id),klik:()=>stem(v)},egen=(s.egne||[]).includes(v.id);if(egen){a.disabled=true;a.class+=" egen"}
+    if(t==="foto")return el("button",a,el("img",{src:"/foto/"+v.v,alt:"Forslag"}),o.per?"Nr. "+(o.valg.indexOf(v)+1):null);
+    if(t==="trin")return el("button",a,trinbillede(v.v),v.v.navn);
+    if(t==="halv")return el("button",a,el("span",{class:"halv"},...v.v.map(x=>el("img",{src:"/foto/"+x,alt:""}))),o.per?"Nr. "+(o.valg.indexOf(v)+1):null);
+    if(t==="lyd")return el("div",{class:"lydvalg"},el("button",{class:"afspil",text:"▶️","aria-label":"Afspil",klik:()=>new Audio("/lyd/"+v.v).play().catch(()=>{fejl.textContent="Lyden kan ikke afspilles her. Lyt til fjernsynet."})}),el("button",Object.assign(a,{text:"Lyd "+(o.valg.indexOf(v)+1)})));
+    if(t==="person"){const p=s.spillere.find(x=>x.id===v.id);return p?el("button",a,ansigt(p),v.v):null}
+    return el("button",Object.assign(a,{text:v.v}))})),el("p",{text:s.svar?"Dit svar er sendt.":o.bedst?"Du kan ikke stemme på dig selv.":""}),fejl);
+}
+/* Fuld skærm ved første tryk på en knap, og igen, hvis kameraet eller et sving har lukket den. iPhones browser kan det ikke, så dér vises et tip */
+const FULD=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen,hjemme=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+addEventListener("click",e=>{if(!FULD||hjemme||document.fullscreenElement||document.webkitFullscreenElement||!e.target.closest||!e.target.closest("button")||e.target.closest("form input,.foto"))return;try{const p=FULD.call(document.documentElement,{navigationUI:"hide"});if(p&&p.catch)p.catch(()=>{})}catch(x){}});
+const fuldtip=()=>!FULD&&!hjemme&&/iPhone|iPod/.test(navigator.userAgent)?el("p",{class:"tip",text:"Fuld skærm på iPhone: Tryk på Del, vælg »Føj til hjemmeskærm«, og åbn spillet derfra. Skriv det samme navn igen."}):null;
+/* Emojier til fjernsynet. Trykkene samles og sendes lidt ad gangen */
+let emoKoe=[];
+["❤️","🚀","😂","🔥","👏","🥂","🎉","💩"].forEach(e=>$("emojier").append(el("button",{"aria-label":"Send "+e,text:e})));
+$("emojier").addEventListener("click",h=>{const b=h.target.closest("button");if(!b)return;if(emoKoe.length<8)emoKoe.push(b.firstChild.textContent);ryst(15);const i=el("i",{text:b.firstChild.textContent});b.append(i);setTimeout(()=>i.remove(),700)});
+setInterval(()=>{if(emoKoe.length&&nu)kald({h:"emoji",svar:emoKoe.splice(0,4)})},450);
+function vis(s){
+  /* En ny QR-kode fører til et andet spil end det, telefonen allerede er med i */
+  const oensket=location.hash.slice(1).toUpperCase().slice(0,4);
+  nu=s;if(s.fase==="ny"||(oensket.length===4&&oensket!==s.kode)){nu=null;udloeb=0;$("emojier").hidden=true;return visTilmeld()}
+  const jeg=s.spillere.find(p=>p.id===s.jeg);
+  hoved.hidden=false;$("navn").textContent=jeg.navn;$("point").textContent=s.fase==="lobby"?"":jeg.point+" point";
+  if(typeof s.rest==="number"){const t=Date.now()+s.rest*1000;if(!udloeb||Math.abs(t-udloeb)>900){udloeb=t;lang=Math.max(1,s.rest)}$("tid").hidden=false}else{udloeb=0;$("tid").hidden=true}
+  if(s.fase==="svar"&&s.ui&&s.ui.k==="pump"&&minBallon&&minBallon.trin===s.trin){minBallon.saet(s.luft);if(s.taber===s.mithold&&!minBallon.sprunget){minBallon.spring();ryst([400])}const h=$("pumptekst"),[a,b]=s.zone;if(h)h.textContent=s.start>0?"Gør klar …":s.taber===s.mithold?"💥 BANG!":s.taber!==null?"De andres sprang!":s.luft>b-7?"STOP! Den er ved at springe!":s.luft>=a?"I er inde! Hold den her":"Pump!"}
+  if(s.loeb&&s.fase==="svar")loebNyt(s);
+  $("emojier").hidden=s.fase==="affyr"||s.fase==="svar"&&s.maa!==false&&!s.sendt||s.fase==="lobby"&&!jeg.foto&&!udenFoto;      // væk, mens man selv er i gang, så man ikke rammer dem ved en fejl
+  if(typeof s.om==="number"){const b=Date.now()+s.om*1000;if(Math.abs(b-omSlut)>200)omSlut=b}
+  if(typeof s.tilbage==="number"){const b=Date.now()+s.tilbage*1000;if(Math.abs(b-bombeSlut)>250)bombeSlut=b}
+  const n=JSON.stringify([s.trin,s.svar,s.sendt,s.har,s.regn,s.andens,s.bang,s.optaget,s.bpoint,s.besked,s.raket,jeg.foto,s.maa]);
+  if(n===sidst)return;
+  const nyt=!sidst.startsWith("["+s.trin+",");sidst=n;if(nyt){ryd();if(!(s.ui&&s.ui.k==="raab"||s.q&&s.q.type==="raab"&&s.fase==="svar"))slukMik();valgt=null;pumpet=0;ryst([60,40,60]);scrollTo(0,0)}
+  if(s.fase==="lobby")return visLobby(s,jeg);
+  if(s.maa===false)return s.fase==="svar"?venteskaerm("👀",s.besked||"De andre er på nu",s.besked?"":"Om lidt er det din tur til at stemme eller gætte."):venteskaerm("🤫","Det er dit!","Hold masken, mens de andre gætter.");
+  if(s.fase==="foer")return venteskaerm(s.q.ikon,s.q.navn,s.q.fokus===s.jeg?"Gør dig klar. Det handler om dig!":"Gør dig klar. Læs opgaven på fjernsynet. Vi går i gang om lidt.");
+  if(s.fase==="vis")return venteskaerm("🖼️","Se op!","Tegningerne vises på fjernsynet. Find din favorit. Du skal stemme om lidt.");
+  if(s.fase==="afsloer")return venteskaerm("🥁","Se op!","Svaret er på fjernsynet.");
+  if(s.fase==="klar")return tegn(el("div",{class:"plus",text:"🚀"}),el("h1",{text:"Raketten står klar"}),el("p",{text:"Hold øje med fjernsynet. Den fyres af herfra."}));
+  if(s.fase==="affyr")return visAffyr(s);
+  if(s.fase==="svar")return visSvar(s);
+  if(s.fase==="stem")return visStem(s);
+  if(s.fase==="resultat"){const r=s.sidst;return tegn(r?el("div",{class:"plus",text:"+"+r.plus}):null,el("h1",{text:r?r.tekst:"Du er med fra næste runde"}),r&&r.raket?el("p",{text:r.plus?"🚀 Raketten gav dobbelt!":"🚀 Raketten var en fuser."}):null,el("p",{text:"Se op på fjernsynet."}))}
+  /* Fjernsynet kårer vinderen først, så telefonen venter med at røbe pladsen */
+  if(slutTrin!==s.trin){slutTrin=s.trin;slutTid=Date.now()+19500;setTimeout(()=>{if(nu&&nu.trin===slutTrin){sidst="";vis(nu)}},19600)}
+  if(Date.now()<slutTid)return venteskaerm("🏆","Se op!","Sejrsskamlen er på fjernsynet.");
+  tegn(el("div",{class:"plus",text:"nr. "+jeg.plads}),el("h1",{text:jeg.plads===1?"Du vandt! Godt nytår!":"Godt nytår, "+jeg.navn+"!"}),el("p",{text:jeg.point+" point"}));
+}
+async function hent(){if(henter||sender)return;henter=true;const s=await kald({h:"status"});henter=false;if(s&&s.fase&&!sender)vis(s)}
+setInterval(()=>{if(!udloeb)return;const r=Math.max(0,udloeb-Date.now());$("tid").firstElementChild.style.width=Math.min(100,r/lang/10)+"%";$("tid").classList.toggle("sidst",r<10000);
+  /* Det, man er i gang med, sendes selv i sidste øjeblik */
+  if(r<1800&&r>0&&nu&&nu.fase==="svar"&&nu.maa&&nu.ui&&autoTrin!==nu.trin&&!sender){autoTrin=nu.trin;const t=nu.ui.k;
+    if(t==="sigt"&&sigte&&sigte.trin===nu.trin&&sigte.v)svarSend(nu,sigte.v);else if(t==="tegn"&&braet&&braet.trin===nu.trin&&braet.aendret)sendTegning();else if(["skriv","liste","tal"].includes(t)&&kladdeTrin===nu.trin&&kladde.some(x=>String(x).trim())&&JSON.stringify(kladde)!==JSON.stringify([].concat(nu.svar)))sendFelter();else if(t==="lyd"&&lydklip&&lydTrin===nu.trin)autoLyd(lydklip)}},200);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)hent()});
+addEventListener("hashchange",()=>{sidst="";hent()});
+hent();let sidstHentet=0;setInterval(()=>{const t=Date.now();if(!document.hidden&&t-sidstHentet>(nu&&nu.hurtig?330:1200)){sidstHentet=t;hent()}},110);
+</script></body></html>

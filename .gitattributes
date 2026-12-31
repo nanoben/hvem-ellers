@@ -1,0 +1,6 @@
+*.bat text eol=crlf
+*.command text eol=lf
+*.mp4 binary
+*.mp3 binary
+*.glb binary
+LAES*MIG.txt -text

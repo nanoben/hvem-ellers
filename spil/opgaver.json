@@ -1,0 +1,743 @@
+{
+ "1": {
+  "navn": "Nytårshatten",
+  "ikon": "🎩",
+  "gruppe": "tegn",
+  "type": "bidrag",
+  "ind": "tegn",
+  "paa": "selfie",
+  "tekster": [
+   "Giv {navn} en nytårshat og fuldt festudstyr"
+  ],
+  "hvordan": "Tegn på billedet. Bagefter stemmer alle."
+ },
+ "2": {
+  "navn": "1. januar kl. 10",
+  "ikon": "🥴",
+  "gruppe": "tegn",
+  "type": "bidrag",
+  "ind": "tegn",
+  "paa": "selfie",
+  "tekster": [
+   "Sådan ser {navn} ud den 1. januar kl. 10"
+  ],
+  "hvordan": "Tegn på billedet. Vær ærlig."
+ },
+ "3": {
+  "navn": "Nytårstalen",
+  "ikon": "🎖️",
+  "gruppe": "tegn",
+  "type": "bidrag",
+  "ind": "tegn",
+  "paa": "selfie",
+  "ramme": "tale",
+  "tekster": [
+   "{navn} holder nytårstale. Tegn frisure, ordner og pynt på uniformen"
+  ],
+  "hvordan": "Hele landet kigger med.",
+  "skabelon": "uniform"
+ },
+ "4": {
+  "navn": "Forsættet lykkedes",
+  "ikon": "💪",
+  "gruppe": "tegn",
+  "type": "bidrag",
+  "ind": "tegn",
+  "paa": "selfie",
+  "tekster": [
+   "Et år med hård træning er gået. Tegn {navn} nu",
+   "{navn} lod skægget gro hele 2027. Tegn resultatet",
+   "{navn} har løbet maraton hver uge i et år. Tegn {navn} nu"
+  ],
+  "hvordan": "Tegn på billedet."
+ },
+ "5": {
+  "navn": "Hemmelig tegner",
+  "ikon": "🕵️",
+  "gruppe": "tegn",
+  "type": "gaetejer",
+  "ind": "tegn",
+  "tekster": [
+   "Tegn dit værste nytårsminde",
+   "Tegn dit drømmehus",
+   "Tegn dig selv som dyr",
+   "Tegn det, du er allermest bange for"
+  ],
+  "hvordan": "Tegn, så ingen kan se, at det er dig. Bagefter gætter alle, hvem der tegnede hvad."
+ },
+ "6": {
+  "navn": "Kransekage-stafet",
+  "ikon": "🖍️",
+  "gruppe": "tegn",
+  "type": "tur",
+  "ind": "tegn",
+  "sek": 14,
+  "heat": 7,
+  "tekster": [
+   "Byg verdens vildeste kransekage sammen",
+   "Tegn en nytårsfest på månen sammen",
+   "Tegn et uhyre, der hader nytår, sammen"
+  ],
+  "hvordan": "I tegner videre på den samme tegning og har få sekunder hver. Bagefter stemmer I om det bedste stykke."
+ },
+ "7": {
+  "navn": "Blindtegning",
+  "ikon": "🙈",
+  "gruppe": "tegn",
+  "type": "bidrag",
+  "ind": "tegn",
+  "blind": true,
+  "heat": 4,
+  "tekster": [
+   "Tegn en kransekage",
+   "Tegn en hest med festhat",
+   "Tegn dig selv, mens du danser",
+   "Tegn en torsk med slips"
+  ],
+  "hvordan": "Din skærm er sort. Stregen kan kun ses på fjernsynet."
+ },
+ "8": {
+  "navn": "Halv og halv",
+  "ikon": "✂️",
+  "gruppe": "tegn",
+  "type": "halv",
+  "ind": "tegn",
+  "tekster": [
+   "Tegn en nytårsraket",
+   "Tegn et ansigt med festhat",
+   "Tegn en snemand på ferie"
+  ],
+  "hvordan": "I tegner hver jeres halvdel af det samme motiv. Du ser kun din egen."
+ },
+ "9": {
+  "navn": "Tegn og gæt",
+  "ikon": "✏️",
+  "gruppe": "tegn",
+  "type": "live",
+  "sek": 60,
+  "ord": [
+   "Bordbombe",
+   "Rådhusklokker",
+   "Torsk",
+   "Kransekage",
+   "Hop fra stolen",
+   "Champagne",
+   "Serpentiner",
+   "Tømmermænd",
+   "Sikkerhedsbriller",
+   "Nytårstale",
+   "Festhat",
+   "Midnat"
+  ],
+  "tekster": [
+   "Hvad tegner {navn}?"
+  ],
+  "hvordan": "Tre af jer tegner på skift. Hurtigst gæt giver flest point."
+ },
+ "10": {
+  "navn": "Champagne-etiketten",
+  "ikon": "🍾",
+  "gruppe": "tegn",
+  "type": "bidrag",
+  "ind": "tegn",
+  "ramme": "flaske",
+  "tekster": [
+   "Tegn og navngiv en champagne opkaldt efter {navn}"
+  ],
+  "hvordan": "Skriv også navnet på etiketten."
+ },
+ "11": {
+  "navn": "Hvad er der i bordbomben?",
+  "ikon": "💣",
+  "gruppe": "tegn",
+  "type": "bidrag",
+  "ind": "tegn",
+  "tekster": [
+   "Bordbomben springer. Tegn det, der flyver ud"
+  ],
+  "hvordan": "Jo mærkeligere, jo bedre."
+ },
+ "12": {
+  "navn": "Natmaden",
+  "ikon": "🌭",
+  "gruppe": "tegn",
+  "type": "bidrag",
+  "ind": "tegn",
+  "tekster": [
+   "Tegn det, {navn} laver til sig selv kl. 03 i nat"
+  ],
+  "hvordan": "Køleskabet er næsten tomt."
+ },
+ "13": {
+  "navn": "Årets højdepunkt",
+  "ikon": "🏔️",
+  "gruppe": "tegn",
+  "type": "bidrag",
+  "ind": "tegn",
+  "tekster": [
+   "Tegn {navn}s 2026 i ét billede"
+  ],
+  "hvordan": "Hele året på én tegning."
+ },
+ "14": {
+  "navn": "Bordbombe-ansigtet",
+  "ikon": "😱",
+  "gruppe": "kamera",
+  "type": "bidrag",
+  "ind": "foto",
+  "sek": 40,
+  "tekster": [
+   "BANG! Vis dit mest forskrækkede ansigt"
+  ],
+  "hvordan": "Tag en selfie med det samme. Ingen forberedelse!"
+ },
+ "15": {
+  "navn": "Guldjagt",
+  "ikon": "🏆",
+  "gruppe": "kamera",
+  "type": "bidrag",
+  "ind": "foto",
+  "kamera": "bag",
+  "sek": 50,
+  "tekster": [
+   "Find noget guldfarvet",
+   "Find noget, der bobler",
+   "Find noget, der kun findes i 2026"
+  ],
+  "hvordan": "Op af stolen! Tag et billede af det."
+ },
+ "16": {
+  "navn": "Tidskapslen",
+  "ikon": "⏳",
+  "gruppe": "kamera",
+  "type": "bidrag",
+  "ind": "foto",
+  "foer": true,
+  "sent": true,
+  "tekster": [
+   "Tag en ny selfie. Hvor meget har aftenen ødelagt dig?"
+  ],
+  "hvordan": "Den bliver vist ved siden af den, du tog, da festen begyndte."
+ },
+ "17": {
+  "navn": "Gruppeposen",
+  "ikon": "🤸",
+  "gruppe": "kamera",
+  "type": "hold",
+  "ind": "foto",
+  "kamera": "bag",
+  "stoer": 2,
+  "sek": 75,
+  "tekster": [
+   "Vær en raket og dens lunte",
+   "Vær en champagneflaske og proppen",
+   "Vær en hest og dens rytter",
+   "Vær Titanic og isbjerget"
+  ],
+  "hvordan": "To og to. Få en anden til at tage billedet med din telefon."
+ },
+ "18": {
+  "navn": "Årets billede",
+  "ikon": "🖼️",
+  "gruppe": "kamera",
+  "type": "gaetejer",
+  "ind": "foto",
+  "kamera": "rulle",
+  "sek": 90,
+  "tekster": [
+   "Find dit bedste billede fra 2026 i kamerarullen"
+  ],
+  "hvordan": "Vælg et uden dig selv på. Bagefter gætter alle, hvis det er."
+ },
+ "19": {
+  "navn": "Zoom-gåden",
+  "ikon": "🔍",
+  "gruppe": "kamera",
+  "type": "zoom",
+  "ind": "foto",
+  "kamera": "bag",
+  "sek": 80,
+  "tekster": [
+   "{navn} tager et nærbillede af noget i stuen"
+  ],
+  "hvordan": "Fjernsynet zoomer langsomt ud. Først til at gætte får flest point."
+ },
+ "20": {
+  "navn": "Halve ansigter",
+  "ikon": "🎭",
+  "gruppe": "kamera",
+  "type": "halve",
+  "min": 4,
+  "tekster": [
+   "Hvem er de to?"
+  ],
+  "hvordan": "To ansigter er sat sammen på midten."
+ },
+ "21": {
+  "navn": "2-0-2-7",
+  "ikon": "🔢",
+  "gruppe": "kamera",
+  "type": "tal2027",
+  "ind": "foto",
+  "kamera": "bag",
+  "min": 5,
+  "sek": 80,
+  "tekster": [
+   "Form tallet med hele kroppen"
+  ],
+  "hvordan": "Fire spillere er hver sit tal. Få hjælp til billedet. De andre giver stjerner."
+ },
+ "22": {
+  "navn": "Efterlign",
+  "ikon": "🤪",
+  "gruppe": "kamera",
+  "type": "bidrag",
+  "ind": "foto",
+  "sek": 50,
+  "tekster": [
+   "Efterlign 🤯",
+   "Efterlign 🥴",
+   "Efterlign 🦖",
+   "Efterlign 😇",
+   "Efterlign 🐡",
+   "Efterlign 🗿"
+  ],
+  "hvordan": "Tag en selfie, der ligner."
+ },
+ "23": {
+  "navn": "Find en ven",
+  "ikon": "🫶",
+  "gruppe": "kamera",
+  "type": "ven",
+  "ind": "foto",
+  "sek": 60,
+  "tekster": [
+   "Find din ven, og tag et billede sammen"
+  ],
+  "hvordan": "Telefonen viser, hvem du skal finde. Skynd dig!"
+ },
+ "24": {
+  "navn": "Hvem er mest tilbøjelig til?",
+  "ikon": "👉",
+  "gruppe": "stem",
+  "type": "peg",
+  "tekster": [
+   "Hvem holder sit nytårsforsæt i kortest tid?",
+   "Hvem falder i søvn før kl. 24?",
+   "Hvem har glemt sikkerhedsbrillerne?",
+   "Hvem græder under nytårstalen?",
+   "Hvem har julepynt oppe i marts?",
+   "Hvem ser fyrværkeriet indefra?",
+   "Hvem holder en tale, ingen bad om?",
+   "Hvem spiser toppen af kransekagen?",
+   "Hvem ville først blive væk i en lufthavn?",
+   "Hvem ville vinde et skænderi mod en GPS?",
+   "Hvem ville adoptere en vaskebjørn, hvis det var lovligt?",
+   "Hvem ville tale sig ud af en parkeringsbøde?"
+  ],
+  "hvordan": "Peg på en af jer. Point, hvis du er enig med flest."
+ },
+ "26": {
+  "navn": "Hånden op i smug",
+  "ikon": "✋",
+  "gruppe": "stem",
+  "type": "ja",
+  "min": 5,
+  "tekster": [
+   "Mit nytårsforsæt for 2026 holdt til februar",
+   "Jeg har givet en gave videre, som jeg selv havde fået",
+   "Jeg har grædt til en film i år",
+   "Jeg har ladet, som om jeg ikke så en besked",
+   "Jeg har spist aftensmad i sengen i år",
+   "Jeg har glemt en vigtig fødselsdag i år",
+   "Jeg har sagt, at jeg var på vej, før jeg var gået hjemmefra",
+   "Jeg har købt noget i år, som jeg aldrig har brugt"
+  ],
+  "hvordan": "Kun antallet bliver vist, aldrig navnene."
+ },
+ "28": {
+  "navn": "Ranglisten",
+  "ikon": "📊",
+  "gruppe": "stem",
+  "type": "rang",
+  "sek": 60,
+  "tekster": [
+   "Hvem holder længst på dansegulvet?",
+   "Hvem ville klare sig bedst på en øde ø?",
+   "Hvem er mest vågen kl. 03?",
+   "Hvem er værst til at tabe i spil?"
+  ],
+  "hvordan": "Tryk i rækkefølge, med den, der passer bedst, først. Point for at ramme gruppens mening."
+ },
+ "29": {
+  "navn": "Dilemma",
+  "ikon": "⚖️",
+  "gruppe": "quiz",
+  "type": "hoved",
+  "tekster": [
+   {
+    "tekst": "Hvad ville {navn} helst?",
+    "valg": [
+     "Fejre nytår alene i en hytte",
+     "Fejre nytår med 500 fremmede"
+    ]
+   },
+   {
+    "tekst": "Hvad ville {navn} helst?",
+    "valg": [
+     "Altid komme en time for tidligt",
+     "Altid komme en halv time for sent"
+    ]
+   },
+   {
+    "tekst": "Hvad ville {navn} helst?",
+    "valg": [
+     "Holde nytårstalen på tv",
+     "Stå for opvasken i hele januar"
+    ]
+   },
+   {
+    "tekst": "Hvad ville {navn} helst undvære i et år?",
+    "valg": [
+     "Ost",
+     "Internet i weekenden"
+    ]
+   },
+   {
+    "tekst": "Der er en edderkop i badeværelset. Hvad gør {navn}?",
+    "valg": [
+     "Bærer den ud",
+     "Råber på hjælp",
+     "Giver den et navn",
+     "Flytter hjemmefra"
+    ]
+   },
+   {
+    "tekst": "{navn} finder en tidsmaskine. Hvor går turen hen?",
+    "valg": [
+     "Langt tilbage",
+     "Egen barndom",
+     "100 år frem",
+     "Sælger maskinen"
+    ]
+   }
+  ],
+  "hvordan": "I får 5 dilemmaer i træk. Personen svarer selv, og alle andre gætter svaret.",
+  "sek": 35
+ },
+ "30": {
+  "navn": "Par-testen",
+  "ikon": "💞",
+  "gruppe": "quiz",
+  "type": "par",
+  "min": 4,
+  "sek": 60,
+  "spoerg": [
+   "Hvem af jer kommer oftest for sent?",
+   "Hvem af jer laver den bedste mad?",
+   "Hvem af jer ville overleve længst i en skov?",
+   "Hvem af jer taler mest?",
+   "Hvem af jer græder først til en film?",
+   "Hvem af jer kører bedst bil?",
+   "Hvem af jer ville vinde i armlægning?",
+   "Hvem af jer har det pæneste hjem?"
+  ],
+  "tekster": [
+   "Hvor enige er de to?"
+  ],
+  "hvordan": "To spillere svarer på tre spørgsmål hver for sig. Resten satser på, hvor mange gange de er enige."
+ },
+ "31": {
+  "navn": "Emoji-året",
+  "ikon": "😀",
+  "gruppe": "quiz",
+  "type": "gaetejer",
+  "ind": "skriv",
+  "emoji": true,
+  "tekster": [
+   "Beskriv dit 2026 med højst fem emojis"
+  ],
+  "hvordan": "Bagefter gætter alle, hvis år det er."
+ },
+ "32": {
+  "navn": "Skærmtid",
+  "ikon": "📱",
+  "gruppe": "quiz",
+  "type": "flest",
+  "ind": "tal",
+  "enhed": "minutter",
+  "tekster": [
+   "Hvor mange minutters skærmtid har du haft i dag?"
+  ],
+  "hvordan": "Find tallet i telefonens indstillinger. Bagefter gætter alle, hvem der ligger højest."
+ },
+ "38": {
+  "navn": "Tre ord",
+  "ikon": "3️⃣",
+  "gruppe": "skriv",
+  "type": "bidrag",
+  "ind": "skriv",
+  "tekster": [
+   "Beskriv {navn}s år med præcis tre ord"
+  ],
+  "hvordan": "Tre ord. Ikke fire."
+ },
+ "42": {
+  "navn": "Råb nedtællingen",
+  "ikon": "📣",
+  "gruppe": "lyd",
+  "type": "raab",
+  "sek": 30,
+  "tekster": [
+   "Hvilket hold råber højest?"
+  ],
+  "hvordan": "Tænd mikrofonen på telefonen. Så råber holdene 5-4-3-2-1 på skift."
+ },
+ "47": {
+  "navn": "Nedtælling i blinde",
+  "ikon": "⏱️",
+  "gruppe": "bevaegelse",
+  "type": "maal",
+  "spil": "blind",
+  "lav": true,
+  "enhed": "sekunder fra 10",
+  "tekster": [
+   "Tæl ti sekunder inde i hovedet"
+  ],
+  "hvordan": "Tryk start, tæl til ti, og tryk stop. Tættest på vinder."
+ },
+ "48": {
+  "navn": "Skål uden at spilde",
+  "ikon": "🥂",
+  "gruppe": "bevaegelse",
+  "type": "maal",
+  "spil": "skaal",
+  "enhed": "% tilbage",
+  "sek": 60,
+  "tekster": [
+   "Bær det fulde glas én gang rundt om bordet"
+  ],
+  "hvordan": "Telefonen er glasset. Hold den vandret, og gå i 15 sekunder."
+ },
+ "50": {
+  "navn": "Lunten",
+  "ikon": "🧨",
+  "gruppe": "bevaegelse",
+  "type": "maal",
+  "spil": "lunte",
+  "enhed": "sekunder",
+  "tekster": [
+   "Hold fingeren på lunten, og slip i sidste øjeblik"
+  ],
+  "hvordan": "Gnisten løber mod raketten. Slip så sent som muligt, men før den når frem.",
+  "sek": 60
+ },
+ "51": {
+  "navn": "Klokkeslaget",
+  "ikon": "🕛",
+  "gruppe": "bevaegelse",
+  "type": "klokke",
+  "sek": 60,
+  "tekster": [
+   "Tryk, når klokken slår 12"
+  ],
+  "hvordan": "Hold øje med fjernsynet. Det snyder."
+ },
+ "52": {
+  "navn": "Bordbomben går rundt",
+  "ikon": "💣",
+  "gruppe": "bevaegelse",
+  "type": "bombe",
+  "sek": 60,
+  "tekster": [
+   "Send bomben videre!"
+  ],
+  "hvordan": "Har du bomben, så tryk på et navn. Den springer, når den vil.",
+  "variant": "klassisk",
+  "familie": "bombe"
+ },
+ "53": {
+  "navn": "Pump ballonen",
+  "ikon": "🎈",
+  "gruppe": "hold",
+  "type": "ballon",
+  "sek": 30,
+  "tekster": [
+   "Pump ballonen ind mellem de prikkede streger"
+  ],
+  "hvordan": "Den største vinder, når tiden er gået. Men går den over den yderste streg, springer den!"
+ },
+ "54": {
+  "navn": "Kransekagetårnet",
+  "ikon": "🍰",
+  "gruppe": "bevaegelse",
+  "type": "maal",
+  "spil": "taarn",
+  "enhed": "sekunder",
+  "sek": 75,
+  "tekster": [
+   "Hold telefonen helt vandret, ellers vælter tårnet"
+  ],
+  "hvordan": "Læg telefonen på din flade hånd. Længst tid vinder."
+ },
+ "55": {
+  "navn": "Fælles skål",
+  "ikon": "🥂",
+  "gruppe": "hold",
+  "type": "faelles",
+  "sek": 40,
+  "tekster": [
+   "Skål på nøjagtig samme tid"
+  ],
+  "hvordan": "I skal alle trykke i samme øjeblik. I har tre forsøg."
+ },
+ "56": {
+  "navn": "Proppen i labyrinten",
+  "ikon": "🌀",
+  "gruppe": "bevaegelse",
+  "type": "maal",
+  "spil": "labyrint",
+  "lav": true,
+  "enhed": "sekunder",
+  "sek": 70,
+  "tekster": [
+   "Før proppen ind i flaskens hals"
+  ],
+  "hvordan": "Vip telefonen, så proppen triller gennem banen og ind i åbningen på flasken."
+ },
+ "60": {
+  "navn": "Hemmelig mission",
+  "ikon": "🤫",
+  "gruppe": "quiz",
+  "type": "mission",
+  "min": 4,
+  "sek": 25,
+  "missioner": [
+   "Få nogen til at sige »kransekage«",
+   "Få to andre til at skåle med dig",
+   "Få nogen til at synge en linje",
+   "Få nogen til at rejse sig",
+   "Få nogen til at sige »det passer ikke«",
+   "Få en til at give dig noget at spise"
+  ],
+  "tekster": [
+   "En af jer har fået en hemmelig mission"
+  ],
+  "hvordan": "Kig på telefonen, og hold masken. Missionen afsløres om to runder."
+ },
+ "60b": {
+  "navn": "Missionen afsløres",
+  "ikon": "🤫",
+  "gruppe": "quiz",
+  "skjult": true,
+  "type": "mission2",
+  "sek": 20,
+  "tekster": [
+   "Hvem havde den hemmelige mission?"
+  ],
+  "hvordan": "Hvem har opført sig mærkeligt?"
+ },
+ "64": {
+  "navn": "To bomber",
+  "ikon": "💣",
+  "gruppe": "bevaegelse",
+  "type": "bombe",
+  "sek": 60,
+  "variant": "to",
+  "familie": "bombe",
+  "min": 4,
+  "tekster": [
+   "Der er to bomber i omløb!"
+  ],
+  "hvordan": "Send dem videre, så hurtigt du kan. De springer samtidig."
+ },
+ "65": {
+  "navn": "Sidste overlevende",
+  "ikon": "🏆",
+  "gruppe": "bevaegelse",
+  "type": "bombe",
+  "sek": 60,
+  "variant": "sidste",
+  "familie": "bombe",
+  "min": 3,
+  "tekster": [
+   "Bliv den sidste, der står"
+  ],
+  "hvordan": "Uret tæller ned. Den, der har bomben på nul, er ude. Så kommer der en ny."
+ },
+ "66": {
+  "navn": "Den grådige bombe",
+  "ikon": "🤑",
+  "gruppe": "bevaegelse",
+  "type": "bombe",
+  "sek": 60,
+  "variant": "graadig",
+  "familie": "bombe",
+  "min": 3,
+  "tekster": [
+   "Hvor længe tør du holde på den?"
+  ],
+  "hvordan": "Du får et point for hvert sekund, du holder bomben. Springer den hos dig, mister du dem alle."
+ },
+ "67": {
+  "navn": "Kodebomben",
+  "ikon": "🔢",
+  "gruppe": "bevaegelse",
+  "type": "bombe",
+  "sek": 60,
+  "variant": "kode",
+  "familie": "bombe",
+  "min": 3,
+  "tekster": [
+   "Løs regnestykket, før du kan sende bomben"
+  ],
+  "hvordan": "Regn rigtigt, før du kan sende bomben videre. Springer den hos dig, er du ude. Den sidste, der står, vinder."
+ },
+ "68": {
+  "navn": "Isflagen",
+  "ikon": "🧊",
+  "gruppe": "dyst",
+  "type": "skub",
+  "variant": "is",
+  "sek": 25,
+  "tekster": [
+   "Skub de andre i vandet!"
+  ],
+  "hvordan": "Træk en pil på telefonen. Alle glider af sted på samme tid."
+ },
+ "69": {
+  "navn": "Toast-curling",
+  "ikon": "🥌",
+  "gruppe": "dyst",
+  "type": "skub",
+  "variant": "curling",
+  "sek": 25,
+  "tekster": [
+   "Ram midten af skiven!"
+  ],
+  "hvordan": "Tre skud. I må gerne skubbe hinanden væk."
+ },
+ "70": {
+  "navn": "1, 2, 3, stå!",
+  "ikon": "🚦",
+  "gruppe": "dyst",
+  "type": "staa",
+  "tekster": [
+   "Løb, når han kigger væk"
+  ],
+  "hvordan": "Tryk løs på telefonen for at løbe. Stå helt stille, når han kigger!",
+  "sek": 70
+ },
+ "63": {
+  "navn": "Raketfinalen",
+  "ikon": "🚀",
+  "gruppe": "finale",
+  "type": "finale",
+  "ind": "tegn",
+  "sek": 120,
+  "tekster": [
+   "Tegn din egen nytårsraket"
+  ],
+  "hvordan": "Til sidst fyrer I dem af fra telefonen."
+ }
+}

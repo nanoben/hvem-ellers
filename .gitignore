@@ -1,0 +1,13 @@
+# Kun selve spillet kommer med. Alt andet i mappen (nøgler, udkast, lydfiler) holdes ude
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LAES MIG.txt
+!/Start paa Mac.command
+!/Start paa Windows.bat
+!/spil/
+.DS_Store
+__pycache__/
+*.pyc
+.env*
