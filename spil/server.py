@@ -41,6 +41,8 @@ TESTSVAR = ["Vinder over støvsugeren i skak", "Mere kage, færre møder", "Det 
 EMOANTAL, EMOPAUSE = 3, 12                      # så mange emojier må hver sende, før knapperne holder pause i så mange sekunder
 SABOTAGE = dict(vend="vender skærmen på hovedet for", taage="lægger tåge over skærmen hos", fedt="giver fedtede fingre til", tyv="stjæler point fra")
 UDEN_VAED = ("finale", "mission", "mission2", "faelles", "raab", "ballon", "hoved", "live", "ven", "hemmelig")      # her er der ikke én vinder at satse på
+TITLER = ["Mester i at komme for sent", "Verdensmester i undskyldninger", "Har aldrig læst en brugsanvisning", "Vandt engang over en femårig", "Ekspert i at finde snacks", "Husets selvudnævnte dommer", "Griner altid af egne vittigheder", "Danser kun, når ingen ser det", "Kender alle omkvæd og ingen vers", "Kom mest for maden", "Taber med stil. Ofte", "Har trænet til det her siden i går", "Siger altid, at det kun er et spil", "Farlig med en tusch", "Har en plan. Den er dårlig", "Ubesejret i at ligge på sofaen", "Tager sidste stykke uden at spørge", "Svarer på beskeder efter tre dage", "Kan sove hvor som helst", "Tror selv, det bliver en sejr"]
+TOMATPAUSE = 2.5                               # sekunder mellem hver tomat i lobbyen
 HEMMELIGE = ["Hvad er det dummeste, du købte i 2026?", "Hvad har du løjet om i år?", "Hvilken sang hører du kun, når du er alene?", "Hvad er det mærkeligste, du har spist i år?", "Hvad gør du, når ingen kigger?", "Hvad var din værste undskyldning i år?",
              "Hvad har du aldrig fortalt din chef eller lærer?", "Hvad er du unødvendigt god til?", "Hvad er du bange for, selv om det er fjollet?", "Hvad opgav du hurtigst i 2026?", "Hvad brugte du alt for meget tid på i år?", "Hvilken kendt person ville du bytte liv med?",
              "Hvad er det pinligste, der er sket for dig i år?", "Hvad skammer du dig lidt over at kunne lide?"]
@@ -624,7 +626,8 @@ class Spil:
         if "emo" not in p or optaget: p["emo"] = max(p.get("emo", 0), nu + random.uniform(.5, snit)); return
         if nu < p["emo"]: return
         p["emo"] = nu + random.uniform(.5, 1.5) * snit; e = random.choices(EMOJIER, (9, 2, 4, 2, 3, 2, 3, 1))[0]
-        for _ in range(random.choice((1, 1, 2, 3))): s.emotal += 1; s.emojier.append((s.emotal, e, i, nu))
+        if s.fase == "lobby" and random.random() < .5: e = "🍅"
+        for _ in range(1 if e == "🍅" else random.choice((1, 1, 2, 3))): s.emotal += 1; s.emojier.append((s.emotal, e, i, nu))
         s.emojier = s.emojier[-60:]
     def test_ekstra(s):
         nu = time.time(); p = s.sp.get(s.ond)
@@ -1122,7 +1125,9 @@ class Spil:
     def stilling(s):
         l = sorted(s.sp.items(), key=lambda x: (-x[1]["point"], x[1]["navn"])); ud = []
         for n, (i, p) in enumerate(l):
-            ud.append(dict(id=i, navn=p["navn"], foto=p["foto"], point=p["point"], plads=ud[n-1]["plads"] if n and ud[n-1]["point"] == p["point"] else n + 1))
+            if "titel" not in p:          # en fjollet titel til entréen på fjernsynet. Ingen i samme spil får den samme
+                taget = {x.get("titel") for x in s.sp.values()}; p["titel"] = random.choice([t for t in TITLER if t not in taget] or TITLER)
+            ud.append(dict(id=i, navn=p["navn"], titel=p["titel"], foto=p["foto"], point=p["point"], plads=ud[n-1]["plads"] if n and ud[n-1]["point"] == p["point"] else n + 1))
         return ud
     def faelles(s):
         skjul = s.fase == "svar" and s.q and (s.q["type"] in ("bombe", "klokke") or s.o.get("spil") == "blind" or s.q["type"] in ("faelles", "raab") and s.x.get("start"))     # uret må ikke hjælpe
@@ -1277,6 +1282,9 @@ class Spil:
             if kan: p["hemq"] = random.choice(kan)
         elif h == "selfie":
             gl = p["foto"]; p["foto"] = s.gem_foto(d); s.billeder.pop(gl, None)
+        elif h == "tomat":
+            if s.fase != "lobby": raise Fejl("Toasten er i gang. Gem tomaterne.", 409)
+            if nu - p.get("tomat", 0) >= TOMATPAUSE: p["tomat"] = nu; s.emotal += 1; s.emojier.append((s.emotal, "🍅", i, nu))
         elif h == "festfoto":
             if nu - p.get("festfoto", 0) < 5: raise Fejl("Vent et øjeblik, før du sender det næste.", 429)
             s.gem_fest(i, d); p["festfoto"] = nu

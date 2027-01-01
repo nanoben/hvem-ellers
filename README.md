@@ -39,6 +39,7 @@ På telefonen tegner, sigter, stemmer og swiper man. Er en opgave et hit, kan ma
 
 ### Det sker også undervejs
 
+- 🍅 **Entré og tomater.** Nye gæster får en entré på fjernsynet med billede og en fjollet titel. Mens I venter, kan I kaste tomater efter toastmasteren fra telefonen.
 - 🎬 **Aftenens film.** Når vinderen er fundet, viser toastmasteren en film om jeres aften: mesterværkerne på museet, skammekrogen for dem uden stemmer, og festbillederne i biografen. Bagefter kan alle hente billederne på telefonen.
 - 🤫 **Hemmeligheder.** I lobbyen svarer man på hemmelige spørgsmål. De dukker op senere som en opgave.
 - 😈 **Sabotage.** Den, der ligger sidst, må vende en andens skærm på hovedet, sende tåge, give fedtede fingre eller stjæle 5 point.
@@ -151,6 +152,11 @@ Her er alle 51. De fleste kan spilles af tre, og er I for få til en opgave, bli
 | 🚀 **Raketfinalen** | Tegn din egen raket, og fyr den af fra telefonen. Altid sidste opgave. |
 
 ## Nyheder
+
+**1.10** (1. januar 2027)
+- Sjovere start: Hver gæst får en entré på fjernsynet med billede og en fjollet titel.
+- Mens toastmasteren holder velkomsttale, bliver alle spillere præsenteret ved siden af ham.
+- I ventetiden kan man kaste tomater efter toastmasteren fra telefonen. Han brokker sig.
 
 Alt herunder er kommet til den 31. december 2026.
 
